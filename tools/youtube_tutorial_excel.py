@@ -40,9 +40,13 @@ def descricao(a, resumo, pl):
     fs = "\n".join(f"• {f.replace('<', '＜').replace('>', '＞')}" for f in fl)
     if any(c in f for f in fl for c in "<>"):
         fs += "\n(O YouTube não aceita os sinais de maior e menor aqui: ao copiar, troque ＞ e ＜ pelos sinais comuns do teclado, ou baixe a planilha.)"
+    # aulas sem fórmula (ex.: lista suspensa) trazem o passo a passo em PASSOS; senão lista as fórmulas digitadas
+    passos = getattr(a, "PASSOS", None)
+    bloco = f"Passo a passo do vídeo:\n{passos}" if passos else f"Fórmulas usadas no vídeo:\n{fs}"
+    pronta = "com tudo pronto" if passos else "com as fórmulas prontas"
     return (f"{resumo}\n\n"
-            f"📥 Baixe a planilha deste vídeo (com as fórmulas prontas):\nhttps://techsantos.com.br/materiais/excel/{a.ID}.xlsx?v=2\n\n"
-            f"Fórmulas usadas no vídeo:\n{fs}\n\n"
+            f"📥 Baixe a planilha deste vídeo ({pronta}):\nhttps://techsantos.com.br/materiais/excel/{a.ID}.xlsx?v=2\n\n"
+            f"{bloco}\n\n"
             f"📗 Curso completo de Excel, do básico às macros, com certificado:\nhttps://techsantos.com.br/curso-excel.php?{utm}\n"
             f"📺 Mais tutoriais de Excel: https://www.youtube.com/playlist?list={pl}\n\n"
             f"Se esse vídeo te ajudou, deixa o seu like e se inscreve no canal:\nhttps://www.youtube.com/{HANDLE}?sub_confirmation=1\n\n"
