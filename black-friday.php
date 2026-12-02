@@ -6,6 +6,9 @@ require_once __DIR__ . '/cursos_catalogo.php';
 require_once __DIR__ . '/matriculas.php';
 require_once __DIR__ . '/promo_black_friday.php';
 
+// Oferta encerrada (30/11 23:59 BRT): quem chegar por link antigo (DM, e-mail, posts) vai para o catálogo.
+if (!bf_ativa()) { header('Location: /cursos.php', true, 301); exit; }
+
 // Sessão antes de qualquer saída: sem isso o cookie do CSRF se perde (ver comprar.php).
 csrf_token();
 
