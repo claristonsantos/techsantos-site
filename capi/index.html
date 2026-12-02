@@ -41,12 +41,12 @@ fbq('track', 'PageView');
       var q = new URLSearchParams(location.search), utm = new URLSearchParams();
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (q.get(k)) utm.set(k, q.get(k)); });
       if (!utm.toString()) return;
-      document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function (a) {
+      document.querySelectorAll('a[href*="pay.kiwify.com.br"], a[href*="pay.hotmart.com"]').forEach(function (a) {
         a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + utm.toString();
       });
     });
     document.addEventListener('click', function (ev) {
-      var a = ev.target.closest && ev.target.closest('a[href*="pay.kiwify.com.br"]');
+      var a = ev.target.closest && ev.target.closest('a[href*="pay.kiwify.com.br"], a[href*="pay.hotmart.com"]');
       if (!a || a.dataset.tracked) return;
       a.dataset.tracked = '1';
       try { fbq('track', 'InitiateCheckout', produto); } catch (e) {}
@@ -103,6 +103,24 @@ fbq('track', 'PageView');
       </ul>
       <p class="price">R$ 19,90 <small>pagamento único</small></p>
       <a class="btn" href="https://pay.kiwify.com.br/qpBqt32?src=site-capi-topo">Quero o livro da Capi</a>
+      <p class="note">Pagamento seguro por Pix ou cartão. Garantia de 7 dias.</p>
+    </div>
+  </section>
+
+  <h2>Novo: Natal da Capi 🎄</h2>
+  <section class="hero box" id="natal">
+    <img src="natal.jpg" alt="Natal da Capi: livro de colorir e atividades de Natal" width="700" height="700" loading="lazy">
+    <div>
+      <span class="tag">PDF para imprimir em casa</span>
+      <h3 style="font-size:26px;margin:0 0 10px">Natal da Capi: colorir e atividades</h3>
+      <ul class="check">
+        <li>20 desenhos de Natal: árvore, trenó, biscoitos, Natal na praia e mais</li>
+        <li>6 atividades: labirintos, contar, ligar pontos e tracejado (com gabarito)</li>
+        <li>31 páginas em A4, para crianças de 3 a 8 anos</li>
+        <li>Acesso imediato após o pagamento</li>
+      </ul>
+      <p class="price">R$ 14,90 <small>pagamento único</small></p>
+      <a class="btn" href="https://pay.hotmart.com/B108747720I?src=site-capi-natal">Quero o Natal da Capi</a>
       <p class="note">Pagamento seguro por Pix ou cartão. Garantia de 7 dias.</p>
     </div>
   </section>
