@@ -39,7 +39,7 @@ def descricao(a, resumo, pl):
     # a descrição do YouTube não aceita "<" nem ">": usa os sinais largos e avisa (a fórmula exata está na planilha)
     fs = "\n".join(f"• {f.replace('<', '＜').replace('>', '＞')}" for f in fl)
     if any(c in f for f in fl for c in "<>"):
-        fs += "\n(O YouTube não aceita os sinais de maior e menor aqui: ao copiar, digite > e < no lugar de ＞ e ＜, ou baixe a planilha.)"
+        fs += "\n(O YouTube não aceita os sinais de maior e menor aqui: ao copiar, troque ＞ e ＜ pelos sinais comuns do teclado, ou baixe a planilha.)"
     return (f"{resumo}\n\n"
             f"📥 Baixe a planilha deste vídeo (com as fórmulas prontas):\nhttps://techsantos.com.br/materiais/excel/{a.ID}.xlsx?v=2\n\n"
             f"Fórmulas usadas no vídeo:\n{fs}\n\n"
