@@ -37,7 +37,7 @@ def descricao(a, resumo, pl):
     utm = f"utm_source=youtube&utm_medium=descricao&utm_campaign={a.ID}"
     fs = "\n".join(f"• {f}" for f in formulas(a))
     return (f"{resumo}\n\n"
-            f"📥 Baixe a planilha deste vídeo (com as fórmulas prontas):\nhttps://techsantos.com.br/materiais/excel/{a.ID}.xlsx\n\n"
+            f"📥 Baixe a planilha deste vídeo (com as fórmulas prontas):\nhttps://techsantos.com.br/materiais/excel/{a.ID}.xlsx?v=2\n\n"
             f"Fórmulas usadas no vídeo:\n{fs}\n\n"
             f"📗 Curso completo de Excel, do básico às macros, com certificado:\nhttps://techsantos.com.br/curso-excel.php?{utm}\n"
             f"📺 Mais tutoriais de Excel: https://www.youtube.com/playlist?list={pl}\n\n"
