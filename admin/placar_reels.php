@@ -95,7 +95,7 @@ admin_topbar('placar_reels');
 .placar-scroll th.t, .placar-scroll td.t { text-align:left; }
 .placar-scroll td.texto { white-space:normal; min-width:260px; }
 .placar-scroll a { color:var(--green-strong); }
-.placar-bloco { margin-bottom:1rem; }
+.placar-bloco { margin-bottom:1rem; padding:0; }
 </style>
 <main class="admin-main" id="adminContent">
   <div class="admin-head">
