@@ -21,6 +21,15 @@ foreach ($slugs as $s) {
         if ($up->rowCount()) $out[] = "TROCADO|$novo|" . $up->rowCount();
     }
 }
+$err = null;
+$lista = meta_graph_get(META_PAGE_ID . '/scheduled_posts', ['access_token' => META_PAGE_TOKEN, 'fields' => 'id', 'limit' => 100], $err);
+$agendados = array_column($lista['data'] ?? [], 'id');
+foreach (['1846320690835493', '1846320857502143'] as $velho) {
+    $id = META_PAGE_ID . '_' . $velho;
+    if (!in_array($id, $agendados, true)) continue;
+    $err = null;
+    $out[] = "FB|ANTIGO|$velho|" . (meta_delete_facebook_post($id, $err) ? 'cancelado' : "NAO_CANCELADO $err");
+}
 $fb = $pdo->prepare("SELECT id, legenda, agendado_para, meta_post_id FROM social_posts WHERE canal='facebook' AND imagem_url=? AND status='agendado_meta' AND agendado_para > ? ORDER BY agendado_para");
 $set = $pdo->prepare("UPDATE social_posts SET imagem_url=?, meta_post_id=? WHERE id=?");
 foreach ($slugs as $s) {
@@ -35,7 +44,7 @@ foreach ($slugs as $s) {
         if ($vid === null) { $out[] = "FB|ERRO|$s|$error"; continue; }
         $set->execute([$novo, $vid, $r['id']]);
         $error = null;
-        $apagou = meta_delete_facebook_post((string)$r['meta_post_id'], $error);
+        $apagou = meta_delete_facebook_post(META_PAGE_ID . '_' . $r['meta_post_id'], $error);
         $out[] = "FB|OK|$s|$vid|antigo {$r['meta_post_id']} " . ($apagou ? 'cancelado' : "NAO_CANCELADO $error");
     }
 }
