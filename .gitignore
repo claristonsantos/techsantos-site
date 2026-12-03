@@ -9,3 +9,6 @@ node_modules/
 deploy-media-*.zip
 deploy-media-*.manifest.csv
 seed_dicas_excel_novas10.php
+
+tools/placar_reels_push.log
+tools/placar_reels_shorts.json

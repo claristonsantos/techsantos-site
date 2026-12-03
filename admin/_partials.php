@@ -70,6 +70,7 @@ function admin_topbar(string $active): void
         ],
         'Marketing' => [
             'social' => ['/admin/social_posts.php', 'Redes sociais', 'social'],
+            'placar_reels' => ['/admin/placar_reels.php', 'Placar de Reels', 'metrics'],
             'social_auto_reply' => ['/admin/social_auto_reply.php', 'Auto-resposta', 'reply'],
             'tiktok' => ['/admin/tiktok.php', 'TikTok', 'social'],
         ],
