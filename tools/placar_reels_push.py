@@ -52,11 +52,25 @@ def youtube():
     return out
 
 
+def tiktok_lista():
+    """O TikTok recusa a listagem às vezes ("secondary user ID"): tenta algumas vezes antes de desistir."""
+    erro = ""
+    for tentativa in range(6):
+        r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-m", "yt_dlp", "--flat-playlist", "-J", "https://www.tiktok.com/@clariston_santos"],
+                           capture_output=True, text=True, encoding="utf-8", timeout=300, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            e = json.loads(r.stdout)["entries"]
+            if e: return e
+        except Exception: pass
+        erro = (r.stderr or "").strip()[-200:]
+        time.sleep(30 * (tentativa + 1))
+    raise RuntimeError(erro or "lista vazia")
+
+
 def tiktok():
-    r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-m", "yt_dlp", "--flat-playlist", "-J", "https://www.tiktok.com/@clariston_santos"],
-                       capture_output=True, text=True, encoding="utf-8", timeout=300, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    entradas = tiktok_lista()
     out = []
-    for x in json.loads(r.stdout)["entries"]:
+    for x in entradas:
         out.append(dict(id=x["id"], data=dt.date.fromtimestamp(x["timestamp"]).isoformat() if x.get("timestamp") else None,
                         texto=x.get("title") or x.get("description") or "", link=f"https://www.tiktok.com/@clariston_santos/video/{x['id']}",
                         views=x.get("view_count") or 0, curtidas=x.get("like_count"), comentarios=x.get("comment_count"), compartilhamentos=x.get("repost_count")))
