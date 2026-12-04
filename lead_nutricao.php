@@ -69,7 +69,7 @@ function nutricao_email(int $etapa, int $leadId): array
         return ['O que você vai construir no curso de Power BI', nutricao_frame($leadId, 'Do PROCV ao dashboard que se atualiza sozinho', $c, 'Ver o que tem no curso', $curso),
                 "O que você constrói no curso completo de Power BI: {$curso}"];
     }
-    $preco = 'R$ 129,90 à vista, ou parcelado em até 12x no cartão';
+    $preco = 'R$ 89,90 à vista, ou parcelado em até 12x no cartão';
     $combo = promo_combo_ativa()
         ? '<p style="margin:0 0 14px;background:#FFF6DA;border:1px solid #F5B301;border-radius:6px;padding:10px 14px;"><strong>Mês dos Professores:</strong> comprando o Power BI até 31/10, o <strong>curso de Excel completo vem de presente</strong> (68 videoaulas, do básico às macros), na mesma conta.</p>'
         : '';

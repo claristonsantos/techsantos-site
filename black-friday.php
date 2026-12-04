@@ -243,7 +243,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
     <h1>A trilha completa para trabalhar com dados por <em>R$ <?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
-    <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. Menos do que o curso de Power BI sozinho.</p>
+    <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
     <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$ <?= $precoBF ?></a>
     <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 7 dias</span><span>Acesso na hora</span></div>
@@ -313,7 +313,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div><span>Curso completo de <?= htmlspecialchars($c['nome'], ENT_QUOTES) ?>, com certificado</span><s>R$ <?= $fmt((int)$c['preco_centavos']) ?></s></div>
       <?php endforeach; ?>
       <div><span>Apostila completa de Power BI em PDF</span><em>incluso</em></div>
-      <div><span>Trilhas práticas de SQL e DAX, no estilo app de idiomas</span><em>incluso</em></div>
+      <div><span>Trilhas práticas completas, no estilo app de idiomas: Excel, VBA, Power BI, DAX, Linguagem M, Python e Inglês (177 etapas; metade de cada uma é grátis para quem se cadastra)</span><em>incluso</em></div>
       <div><span>54 desafios de Python com cenários reais de empresa</span><em>incluso</em></div>
       <div><span>Acesso vitalício, sem prazo para terminar</span><em>incluso</em></div>
       <div class="tot"><span>Valor somando os cursos separados</span><s>R$ <?= $fmt($somaCentavos) ?></s></div>

@@ -104,9 +104,9 @@ function aulas_send_cancelled(array $lead): bool
 function aulas_send_upsell_curso(array $lead): bool
 {
     $first=htmlspecialchars(explode(' ',trim($lead['nome']))[0],ENT_QUOTES);
-    $content="<p>Olá, {$first}.</p><p>Espero que a aula tenha ajudado a destravar o que você estava buscando.</p><p>Se você curtiu o formato e quer ir além do que deu pra ver numa aula avulsa, o <strong>curso completo de Power BI</strong> cobre Excel aplicado, modelagem de dados, Power Query e DAX — do zero até dashboards publicados de verdade, com certificado.</p><p>Por R$ 129,90, com apostila própria e o mesmo direcionamento que você teve na aula.</p>";
+    $content="<p>Olá, {$first}.</p><p>Espero que a aula tenha ajudado a destravar o que você estava buscando.</p><p>Se você curtiu o formato e quer ir além do que deu pra ver numa aula avulsa, o <strong>curso completo de Power BI</strong> cobre Excel aplicado, modelagem de dados, Power Query e DAX — do zero até dashboards publicados de verdade, com certificado.</p><p>Por R$ 89,90, com apostila própria e o mesmo direcionamento que você teve na aula.</p>";
     $html=aulas_email_frame('Gostou da aula? Conheça o curso completo',$content,'Conhecer o curso completo','https://techsantos.com.br/curso-power-bi.php');
-    return send_html_email($lead['email'],'Curso completo de Power BI — TECH SANTOS BR',$html,"Espero que a aula tenha ajudado. Se quiser ir além, o curso completo de Power BI sai por R$ 129,90: https://techsantos.com.br/curso-power-bi.php",AULAS_CC_EMAIL);
+    return send_html_email($lead['email'],'Curso completo de Power BI — TECH SANTOS BR',$html,"Espero que a aula tenha ajudado. Se quiser ir além, o curso completo de Power BI sai por R$ 89,90: https://techsantos.com.br/curso-power-bi.php",AULAS_CC_EMAIL);
 }
 
 function aulas_send_reminder(array $lead,string $window): bool
