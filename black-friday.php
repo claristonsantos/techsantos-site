@@ -101,7 +101,7 @@ $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por 
 <meta property="og:url" content="https://techsantos.com.br/combo-natal.php" />
 <meta property="og:title" content="<?= htmlspecialchars($titulo, ENT_QUOTES) ?>" />
 <meta property="og:description" content="<?= htmlspecialchars($descricao, ENT_QUOTES) ?>" />
-<meta property="og:image" content="https://techsantos.com.br/assets/img/combo-natal-og.jpg" />
+<meta property="og:image" content="https://techsantos.com.br/assets/img/combo-natal-og.jpg?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
