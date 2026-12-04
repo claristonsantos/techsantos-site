@@ -114,6 +114,45 @@ function mercadopago_resume_token(int $pedidoId, string $preferenceId): string
     return hash_hmac('sha256', $pedidoId . '|' . $preferenceId, MERCADOPAGO_ACCESS_TOKEN);
 }
 
+/** Token que libera os dados do pedido em pagbank-retorno.php (o id sozinho é adivinhável). */
+function pedido_retorno_token(int $pedidoId): string
+{
+    return hash_hmac('sha256', 'retorno|' . $pedidoId, MERCADOPAGO_ACCESS_TOKEN);
+}
+
+function pedido_retorno_caminho(int $pedidoId): string
+{
+    return '/pagbank-retorno.php?pedido=' . $pedidoId . '&t=' . pedido_retorno_token($pedidoId);
+}
+
+/** Cria pedidos.compra_avisada_em na primeira vez; pedidos já pagos contam como avisados. */
+function compra_ensure_schema(PDO $pdo): void
+{
+    if ($pdo->query("SHOW COLUMNS FROM pedidos LIKE 'compra_avisada_em'")->fetch()) return;
+    $pdo->exec('ALTER TABLE pedidos ADD COLUMN compra_avisada_em DATETIME NULL DEFAULT NULL');
+    $pdo->exec("UPDATE pedidos SET compra_avisada_em = NOW() WHERE status = 'pago'");
+}
+
+/**
+ * Avisa Meta e GA4 da compra uma única vez por pedido, venha a confirmação do
+ * webhook ou da reconciliação. Chamar compra_ensure_schema() ANTES de
+ * marcar_pedido_pago(), senão o próprio pedido entraria como já avisado.
+ */
+function compra_avisar(PDO $pdo, int $pedidoId): void
+{
+    $claim = $pdo->prepare("UPDATE pedidos SET compra_avisada_em = NOW() WHERE id = ? AND status = 'pago' AND compra_avisada_em IS NULL");
+    $claim->execute([$pedidoId]);
+    if ($claim->rowCount() === 0) return;
+    $stmt = $pdo->prepare('SELECT p.email,p.telefone,p.valor_centavos,p.ga4_client_id,c.nome AS curso_nome FROM pedidos p JOIN cursos c ON c.id=p.curso_id WHERE p.id=?');
+    $stmt->execute([$pedidoId]);
+    $pedido = $stmt->fetch();
+    if (!$pedido) return;
+    try { meta_capi_send_purchase($pedidoId, $pedido['email'], $pedido['telefone'], $pedido['valor_centavos'] / 100, $pedido['curso_nome']); }
+    catch (Throwable $e) { error_log('Meta CAPI pedido ' . $pedidoId . ': ' . $e->getMessage()); }
+    try { ga4_send_purchase($pedidoId, $pedido['ga4_client_id'], $pedido['valor_centavos'] / 100, $pedido['curso_nome']); }
+    catch (Throwable $e) { error_log('GA4 pedido ' . $pedidoId . ': ' . $e->getMessage()); }
+}
+
 /**
  * Sends a server-side Purchase event to Meta's Conversions API. Uses the
  * same event_id the browser pixel fires in pagbank-retorno.php (pedido_<id>)
@@ -139,7 +178,7 @@ function meta_capi_send_purchase(int $pedidoId, string $email, string $telefoneD
             'event_time' => time(),
             'event_id' => 'pedido_' . $pedidoId,
             'action_source' => 'website',
-            'event_source_url' => 'https://techsantos.com.br/pagbank-retorno.php?pedido=' . $pedidoId,
+            'event_source_url' => 'https://techsantos.com.br/pagbank-retorno.php',
             'user_data' => $userData,
             'custom_data' => [
                 'value' => $valor,

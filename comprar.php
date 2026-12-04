@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $checkout = mercadopago_create_preference(
             ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => $cpf, 'telefone_digits' => $telefoneDigits, 'valor_centavos' => $precoCentavos],
             $curso,
-            $scheme . '://' . $host . '/pagbank-retorno.php?pedido=' . $pedidoId,
+            $scheme . '://' . $host . pedido_retorno_caminho($pedidoId),
             $scheme . '://' . $host . '/mercadopago-webhook.php'
         );
 
@@ -150,7 +150,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <?php if ($precoCentavos): ?>
 <script>
-fbq('track', 'InitiateCheckout', {value: <?= json_encode(round($precoCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE) ?>}); if (window.tsTikTok) tsTikTok('InitiateCheckout', {value: <?= json_encode(round($precoCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE) ?>});
+// Abrir a página é só visualização; InitiateCheckout dispara ao começar o formulário (analytics-events.js).
+window.tsCheckout = {value: <?= json_encode(round($precoCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, items: [{item_id: <?= json_encode($slug, JSON_HEX_TAG) ?>, item_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, item_category: 'Curso online'}]};
+fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name}); if (window.tsTikTok) tsTikTok('ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name});
 </script>
 <?php endif; ?>
 <style>
@@ -272,7 +274,7 @@ fbq('track', 'InitiateCheckout', {value: <?= json_encode(round($precoCentavos / 
     </div>
   </div>
 </footer>
-<script src="/assets/js/analytics-events.js?v=20261118-tiktok"></script>
+<script src="/assets/js/analytics-events.js?v=20261204-checkout"></script>
 <script>
 (function(){
   var a=typeof window.techSantosAttribution==='function'?window.techSantosAttribution():{};

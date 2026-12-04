@@ -124,7 +124,8 @@
   const course = { currency: 'BRL', items: [{ item_id: 'power-bi', item_name: 'Curso Power BI', item_category: 'Curso online' }] };
   if (path.endsWith('/curso-power-bi.php')) once('course_view', 'view_item', course);
   if (path.endsWith('/aula-gratis.php')) once('free_preview_view', 'free_preview_viewed', { content_name: '3 aulas grátis — Curso Power BI' }, 'ViewContent', true);
-  if (path.endsWith('/comprar.php')) once('checkout_view', 'begin_checkout', course);
+  const checkoutData = window.tsCheckout || course;
+  if (path.endsWith('/comprar.php')) once('checkout_view', 'view_item', checkoutData);
 
   document.addEventListener('click', function (event) {
     const link = event.target.closest('a[href]');
@@ -163,13 +164,16 @@
   if (path.endsWith('/comprar.php')) {
     const form = document.querySelector('form[method="post"]');
     if (form) {
+      const begin = () => once('checkout_start', 'begin_checkout', checkoutData, 'InitiateCheckout', true);
+      form.addEventListener('focusin', begin);
       form.addEventListener('submit', function (event) {
         if (form.dataset.tracked) return;
         const filled = ['nome', 'email', 'telefone'].every((name) => (form.elements[name] && form.elements[name].value.trim() !== ''));
         if (!filled) return;
+        begin(); // aluno logado vem com os campos preenchidos e pode enviar sem focar nenhum
         event.preventDefault();
         form.dataset.tracked = '1';
-        trackThenGo('add_payment_info', course, function () { form.submit(); });
+        trackThenGo('add_payment_info', checkoutData, function () { form.submit(); });
       });
     }
   }

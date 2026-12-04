@@ -25,7 +25,7 @@ if (!hash_equals(mercadopago_resume_token((int)$pedido['id'], $preferenceId), $t
     exit('Link de pagamento inválido.');
 }
 if ((string)$pedido['status'] === 'pago') {
-    header('Location: /pagbank-retorno.php?pedido=' . (int)$pedido['id'], true, 302);
+    header('Location: ' . pedido_retorno_caminho((int)$pedido['id']), true, 302);
     exit;
 }
 

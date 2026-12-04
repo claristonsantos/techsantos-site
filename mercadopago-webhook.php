@@ -38,13 +38,9 @@ try {
     if(!preg_match('/^PEDIDO-(\d+)$/',$reference,$m)){http_response_code(200);exit('ignored');}
     if(($payment['status']??'')!=='approved'){http_response_code(200);exit('not approved yet');}
     $pedidoId=(int)$m[1];
+    compra_ensure_schema(db());
     marcar_pedido_pago($pedidoId,$payment['payer']['identification']['number']??null,(string)$paymentId);
-    $stmt=db()->prepare('SELECT p.email,p.telefone,p.valor_centavos,p.ga4_client_id,c.nome AS curso_nome FROM pedidos p JOIN cursos c ON c.id=p.curso_id WHERE p.id=?');
-    $stmt->execute([$pedidoId]);
-    if($pedido=$stmt->fetch()){
-        try{meta_capi_send_purchase($pedidoId,$pedido['email'],$pedido['telefone'],$pedido['valor_centavos']/100,$pedido['curso_nome']);}catch(Throwable $e){error_log('Meta CAPI pedido '.$pedidoId.': '.$e->getMessage());}
-        try{ga4_send_purchase($pedidoId,$pedido['ga4_client_id'],$pedido['valor_centavos']/100,$pedido['curso_nome']);}catch(Throwable $e){error_log('GA4 pedido '.$pedidoId.': '.$e->getMessage());}
-    }
+    compra_avisar(db(),$pedidoId);
     http_response_code(200); echo 'ok';
 } catch(Throwable $e) {
     error_log('Mercado Pago webhook: '.$e->getMessage());
