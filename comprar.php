@@ -274,7 +274,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
     </div>
   </div>
 </footer>
-<script src="/assets/js/analytics-events.js?v=20261204-checkout"></script>
+<script src="/assets/js/analytics-events.js?v=20261204-natal"></script>
 <script>
 (function(){
   var a=typeof window.techSantosAttribution==='function'?window.techSantosAttribution():{};

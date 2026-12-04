@@ -15,7 +15,7 @@ if ($autorizado) {
     $stmt->execute([$pedidoId]);
     $pedido = $stmt->fetch();
 }
-if ($pedido && bf_pedido_e_combo($pedido)) $pedido['curso_nome'] = 'Combo Black Friday (Excel, Inglês, Power BI e Python)';
+if ($pedido && bf_pedido_e_combo($pedido)) $pedido['curso_nome'] = 'Combo de 4 cursos (Excel, Inglês, Power BI e Python)';
 $pago = $pedido && $pedido['status'] === 'pago';
 // Purchase no navegador só enquanto a Meta ainda junta com o envio do servidor (48h).
 $contarCompra = $pago && (int)$pedido['horas_pago'] < 48;

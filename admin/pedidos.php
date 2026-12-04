@@ -38,6 +38,7 @@ $dataBr = function (string $utc): string { return (new DateTimeImmutable($utc, n
 $produto = function (array $p): string {
     $oferta = (string)($p['oferta'] ?? '');
     if (str_starts_with($oferta, 'black-friday')) return 'Combo Black Friday (4 cursos)';
+    if (str_starts_with($oferta, 'natal')) return 'Combo de Natal (4 cursos)';
     return (string)$p['curso_nome'] . ($oferta !== '' ? ' · ' . $oferta : '');
 };
 admin_head('Pedidos'); admin_topbar('pedidos');

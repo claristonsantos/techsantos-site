@@ -178,9 +178,9 @@
     }
   }
 
-  // Black Friday (combo dos 4 cursos): visita, envio do checkout e "Me avise".
-  if (path.endsWith('/black-friday.php')) {
-    const combo = { currency: 'BRL', value: 119.9, items: [{ item_id: 'combo-black-friday-2026', item_name: 'Combo Black Friday 4 cursos', item_category: 'Combo' }] };
+  // Combo dos 4 cursos (Natal; URL antiga da Black Friday continua valendo): visita e checkout.
+  if (path.endsWith('/combo-natal.php') || path.endsWith('/black-friday.php')) {
+    const combo = { currency: 'BRL', value: 119.9, items: [{ item_id: 'combo-natal-2026', item_name: 'Combo de Natal 4 cursos', item_category: 'Combo' }] };
     once('bf_view', 'view_item', combo);
     const checkout = document.querySelector('form[method="post"]:not(.bf-lform)');
     if (checkout) {
@@ -188,7 +188,7 @@
       checkout.addEventListener('focusin', function () {
         if (started) return;
         started = true;
-        once('bf_begin', 'begin_checkout', { ...combo, content_name: 'Combo Black Friday 4 cursos' }, 'InitiateCheckout', true);
+        once('bf_begin', 'begin_checkout', { ...combo, content_name: 'Combo de Natal 4 cursos' }, 'InitiateCheckout', true);
       });
       checkout.addEventListener('submit', function (event) {
         if (checkout.dataset.tracked) return;

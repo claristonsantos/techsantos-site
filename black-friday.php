@@ -6,7 +6,7 @@ require_once __DIR__ . '/cursos_catalogo.php';
 require_once __DIR__ . '/matriculas.php';
 require_once __DIR__ . '/promo_black_friday.php';
 
-// Oferta encerrada (30/11 23:59 BRT): quem chegar por link antigo (DM, e-mail, posts) vai para o catálogo.
+// Combo de Natal (também aberto por /combo-natal.php). Oferta encerrada (31/12 23:59 BRT): quem chegar por link antigo (DM, e-mail, posts) vai para o catálogo.
 if (!bf_ativa()) { header('Location: /cursos.php', true, 301); exit; }
 
 // Sessão antes de qualquer saída: sem isso o cookie do CSRF se perde (ver comprar.php).
@@ -21,7 +21,7 @@ $somaCentavos = array_sum(array_map(fn($c) => (int)$c['preco_centavos'], $cursos
 $economiaPct = $somaCentavos > 0 ? (int)round(100 - BF_PRECO_CENTAVOS * 100 / $somaCentavos) : 0;
 $fmt = fn(int $c) => number_format($c / 100, 2, ',', '.');
 $precoBF = $fmt(BF_PRECO_CENTAVOS);
-$whatsMsg = rawurlencode('Olá! Quero o combo Black Friday com os 4 cursos.');
+$whatsMsg = rawurlencode('Olá! Quero o combo de Natal com os 4 cursos.');
 
 // Aluno logado: preenche os dados e mostra quais cursos ele já tem.
 $alunoLogado = null; $jaTem = []; $telefoneAnterior = '';
@@ -39,29 +39,15 @@ if ($alunoLogadoId = aluno_logged_id()) {
 $temTodos = $alunoLogado && $cursos && count(array_filter($cursos, fn($c) => isset($jaTem[(int)$c['id']]))) === count($cursos);
 $valorCampo = static function (string $campo, string $padrao) { return htmlspecialchars((string)($_POST[$campo] ?? $padrao), ENT_QUOTES); };
 
-$error = null; $lembreteOk = false; $lembreteErro = null;
-// "Me avise antes de acabar": guarda o contato e o cron social manda o lembrete em 27/11 e 30/11.
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'lembrete') {
-    csrf_check();
-    $lNome = mb_substr(trim((string)($_POST['l_nome'] ?? '')), 0, 120);
-    $lEmail = trim((string)($_POST['l_email'] ?? ''));
-    $lZap = preg_replace('/\D/', '', (string)($_POST['l_whatsapp'] ?? '')) ?? '';
-    if (!$ativa) {
-        $lembreteErro = 'A oferta de Black Friday foi encerrada.';
-    } elseif (!filter_var($lEmail, FILTER_VALIDATE_EMAIL)) {
-        $lembreteErro = 'Informe um e-mail válido.';
-    } else {
-        bf_lembrete_salvar($pdo, $lNome, $lEmail, $lZap, mb_substr((string)($_POST['utm_source'] ?? ''), 0, 80));
-        $lembreteOk = true;
-    }
-} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$error = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $nome = trim((string)($_POST['nome'] ?? ''));
     $email = trim((string)($_POST['email'] ?? ''));
     $telefoneDigits = preg_replace('/\D/', '', (string)($_POST['telefone'] ?? '')) ?? '';
 
     if (!$ativa) {
-        $error = 'A oferta de Black Friday foi encerrada.';
+        $error = 'A oferta de Natal foi encerrada.';
     } elseif (!$ancora || count($cursos) !== count(BF_CURSOS)) {
         $error = 'O combo está indisponível no momento. Fale conosco pelo WhatsApp.';
     } elseif ($nome === '' || $email === '') {
@@ -80,14 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'lembret
             $utm[$field] = mb_substr(trim((string)($_POST[$field] ?? '')), 0, $field === 'landing_page' ? 255 : 150);
         }
         $ins = $pdo->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,oferta,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-        $ins->execute([$nome,$email,'',$telefoneDigits,$ancora['id'],BF_PRECO_CENTAVOS,BF_OFERTA,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: 'black-friday-2026',$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
+        $ins->execute([$nome,$email,'',$telefoneDigits,$ancora['id'],BF_PRECO_CENTAVOS,BF_OFERTA,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: 'natal-2026',$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
         $pedidoId = (int)$pdo->lastInsertId();
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
         $checkout = mercadopago_create_preference(
             ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => '', 'telefone_digits' => $telefoneDigits, 'valor_centavos' => BF_PRECO_CENTAVOS],
-            ['id' => $ancora['id'], 'nome' => BF_NOME, 'slug' => 'combo-black-friday'],
+            ['id' => $ancora['id'], 'nome' => BF_NOME, 'slug' => 'combo-natal'],
             $scheme . '://' . $host . pedido_retorno_caminho($pedidoId),
             $scheme . '://' . $host . '/mercadopago-webhook.php'
         );
@@ -100,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'lembret
         }
     }
 }
-$titulo = 'Black Friday: 4 cursos por R$ ' . $precoBF . ' — TECH SANTOS BR';
+$titulo = 'Combo de Natal: 4 cursos por R$ ' . $precoBF . ' — TECH SANTOS BR';
 $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por R$ ' . $precoBF . ' à vista ou parcelado no cartão. Oferta válida até ' . BF_FIM_TEXTO . '.';
 ?>
 <!doctype html>
@@ -112,14 +98,14 @@ $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por 
 <meta name="description" content="<?= htmlspecialchars($descricao, ENT_QUOTES) ?>" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
-<meta property="og:url" content="https://techsantos.com.br/black-friday.php" />
+<meta property="og:url" content="https://techsantos.com.br/combo-natal.php" />
 <meta property="og:title" content="<?= htmlspecialchars($titulo, ENT_QUOTES) ?>" />
 <meta property="og:description" content="<?= htmlspecialchars($descricao, ENT_QUOTES) ?>" />
-<meta property="og:image" content="https://techsantos.com.br/assets/img/black-friday-og.jpg" />
+<meta property="og:image" content="https://techsantos.com.br/assets/img/combo-natal-og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="canonical" href="https://techsantos.com.br/black-friday.php" />
+<link rel="canonical" href="https://techsantos.com.br/combo-natal.php" />
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="stylesheet" href="assets/css/style.css?v=20261016" />
@@ -253,8 +239,8 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </div>
 
   <section class="bf-hero">
-    <span class="bf-tag">BLACK FRIDAY</span>
-    <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço Black Friday já aplicado · sem cupom para digitar</div><?php endif; ?>
+    <span class="bf-tag">COMBO DE NATAL</span>
+    <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
     <h1>A trilha completa para trabalhar com dados por <em>R$ <?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. Menos do que um curso sozinho.</p>
@@ -331,7 +317,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div><span>54 desafios de Python com cenários reais de empresa</span><em>incluso</em></div>
       <div><span>Acesso vitalício, sem prazo para terminar</span><em>incluso</em></div>
       <div class="tot"><span>Valor somando os cursos separados</span><s>R$ <?= $fmt($somaCentavos) ?></s></div>
-      <div class="hoje"><span>Hoje, na Black Friday</span><b>R$ <?= $precoBF ?></b></div>
+      <div class="hoje"><span>Hoje, no combo de Natal</span><b>R$ <?= $precoBF ?></b></div>
     </div>
     <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-stack" style="display:block;text-align:center">Quero tudo isso por R$ <?= $precoBF ?></a>
   </section>
@@ -339,7 +325,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 
   <?php if (!$ativa): ?>
   <div class="bf-closed">
-    <h2>A oferta de Black Friday foi encerrada.</h2>
+    <h2>A oferta de Natal foi encerrada.</h2>
     <p>Os cursos continuam à venda separadamente. <a href="/cursos.php">Ver os cursos →</a></p>
   </div>
   <?php else: ?>
@@ -394,23 +380,6 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <span><strong>Garantia incondicional de 7 dias:</strong> se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
   </div>
 
-  <section class="bf-sec bf-lembrete" id="lembrete">
-    <h2>Ainda não é a hora? Eu te aviso antes de acabar.</h2>
-    <p>Deixe seu e-mail e eu mando um lembrete no dia da Black Friday (27/11) e no último dia (30/11).</p>
-    <?php if ($lembreteOk): ?>
-    <div class="alert alert-success">Combinado! Você recebe o aviso em 27/11 e em 30/11.</div>
-    <?php else: ?>
-    <?php if ($lembreteErro): ?><div class="alert alert-error"><?= htmlspecialchars($lembreteErro, ENT_QUOTES) ?></div><?php endif; ?>
-    <form method="post" action="#lembrete" class="bf-lform" novalidate>
-      <?= csrf_field() ?>
-      <input type="hidden" name="acao" value="lembrete"><input type="hidden" name="utm_source">
-      <input type="text" name="l_nome" placeholder="Seu nome" maxlength="120" aria-label="Seu nome">
-      <input type="email" name="l_email" placeholder="Seu melhor e-mail" required aria-label="Seu e-mail">
-      <input type="tel" name="l_whatsapp" placeholder="WhatsApp (opcional)" maxlength="15" aria-label="WhatsApp">
-      <button type="submit">Me avise</button>
-    </form>
-    <?php endif; ?>
-  </section>
   <?php endif; ?>
 
   <section class="bf-faq">
@@ -434,7 +403,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 <div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$ <?= $precoBF ?></span><a href="#comprar" data-course-cta="bf-sticky">Quero o combo</a></div>
 <a class="wa-float" href="https://wa.me/5564992905785?text=<?= $whatsMsg ?>" target="_blank" rel="noopener" data-course-cta="bf-float-whatsapp" aria-label="Tirar dúvida no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span>Dúvidas? WhatsApp</span></a>
 <?php endif; ?>
-<script src="/assets/js/analytics-events.js?v=20261204-checkout"></script>
+<script src="/assets/js/analytics-events.js?v=20261204-natal"></script>
 <script>
 (function(){
   // Barra fixa no celular: aparece depois que o botão da primeira tela sai de vista e some quando a oferta está na tela.

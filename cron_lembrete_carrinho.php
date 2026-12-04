@@ -40,7 +40,7 @@ function avisar_dono_pedido(array $p): void
 // pagamento, não abandono precoce) e criados nos últimos 7 dias (não reenviar
 // pra pedidos antigos/de teste que já passaram do prazo de fazer sentido).
 $pendentes = $pdo->query(
-    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo Black Friday (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
+    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
      FROM pedidos p
      JOIN cursos c ON c.id = p.curso_id
      WHERE p.status = 'pendente' AND p.hotmart_transaction IS NULL
@@ -70,7 +70,7 @@ foreach ($pendentes as $p) {
 
 // Segundo e último lembrete, 24h depois: o mesmo e-mail de retomada (que já fala do parcelamento e do Pix).
 $segundo = $pdo->query(
-    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo Black Friday (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
+    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
      FROM pedidos p
      JOIN cursos c ON c.id = p.curso_id
      WHERE p.status = 'pendente' AND p.hotmart_transaction IS NULL
