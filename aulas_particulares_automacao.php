@@ -39,7 +39,7 @@ function aulas_create_payment(array $lead): ?array
 {
     $body=['items'=>[['title'=>$lead['interesse'].' — TECH SANTOS BR','quantity'=>1,'unit_price'=>round($lead['valor_centavos']/100,2),'currency_id'=>'BRL']],
         'payer'=>['name'=>$lead['nome'],'email'=>$lead['email']],
-        'back_urls'=>['success'=>'https://techsantos.com.br/aula-pagamento-retorno.php?id='.$lead['id'],'failure'=>'https://techsantos.com.br/aula-pagamento-retorno.php?id='.$lead['id'],'pending'=>'https://techsantos.com.br/aula-pagamento-retorno.php?id='.$lead['id']],
+        'back_urls'=>array_fill_keys(['success','failure','pending'],aula_retorno_url((int)$lead['id'])),
         'auto_return'=>'approved','external_reference'=>'AULA-'.$lead['id'],'notification_url'=>'https://techsantos.com.br/mercadopago-webhook.php','payment_methods'=>['installments'=>MERCADOPAGO_MAX_INSTALLMENTS]];
     $ch=curl_init('https://api.mercadopago.com/checkout/preferences');curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_HTTPHEADER=>['Authorization: Bearer '.MERCADOPAGO_ACCESS_TOKEN,'Content-Type: application/json'],CURLOPT_TIMEOUT=>20]);
     $response=curl_exec($ch);$code=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);if($response===false||$code<200||$code>=300){error_log('MP aula preference HTTP '.$code);return null;}$data=json_decode($response,true);$url=MERCADOPAGO_ENV==='production'?($data['init_point']??null):($data['sandbox_init_point']??$data['init_point']??null);return !empty($data['id'])&&$url?['id'=>$data['id'],'url'=>$url]:null;

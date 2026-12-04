@@ -125,6 +125,17 @@ function pedido_retorno_caminho(int $pedidoId): string
     return '/pagbank-retorno.php?pedido=' . $pedidoId . '&t=' . pedido_retorno_token($pedidoId);
 }
 
+/** Mesma proteção para aula-pagamento-retorno.php, também aberta por id sequencial. */
+function aula_retorno_token(int $leadId): string
+{
+    return hash_hmac('sha256', 'aula-retorno|' . $leadId, MERCADOPAGO_ACCESS_TOKEN);
+}
+
+function aula_retorno_url(int $leadId): string
+{
+    return 'https://techsantos.com.br/aula-pagamento-retorno.php?id=' . $leadId . '&t=' . aula_retorno_token($leadId);
+}
+
 /** Cria pedidos.compra_avisada_em na primeira vez; pedidos já pagos contam como avisados. */
 function compra_ensure_schema(PDO $pdo): void
 {
