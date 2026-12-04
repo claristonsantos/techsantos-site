@@ -15,6 +15,8 @@ $pdo = db();
 $cols = array_column($pdo->query("SHOW COLUMNS FROM social_posts")->fetchAll(), 'Field');
 if (!in_array('carousel_children', $cols, true)) $pdo->exec("ALTER TABLE social_posts ADD COLUMN carousel_children TEXT NULL");
 
+social_posts_ensure_poll_column($pdo);
+
 // Phase 1: pending posts whose time has come — create the container and move
 // to 'processando'. Every container (image or video) is published only in
 // Phase 2, after polling confirms Meta's side is actually done with it —
@@ -82,7 +84,7 @@ foreach ($due as $post) {
             }
             continue;
         } elseif ((string)$post['imagem_url'] === '') {
-            $containerId = meta_threads_create_container('TEXT', $text, null, $error);
+            $containerId = meta_threads_create_container('TEXT', $text, null, $error, false, [], threads_poll_options((string)($post['enquete_opcoes'] ?? '')));
         } else {
             $containerId = meta_threads_create_container($post['midia_tipo'] === 'video' ? 'VIDEO' : 'IMAGE', $text, (string)$post['imagem_url'], $error);
         }

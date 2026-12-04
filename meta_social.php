@@ -708,6 +708,20 @@ function threads_redirect_uri(): string
     return 'https://techsantos.com.br/admin/social_setup.php';
 }
 
+/** Opções de enquete, uma por linha. Devolve [] quando o campo está vazio. */
+function threads_poll_options(string $raw): array
+{
+    return array_values(array_filter(array_map('trim', preg_split('/\R/u', $raw) ?: []), static fn($o) => $o !== ''));
+}
+
+/** A coluna da enquete é criada na primeira execução (painel ou cron). */
+function social_posts_ensure_poll_column(PDO $pdo): void
+{
+    if (!$pdo->query("SHOW COLUMNS FROM social_posts LIKE 'enquete_opcoes'")->fetch()) {
+        $pdo->exec('ALTER TABLE social_posts ADD COLUMN enquete_opcoes VARCHAR(200) NULL');
+    }
+}
+
 function threads_graph_url(string $path): string
 {
     return 'https://graph.threads.net/v1.0/' . ltrim($path, '/');
@@ -763,9 +777,15 @@ function meta_threads_me(string $token, ?string &$error = null): ?array
  * Itens de carrossel passam $isCarouselItem=true (sem texto); o pai CAROUSEL
  * recebe os ids dos filhos em $children.
  */
-function meta_threads_create_container(string $mediaType, string $text, ?string $mediaUrl, ?string &$error = null, bool $isCarouselItem = false, array $children = []): ?string
+function meta_threads_create_container(string $mediaType, string $text, ?string $mediaUrl, ?string &$error = null, bool $isCarouselItem = false, array $children = [], array $pollOptions = []): ?string
 {
     $fields = ['media_type' => $mediaType, 'access_token' => threads_cfg('META_THREADS_TOKEN')];
+    // Enquete: só em post de texto, de 2 a 4 opções.
+    if ($mediaType === 'TEXT' && count($pollOptions) >= 2) {
+        $keys = ['option_a', 'option_b', 'option_c', 'option_d'];
+        $options = array_slice(array_values($pollOptions), 0, 4);
+        $fields['poll_attachment'] = json_encode(array_combine(array_slice($keys, 0, count($options)), $options), JSON_UNESCAPED_UNICODE);
+    }
     if ($text !== '' && !$isCarouselItem) $fields['text'] = $text;
     if ($mediaType === 'IMAGE') $fields['image_url'] = (string)$mediaUrl;
     if ($mediaType === 'VIDEO') $fields['video_url'] = (string)$mediaUrl;

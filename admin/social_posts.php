@@ -6,6 +6,7 @@ require_once __DIR__ . '/_partials.php';
 require_admin();
 
 $pdo = db();
+social_posts_ensure_poll_column($pdo);
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -43,6 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tipo = in_array($requestedType, $allowedTypes, true) ? $requestedType : 'feed';
         $linkUrl = $canal === 'facebook' && $tipo === 'feed' ? trim((string)($_POST['link_url'] ?? '')) : '';
         $agendadoPara = (string)($_POST['agendado_para'] ?? '');
+        $enquete = $canal === 'threads' ? threads_poll_options((string)($_POST['enquete_opcoes'] ?? '')) : [];
+        $enqueteInvalida = $enquete && (count($enquete) < 2 || count($enquete) > 4 || max(array_map('mb_strlen', $enquete)) > 25 || $imagemUrl !== '' || $tipo !== 'feed');
         $midiaTipo = $tipo === 'reels' ? 'video' : ($tipo === 'story' && ($_POST['midia_tipo'] ?? '') === 'video' ? 'video' : 'imagem');
 
         // Com link preenchido, o Facebook usa a própria página de destino como
@@ -54,6 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Preencha canal, legenda, imagem (ou link, no Facebook) e data/hora.';
         } elseif ($imagemUrl !== '' && !filter_var($imagemUrl, FILTER_VALIDATE_URL)) {
             $error = 'A imagem precisa ser uma URL pública (ex.: um link de assets/img/ do próprio site).';
+        } elseif ($enqueteInvalida) {
+            $error = 'Enquete: só em post de texto do Threads (Feed, sem imagem), com 2 a 4 opções de até 25 caracteres.';
         } elseif ($linkUrl !== '' && !filter_var($linkUrl, FILTER_VALIDATE_URL)) {
             $error = 'O link precisa ser uma URL pública válida.';
         } else {
@@ -105,6 +110,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     // Instagram e Threads não têm agendamento nativo — ficam na fila e o social_publish_cron.php publica na hora.
                     $ins->execute([$canal, $tipo, $midiaTipo, $legenda, $imagemUrl, null, date('Y-m-d H:i:s', $scheduledTs), 'pendente']);
+                }
+
+                if (!$error && $enquete) {
+                    $pdo->prepare('UPDATE social_posts SET enquete_opcoes = ? WHERE id = ?')->execute([implode("\n", $enquete), $pdo->lastInsertId()]);
                 }
 
                 if (!$error) {
@@ -221,6 +230,10 @@ admin_topbar('social');
       <div class="field">
         <label for="legenda">Legenda</label>
         <textarea id="legenda" name="legenda" rows="4" required><?= $editRow ? htmlspecialchars($editRow['legenda'], ENT_QUOTES) : '' ?></textarea>
+      </div>
+      <div class="field">
+        <label for="enquete_opcoes">Enquete (só Threads, post sem imagem): uma opção por linha, 2 a 4, até 25 caracteres</label>
+        <textarea id="enquete_opcoes" name="enquete_opcoes" rows="4"><?= htmlspecialchars((string)($_POST['enquete_opcoes'] ?? $editRow['enquete_opcoes'] ?? ''), ENT_QUOTES) ?></textarea>
       </div>
       <button type="submit" class="btn btn-primary"><?= $editRow ? 'Salvar alterações' : 'Agendar' ?></button>
       <?php if ($editRow): ?><a class="btn btn-ghost on-light" href="/admin/social_posts.php">Cancelar edição</a><?php endif; ?>
