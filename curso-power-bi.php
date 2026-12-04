@@ -114,7 +114,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
       </div>
       <div class="testimonial-stat">
         <span class="stars">★★★★★</span>
-        <span><span class="num">5.0</span> · 46 avaliações reais · 50+ alunos</span>
+        <span><span class="num">5.0</span> · 46 avaliações reais de aulas particulares · 50+ alunos</span>
         <a href="https://www.superprof.com.br/power-dax-linguagem-criacao-automacao-relatorios-com-integracao-share-point-one-drive-outros-banco.html" target="_blank" rel="noopener">Ver todas as avaliações no Superprof →</a>
       </div>
       <div class="testimonial-grid">

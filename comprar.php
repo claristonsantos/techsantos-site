@@ -206,7 +206,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
       </div>
       <div class="buy-social-stat">
         <span class="stars">★★★★★</span>
-        <span>5.0 · 46 avaliações reais de alunos · 50+ alunos</span>
+        <span>5.0 · 46 avaliações reais de aulas particulares · 50+ alunos</span>
         <a href="https://www.superprof.com.br/power-dax-linguagem-criacao-automacao-relatorios-com-integracao-share-point-one-drive-outros-banco.html" target="_blank" rel="noopener">Ver todas no Superprof →</a>
       </div>
       <div class="buy-testimonials">

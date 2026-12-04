@@ -161,7 +161,7 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
   <section class="ia-sec">
     <h2>Para quem é</h2>
     <p>Para quem já usa Excel ou Power BI no trabalho e quer entregar análises mais rápido, com mais qualidade, e ganhar destaque na empresa. Funciona com as versões gratuitas do ChatGPT e do Claude; o Copilot do Power BI entra como bônus para quem tem acesso pela empresa.</p>
-    <p>Quem dá as aulas: Clariston Santos, trabalha com Power BI desde 2018, nota 5,0 em 46 avaliações de alunos no Superprof.</p>
+    <p>Quem dá as aulas: Clariston Santos, trabalha com Power BI desde 2018, nota 5,0 em 46 avaliações de alunos de aulas particulares no Superprof.</p>
   </section>
 
   <div class="ia-offer" id="lista">
