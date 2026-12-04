@@ -243,10 +243,10 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
     <h1>A trilha completa para trabalhar com dados por <em>R$ <?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
-    <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. Menos do que um curso sozinho.</p>
+    <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. Menos do que o curso de Power BI sozinho.</p>
     <?php if ($ativa): ?>
     <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$ <?= $precoBF ?></a>
-    <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de alunos</span><span>Garantia incondicional de 7 dias</span><span>Acesso na hora</span></div>
+    <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 7 dias</span><span>Acesso na hora</span></div>
     <div class="bf-timer" id="bf-timer" data-fim="<?= htmlspecialchars(str_replace(' ', 'T', BF_FIM_UTC) . 'Z', ENT_QUOTES) ?>" aria-label="Tempo até o fim da oferta">
       <div><b data-u="d">--</b><small>dias</small></div>
       <div><b data-u="h">--</b><small>horas</small></div>
@@ -288,7 +288,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 
   <section class="bf-sec">
     <h2>Quem já estudou com o professor</h2>
-    <div class="bf-stars"><span>★★★★★</span> 5.0 · 46 avaliações reais de alunos no Superprof · canal no YouTube com mais de 22 mil visualizações</div>
+    <div class="bf-stars"><span>★★★★★</span> 5.0 · 46 avaliações reais de alunos de aulas particulares no Superprof · canal no YouTube com mais de 22 mil visualizações</div>
     <div class="bf-depo">
       <blockquote>“Amei a aula de Power BI do professor Clariston! Ele me ensinou de forma clara e objetiva e demonstrou dominar o assunto, além de ser muito atencioso. Super indico!”<cite>Thamirys</cite></blockquote>
       <blockquote>“Ótimo professor que realmente entende de Power BI. Aulas conceituais e práticas para a melhor fixação do conteúdo lecionado. Nota 10!”<cite>Leandro</cite></blockquote>
