@@ -4,6 +4,7 @@ if (php_sapi_name() !== 'cli') { http_response_code(403); exit('CLI only.'); }
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 require_once __DIR__ . '/lead_pipeline.php';
+require_once __DIR__ . '/promo_black_friday.php';
 
 // Resumo diário (09h Brasília) dos leads da aula grátis que precisam de
 // follow-up hoje. Não existe API de WhatsApp aqui — o e-mail traz um link
@@ -64,6 +65,10 @@ function followup_message(int $dias, string $preco): array
     if ($dias <= 4) {
         return ['D+3 · valor / dúvida',
             'Oi, tudo bem? Clariston da TECH SANTOS BR de novo. Uma pergunta rápida: hoje você usa mais Excel ou já mexe em Power BI no trabalho? Pergunto pra te indicar a aula do curso que mais vai te ajudar agora.'];
+    }
+    if (bf_ativa()) {
+        return ['D+7 · convite (combo)',
+            'Oi! Passando pra avisar: até ' . BF_FIM_TEXTO . ' tem o Combo de Natal, com Power BI, Excel, Python e Inglês completos por R$ ' . number_format(BF_PRECO_CENTAVOS / 100, 2, ',', '.') . ' (até 12x), com garantia de 7 dias. Quer dar uma olhada? https://techsantos.com.br/combo-natal.php?utm_source=whatsapp&utm_medium=followup&utm_campaign=natal-2026'];
     }
     return ['D+7 · convite',
         'Oi! Passando pra deixar o convite: o curso completo de Power BI tem 46 aulas práticas, certificado e suporte direto comigo' . ($preco ? ", por {$preco} (até 12x)" : '') . '. Se preferir algo sob medida, também faço aula particular ao vivo. Quer que eu te mande o link? https://techsantos.com.br/curso-power-bi.php'];

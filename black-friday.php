@@ -7,7 +7,7 @@ require_once __DIR__ . '/matriculas.php';
 require_once __DIR__ . '/promo_black_friday.php';
 
 // Combo de Natal (também aberto por /combo-natal.php). Oferta encerrada (31/12 23:59 BRT): quem chegar por link antigo (DM, e-mail, posts) vai para o catálogo.
-if (!bf_ativa()) { header('Location: /cursos.php', true, 301); exit; }
+if (!bf_ativa()) { header('Location: /cursos.php', true, 302); exit; }
 
 // Sessão antes de qualquer saída: sem isso o cookie do CSRF se perde (ver comprar.php).
 csrf_token();
@@ -241,11 +241,11 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   <section class="bf-hero">
     <span class="bf-tag">COMBO DE NATAL</span>
     <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
-    <h1>A trilha completa para trabalhar com dados por <em>R$ <?= $precoBF ?></em></h1>
+    <h1>A trilha completa para trabalhar com dados por <em>R$&nbsp;<?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
-    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$ <?= $precoBF ?></a>
+    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
     <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 7 dias</span><span>Acesso na hora</span></div>
     <div class="bf-timer" id="bf-timer" data-fim="<?= htmlspecialchars(str_replace(' ', 'T', BF_FIM_UTC) . 'Z', ENT_QUOTES) ?>" aria-label="Tempo até o fim da oferta">
       <div><b data-u="d">--</b><small>dias</small></div>
@@ -317,9 +317,9 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div><span>54 desafios de Python com cenários reais de empresa</span><em>incluso</em></div>
       <div><span>Acesso vitalício, sem prazo para terminar</span><em>incluso</em></div>
       <div class="tot"><span>Valor somando os cursos separados</span><s>R$ <?= $fmt($somaCentavos) ?></s></div>
-      <div class="hoje"><span>Hoje, no combo de Natal</span><b>R$ <?= $precoBF ?></b></div>
+      <div class="hoje"><span>Hoje, no combo de Natal</span><b>R$&nbsp;<?= $precoBF ?></b></div>
     </div>
-    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-stack" style="display:block;text-align:center">Quero tudo isso por R$ <?= $precoBF ?></a>
+    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-stack" style="display:block;text-align:center">Quero tudo isso por R$&nbsp;<?= $precoBF ?></a>
   </section>
   <?php endif; ?>
 
@@ -332,7 +332,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   <div class="bf-offer" id="comprar">
     <div class="bf-price">
       <div class="de">De <s>R$ <?= $fmt($somaCentavos) ?></s> por</div>
-      <div class="por">R$ <?= $precoBF ?></div>
+      <div class="por">R$&nbsp;<?= $precoBF ?></div>
       <div class="parc">à vista no Pix, ou parcelado em até 12x no cartão</div>
       <?php if ($economiaPct > 0): ?><span class="eco">Economia de <?= $economiaPct ?>%</span><?php endif; ?>
       <ul>
@@ -351,7 +351,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div class="alert alert-success">Você já tem os 4 cursos. <a href="/aluno/">Ir para a Área do Aluno →</a></div>
       <?php else: ?>
       <?php if ($alunoLogado): ?><p class="bf-note" style="margin:0 0 1rem;">Comprando como <strong><?= htmlspecialchars($alunoLogado['email'], ENT_QUOTES) ?></strong>: os cursos novos aparecem na sua Área do Aluno com o mesmo login.</p><?php endif; ?>
-      <form method="post" novalidate>
+      <form method="post" action="#comprar">
         <?= csrf_field() ?>
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium">
         <input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
@@ -368,7 +368,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
           <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A1A1AA">(opcional)</span></label>
           <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Quero os 4 cursos por R$ <?= $precoBF ?></button>
+        <button type="submit" class="btn btn-primary btn-block">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></button>
         <p class="bf-note">Você vai para o ambiente seguro do Mercado Pago para pagar com Pix ou cartão. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
       </form>
       <?php endif; ?>
@@ -400,7 +400,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </div>
 </footer>
 <?php if ($ativa): ?>
-<div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$ <?= $precoBF ?></span><a href="#comprar" data-course-cta="bf-sticky">Quero o combo</a></div>
+<div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$&nbsp;<?= $precoBF ?></span><a href="#comprar" data-course-cta="bf-sticky">Quero o combo</a></div>
 <a class="wa-float" href="https://wa.me/5564992905785?text=<?= $whatsMsg ?>" target="_blank" rel="noopener" data-course-cta="bf-float-whatsapp" aria-label="Tirar dúvida no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span>Dúvidas? WhatsApp</span></a>
 <?php endif; ?>
 <script src="/assets/js/analytics-events.js?v=20261204-natal"></script>

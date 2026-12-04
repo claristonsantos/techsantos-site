@@ -48,7 +48,7 @@ function marcar_pedido_pago(int $pedidoId, ?string $cpfDoPagamento = null, ?stri
         }
         $cpf = preg_replace('/\D/', '', (string)($pedido['cpf'] ?: ($cpfDoPagamento ?? ''))) ?: null;
         if ($cpf !== ($pedido['cpf'] ?: null)) $pdo->prepare('UPDATE pedidos SET cpf = ? WHERE id = ?')->execute([$cpf, $pedidoId]);
-        $dup = $pdo->prepare("SELECT id FROM alunos WHERE email = ? OR (cpf IS NOT NULL AND cpf != '' AND cpf = ?)");
+        $dup = $pdo->prepare("SELECT id, email FROM alunos WHERE email = ? OR (cpf IS NOT NULL AND cpf != '' AND cpf = ?)");
         $dup->execute([$pedido['email'], $cpf]); $existing = $dup->fetch();
         if ($existing) {
             $alunoId = (int)$existing['id'];
@@ -72,19 +72,23 @@ function marcar_pedido_pago(int $pedidoId, ?string $cpfDoPagamento = null, ?stri
     }
     try { lead_pipeline_mark_purchase($pdo, (string)$pedido['telefone']); }
     catch (Throwable $pipelineError) { error_log('Pipeline lead pedido ' . $pedidoId . ': ' . $pipelineError->getMessage()); }
-    if ($senhaGerada !== null) {
-        $cursoStmt=$pdo->prepare('SELECT nome, slug FROM cursos WHERE id=?'); $cursoStmt->execute([$pedido['curso_id']]);
-        $cursoRow=$cursoStmt->fetch() ?: [];
-        $cursoNome=$cursoRow['nome'] ?? 'Power BI Completo';
-        $cursoSlug=(string)($cursoRow['slug'] ?? 'power-bi');
-        if ($bonusId !== null) $cursoNome .= ' + curso de Excel (bônus Mês dos Professores)';
-        if ($comboIds) { $cursoNome = BF_NOME; $cursoSlug = 'power-bi'; }
-        $ok=send_enrollment_email($pedido['email'],$pedido['nome'],$senhaGerada,['nome'=>$cursoNome,'slug'=>$cursoSlug]);
-        $pdo->prepare("UPDATE pedidos SET email_status=?, email_tentativas=email_tentativas+1, email_enviado_em=IF(?,NOW(),email_enviado_em), email_ultimo_erro=? WHERE id=?")->execute([$ok?'enviado':'falha',$ok?1:0,$ok?null:'SMTP não confirmou o envio',$pedidoId]);
-        return ['status'=>'processado','pedido_id'=>$pedidoId,'aluno_id'=>$alunoId,'email_enviado'=>$ok];
-    }
-    $pdo->prepare("UPDATE pedidos SET email_status=IF(email_status='pendente','nao_necessario',email_status) WHERE id=?")->execute([$pedidoId]);
-    return ['status'=>'processado','pedido_id'=>$pedidoId,'aluno_id'=>$alunoId,'email_enviado'=>null];
+    $cursoStmt=$pdo->prepare('SELECT nome, slug FROM cursos WHERE id=?'); $cursoStmt->execute([$pedido['curso_id']]);
+    $cursoRow=$cursoStmt->fetch() ?: [];
+    $cursoNome=$cursoRow['nome'] ?? 'Power BI Completo';
+    $cursoSlug=(string)($cursoRow['slug'] ?? 'power-bi');
+    if ($bonusId !== null) $cursoNome .= ' + curso de Excel (bônus Mês dos Professores)';
+    if ($comboIds) { $cursoNome = BF_NOME; $cursoSlug = 'combo'; }
+    $curso = ['nome'=>$cursoNome,'slug'=>$cursoSlug];
+    // Conta nova recebe login e senha; quem já era aluno recebe o aviso de liberação, sem trocar a senha.
+    $ok = $senhaGerada !== null
+        ? send_enrollment_email($pedido['email'],$pedido['nome'],$senhaGerada,$curso)
+        : send_access_released_email($pedido['email'],$pedido['nome'],$curso);
+    $pdo->prepare("UPDATE pedidos SET email_status=?, email_tentativas=email_tentativas+1, email_enviado_em=IF(?,NOW(),email_enviado_em), email_ultimo_erro=? WHERE id=?")->execute([$ok?'enviado':'falha',$ok?1:0,$ok?null:'SMTP não confirmou o envio',$pedidoId]);
+    try {
+        $outraConta = !empty($existing['email']) && strcasecmp((string)$existing['email'], (string)$pedido['email']) !== 0 ? (string)$existing['email'] : null;
+        send_sale_notice_email($pedido, $cursoNome, $senhaGerada !== null, $ok, $outraConta);
+    } catch (Throwable $noticeError) { error_log('Aviso de venda pedido ' . $pedidoId . ': ' . $noticeError->getMessage()); }
+    return ['status'=>'processado','pedido_id'=>$pedidoId,'aluno_id'=>$alunoId,'email_enviado'=>$ok];
 }
 
 function reenviar_acesso_pedido(int $pedidoId): bool
@@ -93,7 +97,8 @@ function reenviar_acesso_pedido(int $pedidoId): bool
     $stmt->execute([$pedidoId]); $pedido=$stmt->fetch();
     if (!$pedido || empty($pedido['aluno_id'])) return false;
     $senha=bin2hex(random_bytes(5));
-    $ok=send_enrollment_email($pedido['email'],$pedido['nome'],$senha,['nome'=>$pedido['curso_nome'],'slug'=>$pedido['curso_slug']]);
+    $curso = bf_pedido_e_combo($pedido) ? ['nome'=>BF_NOME,'slug'=>'combo'] : ['nome'=>$pedido['curso_nome'],'slug'=>$pedido['curso_slug']];
+    $ok=send_enrollment_email($pedido['email'],$pedido['nome'],$senha,$curso);
     if($ok){
         $pdo->prepare('UPDATE alunos SET senha_hash=?, senha_temporaria=1, ativo=1 WHERE id=?')->execute([password_hash($senha,PASSWORD_DEFAULT),$pedido['aluno_id']]);
     }

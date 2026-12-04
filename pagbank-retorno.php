@@ -58,7 +58,7 @@ $contarCompra = $pago && (int)$pedido['horas_pago'] < 48;
     <?php if (($pedido['email_status'] ?? '') === 'nao_necessario'): ?>
     <p>Seu acesso ao curso <?= htmlspecialchars($pedido['curso_nome'], ENT_QUOTES) ?> já está liberado. Como você já é aluno, entre com o mesmo login e senha de sempre — o curso novo aparece na sua Área do Aluno.</p>
     <?php else: ?>
-    <p>Seu acesso ao curso <?= htmlspecialchars($pedido['curso_nome'], ENT_QUOTES) ?> já está liberado. Enviamos um e-mail para <strong><?= htmlspecialchars($pedido['email'], ENT_QUOTES) ?></strong> com seu login e senha provisória.</p>
+    <p>Seu acesso ao curso <?= htmlspecialchars($pedido['curso_nome'], ENT_QUOTES) ?> já está liberado. Enviamos um e-mail para <strong><?= htmlspecialchars($pedido['email'], ENT_QUOTES) ?></strong> com as instruções de acesso. Se você já era aluno, entre com o mesmo login e senha de sempre.</p>
     <?php endif; ?>
     <p style="margin-top:1.5rem;"><a class="btn btn-primary" href="/login.php">Acessar a Área do Aluno</a></p>
   <?php elseif (!$autorizado): ?>

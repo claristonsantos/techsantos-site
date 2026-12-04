@@ -656,7 +656,7 @@ footer.site.footer-compact .footer-bottom { justify-content: center; border-top:
 .blog-article h2 { font-family: 'Plex Sans', sans-serif; font-weight: 700; font-size: 1.4rem; margin: 2.25rem 0 0.9rem; color: var(--ink); }
 .blog-article p { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.1rem; }
 .blog-article p strong { color: var(--ink); }
-.blog-article a { color: var(--green-strong); }
+.blog-article a:not(.btn) { color: var(--green-strong); }
 .blog-article ul, .blog-article ol { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.75; margin: 0 0 1.1rem 1.3rem; }
 .blog-article li { margin-bottom: 0.4rem; }
 .blog-article video { width: 100%; max-width: 320px; display: block; margin: 1.5rem auto; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }

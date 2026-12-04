@@ -18,7 +18,7 @@ declare(strict_types=1);
 <meta name="description" content="A função LAMBDA permite nomear e reutilizar uma fórmula complexa como se fosse uma função nativa do Excel, sem escrever macro em VBA." />
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261204" />
 <?php require_once __DIR__ . '/../inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/../inc/google-analytics.php'; ?>
 </head>

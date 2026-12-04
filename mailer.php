@@ -151,11 +151,14 @@ function smtp_send_message(string $toEmail, string $subject, string $html, strin
 
 function send_enrollment_email(string $toEmail, string $toName, string $senha, array $curso): bool
 {
-    $subject = 'Sua vaga no curso ' . $curso['nome'] . ' está garantida — TECH SANTOS BR';
 
     // Resumo/módulos por curso: antes o e-mail listava sempre o Power BI, até pra quem comprou Excel/Python/Inglês.
     $slug = (string)($curso['slug'] ?? (stripos((string)$curso['nome'], 'Power BI') !== false ? 'power-bi' : ''));
+    $combo = $slug === 'combo';
+    $subject = $combo ? 'Seu Combo de Natal está liberado — TECH SANTOS BR' : 'Sua vaga no curso ' . $curso['nome'] . ' está garantida — TECH SANTOS BR';
+    $noQue = $combo ? 'no' : 'no curso';
     $resumos = [
+        'combo' => 'os 4 cursos completos (Excel, Power BI, Python e Inglês), com 235 videoaulas, exercícios práticos e certificado de conclusão em cada um',
         'power-bi' => '46 videoaulas, mais de 7 horas de conteúdo, laboratórios práticos guiados e certificado de conclusão ao final',
         'excel' => '17 módulos, 68 videoaulas com demonstração no Excel, avaliações, 2 simulados finais e certificado de conclusão',
         'python' => '14 módulos, 55 videoaulas, laboratório de código no navegador, 54 desafios práticos e certificado de conclusão',
@@ -178,6 +181,8 @@ function send_enrollment_email(string $toEmail, string $toName, string $senha, a
         'Módulo 13 — Encerramento & Avaliação Final',
     ];
     $primeiroModulo = $modulos[0] ?? 'Módulo 01';
+    $comeceTexto = $combo ? 'Os 4 cursos já estão na sua Área do Aluno: comece pelo que quiser.' : "Comece pelo {$primeiroModulo}, logo que entrar.";
+    $comeceHtml = $combo ? $comeceTexto : "Comece pelo <strong>{$primeiroModulo}</strong>, logo que entrar.";
     $modulosHtml = '';
     foreach ($modulos as $m) {
         $modulosHtml .= '<li style="margin-bottom:6px;">' . htmlspecialchars($m, ENT_QUOTES) . '</li>';
@@ -207,7 +212,7 @@ function send_enrollment_email(string $toEmail, string $toName, string $senha, a
         </td></tr>
         <tr><td style="padding:32px;">
           <h1 style="font-size:20px; margin:0 0 16px;">Oi, {$primeiroNome}! Sua vaga já está garantida</h1>
-          <p style="font-size:15px; line-height:1.6; color:#48546A; margin:0 0 20px;">Que bom ter você com a gente! Você garantiu sua vaga no curso <strong>{$cursoHtml}</strong>: {$resumo}. Abaixo estão seus dados de acesso e tudo o que vem por aí.</p>
+          <p style="font-size:15px; line-height:1.6; color:#48546A; margin:0 0 20px;">Que bom ter você com a gente! Você garantiu sua vaga {$noQue} <strong>{$cursoHtml}</strong>: {$resumo}. Abaixo estão seus dados de acesso e tudo o que vem por aí.</p>
 
           <table role="presentation" width="100%" style="background:#EBEEE3; border-radius:6px; margin-bottom:24px;">
             <tr><td style="padding:16px 20px;">
@@ -217,7 +222,7 @@ function send_enrollment_email(string $toEmail, string $toName, string $senha, a
             </td></tr>
           </table>
 
-          <p style="font-size:13px; color:#7C8798; margin:0 0 24px;">Por segurança, é só criar uma senha nova assim que você entrar pela primeira vez. Comece pelo <strong>{$primeiroModulo}</strong>, logo que entrar.</p>
+          <p style="font-size:13px; color:#7C8798; margin:0 0 24px;">Por segurança, é só criar uma senha nova assim que você entrar pela primeira vez. {$comeceHtml}</p>
 
           {$modulosBlocoHtml}
 
@@ -236,13 +241,13 @@ HTML;
     $text = <<<TEXT
 Oi, {$primeiroNome}!
 
-Que bom ter você com a gente! Sua vaga no curso {$curso['nome']} já está garantida: {$resumo}. Aqui vão seus dados de acesso e tudo o que vem por aí.
+Que bom ter você com a gente! Sua vaga {$noQue} {$curso['nome']} já está garantida: {$resumo}. Aqui vão seus dados de acesso e tudo o que vem por aí.
 
 Acesse em: https://techsantos.com.br/login.php
 Usuário (e-mail): {$toEmail}
 Senha provisória: {$senha}
 
-Por segurança, é só criar uma senha nova assim que você entrar pela primeira vez. Comece pelo {$primeiroModulo}, logo que entrar.
+Por segurança, é só criar uma senha nova assim que você entrar pela primeira vez. {$comeceTexto}
 
 {$modulosBlocoTexto}
 Qualquer dúvida é só responder este e-mail ou chamar a gente no WhatsApp {$waDisplay} ({$waLink}) — estamos por aqui!
@@ -253,7 +258,79 @@ Facebook: {$sFace}
 LinkedIn: {$sLinked}
 TEXT;
 
-    return send_html_email($toEmail, $subject, $html, $text);
+    $ok = send_html_email($toEmail, $subject, $html, $text);
+    // Cópia para o dono sem a senha do aluno.
+    if ($ok && strcasecmp($toEmail, OWNER_COPY_EMAIL) !== 0) {
+        $oculta = '(oculta na cópia)';
+        send_html_email(OWNER_COPY_EMAIL, '[Cópia] ' . $subject . ' → ' . $toEmail, str_replace($senhaHtml, $oculta, $html), str_replace($senha, $oculta, $text));
+    }
+    return $ok;
+}
+
+/** Compra de quem já tinha conta: avisa que o acesso foi liberado, sem mexer na senha. */
+function send_access_released_email(string $toEmail, string $toName, array $curso): bool
+{
+    $combo = ($curso['slug'] ?? '') === 'combo';
+    $subject = ($combo ? 'Seu Combo de Natal está liberado' : 'Seu curso ' . $curso['nome'] . ' está liberado') . ' — TECH SANTOS BR';
+    $primeiroNome = explode(' ', trim($toName))[0];
+    $nomeHtml = htmlspecialchars($primeiroNome, ENT_QUOTES);
+    $cursoHtml = htmlspecialchars($curso['nome'], ENT_QUOTES);
+    $oQue = $combo ? 'Os 4 cursos (Excel, Power BI, Python e Inglês) já estão' : 'O curso já está';
+    $login = 'https://techsantos.com.br/login.php';
+    $esqueci = 'https://techsantos.com.br/esqueci-senha.php';
+    $waLink = WHATSAPP_LINK;
+    $waDisplay = WHATSAPP_DISPLAY;
+    $footerHtml = email_footer_html();
+    $html = <<<HTML
+<!doctype html>
+<html lang="pt-BR">
+<body style="margin:0; padding:0; background:#F5F6F1; font-family: Arial, Helvetica, sans-serif; color:#10192B;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F1; padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" style="max-width:560px; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid #DBDECF;">
+        <tr><td style="background:#0F2440; padding:24px 32px;"><span style="color:#ffffff; font-size:18px; font-weight:bold;">TECH <span style="color:#6DC24D;">SANTOS BR</span></span></td></tr>
+        <tr><td style="padding:32px; font-size:15px; line-height:1.6; color:#48546A;">
+          <h1 style="font-size:20px; margin:0 0 16px; color:#10192B;">Oi, {$nomeHtml}! Pagamento confirmado</h1>
+          <p style="margin:0 0 16px;">Sua compra de <strong>{$cursoHtml}</strong> foi confirmada. {$oQue} na sua Área do Aluno, na conta que você já tinha.</p>
+          <p style="margin:0 0 24px; text-align:center;"><a href="{$login}" style="display:inline-block; background:#6DC24D; color:#0F2440; text-decoration:none; padding:12px 28px; border-radius:6px; font-weight:bold;">Entrar na Área do Aluno</a></p>
+          <p style="margin:0 0 16px;">Use o mesmo login e senha de sempre. Esqueceu a senha? <a href="{$esqueci}" style="color:#35762A;">Crie uma nova aqui</a>.</p>
+          <p style="margin:0; font-size:14px;">Não reconhece a conta ou não encontrou o curso? Responda este e-mail ou chame no <a href="{$waLink}" style="color:#35762A;">WhatsApp ({$waDisplay})</a>.</p>
+        </td></tr>
+{$footerHtml}
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+HTML;
+    $text = "Oi, {$primeiroNome}!\n\nSua compra de {$curso['nome']} foi confirmada. {$oQue} na sua Área do Aluno, na conta que você já tinha.\n\n"
+        . "Entrar: {$login}\nUse o mesmo login e senha de sempre. Esqueceu a senha? {$esqueci}\n\n"
+        . "Não reconhece a conta ou não encontrou o curso? Responda este e-mail ou chame no WhatsApp {$waDisplay} ({$waLink}).";
+    return send_html_email($toEmail, $subject, $html, $text, OWNER_COPY_EMAIL);
+}
+
+/** Aviso de venda para o dono, a cada pedido que vira pago. */
+function send_sale_notice_email(array $pedido, string $cursoNome, bool $contaNova, bool $emailOk, ?string $contaExistente = null): bool
+{
+    $valor = 'R$ ' . number_format(((int)($pedido['valor_centavos'] ?? 0)) / 100, 2, ',', '.');
+    $linhas = [
+        'Pedido' => '#' . (int)$pedido['id'],
+        'Curso' => $cursoNome,
+        'Valor' => $valor,
+        'Comprador' => (string)$pedido['nome'] . ' · ' . (string)$pedido['email'] . ' · ' . (string)($pedido['telefone'] ?? ''),
+        'Conta' => $contaNova ? 'nova (login e senha enviados)' : 'já era aluno (aviso de liberação, senha mantida)',
+        'E-mail ao comprador' => $emailOk ? 'enviado' : 'FALHOU: use "Reenviar acesso" no admin',
+        'Origem' => trim((string)($pedido['utm_source'] ?? '') . ' / ' . (string)($pedido['utm_medium'] ?? '') . ' / ' . (string)($pedido['utm_campaign'] ?? ''), ' /') ?: 'não informada',
+    ];
+    if ($contaExistente !== null) $linhas['Atenção'] = 'o CPF bateu com a conta ' . $contaExistente . '; o acesso foi liberado nela';
+    $html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#10192B"><h2>Venda confirmada: ' . htmlspecialchars($valor, ENT_QUOTES) . '</h2>';
+    $text = "Venda confirmada: {$valor}\n\n";
+    foreach ($linhas as $rotulo => $v) {
+        $html .= '<p style="margin:0 0 6px"><strong>' . $rotulo . ':</strong> ' . htmlspecialchars($v, ENT_QUOTES) . '</p>';
+        $text .= "{$rotulo}: {$v}\n";
+    }
+    $html .= '<p><a href="https://techsantos.com.br/admin/pedidos.php">Abrir Pedidos no admin</a></p></div>';
+    return send_html_email(OWNER_COPY_EMAIL, 'Venda #' . (int)$pedido['id'] . ': ' . $valor . ' · ' . $cursoNome, $html, $text);
 }
 
 function send_abandoned_cart_email(string $toEmail, string $toName, array $curso, float $valorReais, int $pedidoId = 0, string $preferenceId = ''): bool

@@ -18,7 +18,7 @@ declare(strict_types=1);
 <meta name="description" content="A Tabela Dinâmica resume, soma e agrupa milhares de linhas sem fórmula — só arrastando campos. Veja como montar a sua e evitar os erros mais comuns." />
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261204" />
 <?php require_once __DIR__ . '/../inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/../inc/google-analytics.php'; ?>
 <script type="application/ld+json">

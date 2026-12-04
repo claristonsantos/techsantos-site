@@ -18,7 +18,7 @@ declare(strict_types=1);
 <meta name="description" content="Dataflows Gen2 usa o Power Query pra transformar dados e envia direto pro Lakehouse, Warehouse ou outro destino, sem escrever um pipeline de ETL na mão." />
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261204" />
 <?php require_once __DIR__ . '/../inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/../inc/google-analytics.php'; ?>
 </head>

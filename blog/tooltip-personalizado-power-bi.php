@@ -18,7 +18,7 @@ declare(strict_types=1);
 <meta name="description" content="Cansou de lotar o relatório de gráfico só pra mostrar um detalhe a mais? Veja como criar Tooltip Personalizado no Power BI passo a passo." />
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261204" />
 <?php require_once __DIR__ . '/../inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/../inc/google-analytics.php'; ?>
 <script type="application/ld+json">

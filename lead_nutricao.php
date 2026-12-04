@@ -8,7 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 require_once __DIR__ . '/lead_pipeline.php';
-require_once __DIR__ . '/promo_combo.php';
+require_once __DIR__ . '/promo_black_friday.php';
 
 const NUTRICAO_SITE = 'https://techsantos.com.br';
 
@@ -70,15 +70,22 @@ function nutricao_email(int $etapa, int $leadId): array
                 "O que você constrói no curso completo de Power BI: {$curso}"];
     }
     $preco = 'R$ 89,90 à vista, ou parcelado em até 12x no cartão';
-    $combo = promo_combo_ativa()
-        ? '<p style="margin:0 0 14px;background:#FFF6DA;border:1px solid #F5B301;border-radius:6px;padding:10px 14px;"><strong>Mês dos Professores:</strong> comprando o Power BI até 31/10, o <strong>curso de Excel completo vem de presente</strong> (68 videoaulas, do básico às macros), na mesma conta.</p>'
-        : '';
-    $c = "<p style=\"margin:0 0 14px;\">Se as aulas grátis fizeram sentido para você, este é o momento de seguir. O curso completo de Power BI sai por <strong>{$preco}</strong>, com acesso vitalício e liberação na hora.</p>"
-       . $combo
-       . '<p style="margin:0 0 14px;"><strong>Garantia incondicional de 7 dias:</strong> se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</p>';
-    return [promo_combo_ativa() ? 'Power BI + Excel de presente, só até 31/10' : 'Seu próximo passo no Power BI',
-            nutricao_frame($leadId, 'Pronto para o curso completo?', $c, 'Quero o curso de Power BI', $comprar),
-            "Curso completo de Power BI: {$preco}. " . (promo_combo_ativa() ? 'Até 31/10 o curso de Excel vem de presente. ' : '') . $comprar];
+    $garantia = '<p style="margin:0 0 14px;"><strong>Garantia incondicional de 7 dias:</strong> se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</p>';
+    $abre = "<p style=\"margin:0 0 14px;\">Se as aulas grátis fizeram sentido para você, este é o momento de seguir. O curso completo de Power BI sai por <strong>{$preco}</strong>, com acesso vitalício e liberação na hora.</p>";
+    if (bf_ativa()) {
+        $precoCombo = 'R$ ' . number_format(BF_PRECO_CENTAVOS / 100, 2, ',', '.');
+        $combo = NUTRICAO_SITE . '/combo-natal.php?utm_source=email&utm_medium=nutricao&utm_campaign=lead_aula_gratis';
+        $c = $abre
+           . '<p style="margin:0 0 14px;background:#FFF6DA;border:1px solid #F5B301;border-radius:6px;padding:10px 14px;"><strong>Combo de Natal, até ' . BF_FIM_TEXTO . ':</strong> Power BI, Excel, Python e Inglês, os 4 cursos completos, por <strong>' . $precoCombo . '</strong>.</p>'
+           . $garantia
+           . '<p style="margin:0 0 14px;">Prefere só o Power BI? <a href="' . $comprar . '" style="color:#35762A;">Matricule-se aqui</a>.</p>';
+        return ['Power BI e mais 3 cursos por ' . $precoCombo . ' no Combo de Natal',
+                nutricao_frame($leadId, 'Pronto para o curso completo?', $c, 'Ver o Combo de Natal', $combo),
+                "Combo de Natal até " . BF_FIM_TEXTO . ": Power BI, Excel, Python e Inglês por {$precoCombo}: {$combo}\nSó o Power BI ({$preco}): {$comprar}"];
+    }
+    return ['Seu próximo passo no Power BI',
+            nutricao_frame($leadId, 'Pronto para o curso completo?', $abre . $garantia, 'Quero o curso de Power BI', $comprar),
+            "Curso completo de Power BI: {$preco}. {$comprar}"];
 }
 
 function nutricao_enviar(PDO $pdo, array $lead, int $etapa): bool

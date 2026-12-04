@@ -216,13 +216,14 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
       </div>
     </div>
 
+    <div id="matricula"></div>
     <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error, ENT_QUOTES) ?></div><?php endif; ?>
 
     <?php if ($jaMatriculado): ?>
     <div class="alert alert-success">Você já tem acesso a este curso. <a href="/aluno/curso.php?id=<?= (int)$curso['id'] ?>">Ir para o curso →</a></div>
     <?php elseif ($precoCentavos): ?>
     <?php if ($alunoLogado): ?><p class="buy-note" style="margin:0 0 1rem;">Comprando como <strong><?= htmlspecialchars($alunoLogado['email'], ENT_QUOTES) ?></strong>: depois do pagamento, o curso aparece na sua Área do Aluno com o mesmo login e senha.</p><?php endif; ?>
-    <form method="post" novalidate>
+    <form method="post" action="#matricula">
       <?= csrf_field() ?>
       <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium">
       <input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
