@@ -34,16 +34,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // Altera só a legenda de um post ainda na fila, sem recriar a linha (mantém mídia, carrossel e enquete).
+    if ($action === 'legenda') {
+        $id = (int)($_POST['id'] ?? 0);
+        $legenda = trim((string)($_POST['legenda'] ?? ''));
+        $stmt = $pdo->prepare("SELECT canal FROM social_posts WHERE id = ? AND status = 'pendente'");
+        $stmt->execute([$id]);
+        $canalPost = $stmt->fetchColumn();
+        if ($canalPost === false || $legenda === '' || ($canalPost === 'threads' && mb_strlen($legenda) > 500)) {
+            $error = 'Legenda não alterada: o post precisa estar pendente, com texto e, no Threads, até 500 caracteres.';
+        } else {
+            $pdo->prepare("UPDATE social_posts SET legenda = ? WHERE id = ? AND status = 'pendente'")->execute([$legenda, $id]);
+            header('Location: /admin/social_posts.php?msg=' . urlencode('Legenda atualizada.'));
+            exit;
+        }
+    }
+
     if ($action === 'save') {
         $id = (int)($_POST['id'] ?? 0);
         $canal = (string)($_POST['canal'] ?? '');
         $legenda = trim((string)($_POST['legenda'] ?? ''));
         $imagemUrl = trim((string)($_POST['imagem_url'] ?? ''));
-        $allowedTypes = $canal === 'instagram' ? ['feed', 'story', 'reels'] : ['feed', 'reels'];
+        $allowedTypes = $canal === 'instagram' ? ['feed', 'story', 'reels', 'carousel'] : ['feed', 'reels'];
         $requestedType = (string)($_POST['tipo'] ?? 'feed');
         $tipo = in_array($requestedType, $allowedTypes, true) ? $requestedType : 'feed';
         $linkUrl = $canal === 'facebook' && $tipo === 'feed' ? trim((string)($_POST['link_url'] ?? '')) : '';
         $agendadoPara = (string)($_POST['agendado_para'] ?? '');
+        $carrossel = $tipo === 'carousel' ? array_values(array_filter(array_map('trim', preg_split('/\R/u', (string)($_POST['carousel_urls'] ?? '')) ?: []))) : [];
+        if ($carrossel) $imagemUrl = $carrossel[0];
+        $carrosselInvalido = $tipo === 'carousel' && (count($carrossel) < 2 || count($carrossel) > 10 || count(array_filter($carrossel, fn($u) => filter_var($u, FILTER_VALIDATE_URL))) !== count($carrossel));
         $enquete = $canal === 'threads' ? threads_poll_options((string)($_POST['enquete_opcoes'] ?? '')) : [];
         $enqueteInvalida = $enquete && (count($enquete) < 2 || count($enquete) > 4 || max(array_map('mb_strlen', $enquete)) > 25 || $imagemUrl !== '' || $tipo !== 'feed');
         $midiaTipo = $tipo === 'reels' ? 'video' : ($tipo === 'story' && ($_POST['midia_tipo'] ?? '') === 'video' ? 'video' : 'imagem');
@@ -57,6 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Preencha canal, legenda, imagem (ou link, no Facebook) e data/hora.';
         } elseif ($imagemUrl !== '' && !filter_var($imagemUrl, FILTER_VALIDATE_URL)) {
             $error = 'A imagem precisa ser uma URL pública (ex.: um link de assets/img/ do próprio site).';
+        } elseif ($carrosselInvalido) {
+            $error = 'Carrossel: informe de 2 a 10 URLs públicas, uma por linha.';
         } elseif ($enqueteInvalida) {
             $error = 'Enquete: só em post de texto do Threads (Feed, sem imagem), com 2 a 4 opções de até 25 caracteres.';
         } elseif ($linkUrl !== '' && !filter_var($linkUrl, FILTER_VALIDATE_URL)) {
@@ -110,6 +131,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     // Instagram e Threads não têm agendamento nativo — ficam na fila e o social_publish_cron.php publica na hora.
                     $ins->execute([$canal, $tipo, $midiaTipo, $legenda, $imagemUrl, null, date('Y-m-d H:i:s', $scheduledTs), 'pendente']);
+                }
+
+                if (!$error && $carrossel) {
+                    $pdo->prepare('UPDATE social_posts SET carousel_urls = ? WHERE id = ?')->execute([json_encode($carrossel, JSON_UNESCAPED_SLASHES), $pdo->lastInsertId()]);
                 }
 
                 if (!$error && $enquete) {
@@ -207,6 +232,7 @@ admin_topbar('social');
             <option value="feed" <?= ($editRow['tipo'] ?? 'feed') === 'feed' ? 'selected' : '' ?>>Feed</option>
             <option value="story" <?= ($editRow['tipo'] ?? '') === 'story' ? 'selected' : '' ?>>Story</option>
             <option value="reels" <?= ($editRow['tipo'] ?? '') === 'reels' ? 'selected' : '' ?>>Reels</option>
+            <option value="carousel" <?= ($editRow['tipo'] ?? '') === 'carousel' ? 'selected' : '' ?>>Carrossel (só Instagram)</option>
           </select>
         </div>
         <div class="field" id="midiaFieldWrap">
@@ -221,6 +247,10 @@ admin_topbar('social');
         <label for="imagem_url">URL da imagem ou vídeo (pública)</label>
         <input type="url" id="imagem_url" name="imagem_url" placeholder="https://techsantos.com.br/assets/img/promo-curso-1.jpg" required
                value="<?= $editRow ? htmlspecialchars($editRow['imagem_url'], ENT_QUOTES) : '' ?>">
+      </div>
+      <div class="field">
+        <label for="carousel_urls">Carrossel: URLs das lâminas, uma por linha, 2 a 10 (a primeira vira a imagem do post)</label>
+        <textarea id="carousel_urls" name="carousel_urls" rows="4"><?= htmlspecialchars((string)($_POST['carousel_urls'] ?? implode("\n", json_decode((string)($editRow['carousel_urls'] ?? ''), true) ?: [])), ENT_QUOTES) ?></textarea>
       </div>
       <div class="field" id="linkFieldWrap">
         <label for="link_url">Link (só Facebook Feed — gera card clicável, substitui a imagem no preview)</label>
@@ -370,7 +400,7 @@ admin_topbar('social');
     function toggleImagemRequired() {
       var isFacebookFeed = document.getElementById('canal').value === 'facebook' && document.getElementById('tipo').value === 'feed';
       var hasLink = document.getElementById('link_url').value.trim() !== '';
-      document.getElementById('imagem_url').required = !(isFacebookFeed && hasLink);
+      document.getElementById('imagem_url').required = !(isFacebookFeed && hasLink) && document.getElementById('tipo').value !== 'carousel';
     }
 
     function toggleMidiaField() {
