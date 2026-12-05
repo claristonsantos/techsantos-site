@@ -115,7 +115,7 @@ $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por 
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <?php if ($ativa): ?>
 <script>
-// Abrir a página é só visualização; InitiateCheckout dispara ao começar o formulário (analytics-events.js).
+// Abrir a página é só visualização; InitiateCheckout dispara no envio do formulário (analytics-events.js).
 fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>, currency: 'BRL', content_name: <?= json_encode(BF_NOME, JSON_UNESCAPED_UNICODE) ?>}); if (window.tsTikTok) tsTikTok('ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>, currency: 'BRL', content_name: <?= json_encode(BF_NOME, JSON_UNESCAPED_UNICODE) ?>});
 </script>
 <?php endif; ?>
@@ -213,6 +213,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   footer.site { background: #050B16; border-top: 1px solid #1E3A5F; }
   /* Primeira tela no celular: preço de/por, botão e confiança antes de rolar (87% saíam sem rolar). */
   .bf-hero-de { color: #D4D4D8; font-size: 1rem; margin: 0 0 0.75rem; }
+  .bf-hero .bf-hero-pix { color: #D9F99D; font-size: .9rem; line-height: 1.45; max-width: 20rem; margin: -.25rem auto .9rem; text-wrap: balance; }
   .bf-hero-de s { font-family: 'Plex Mono', monospace; color: #A1A1AA; }
   .bf-hero-de span { background: #FACC15; color: #0B0B0F; font-weight: 800; font-size: 0.8rem; padding: 0.15rem 0.45rem; border-radius: 4px; }
   .bf-hero-cta { display: inline-block; margin-top: 1.25rem; background: #7ED956; color: #0B0B0F; font-weight: 800; font-size: 1.1rem; padding: 0.95rem 1.6rem; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 24px rgba(126, 217, 86, 0.35); }
@@ -235,7 +236,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 <body class="bf">
 <div class="bf-shell">
   <div class="bf-top">
-    <strong style="display:flex;align-items:center;gap:.5rem"><img src="/assets/img/logo.jpg" alt="" width="34" height="27" style="border-radius:4px;border:2px solid #fff">TECH <span>SANTOS</span> BR</strong>
+    <strong style="display:flex;align-items:center;gap:.5rem"><img src="/assets/img/combo/logo.webp" alt="" width="34" height="27" style="border-radius:4px;border:2px solid #fff">TECH <span>SANTOS</span> BR</strong>
     <a href="<?= $alunoLogado ? '/aluno/' : '/cursos.php' ?>"><?= $alunoLogado ? '← Área do Aluno' : 'Ver todos os cursos →' ?></a>
   </div>
 
@@ -244,6 +245,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
     <h1>A trilha completa para trabalhar com dados por <em>R$&nbsp;<?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
+    <?php if ($ativa): ?><div class="bf-hero-pix">⚡ Pague com Pix no ambiente seguro do Mercado Pago.</div><?php endif; ?>
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
     <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
@@ -258,9 +260,17 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </section>
 
   <div class="bf-grid">
-    <?php foreach ($cursos as $c): $v = curso_vitrine($c['slug']); ?>
+    <?php
+    // Capas leves só desta página; os originais continuam em uso nas outras páginas e nas aulas.
+    $capasLeves = [
+        '/assets/img/promo-curso-1.jpg' => '/assets/img/combo/power-bi.webp',
+        '/assets/img/curso-excel/m09/procx-basico.jpg' => '/assets/img/combo/excel.webp',
+        '/assets/img/curso-python/capa.jpg' => '/assets/img/combo/python.webp',
+        '/assets/img/curso-ingles/capa-dados-tecnologia.jpg' => '/assets/img/combo/ingles.webp',
+    ];
+    foreach ($cursos as $c): $v = curso_vitrine($c['slug']); ?>
     <article class="bf-card">
-      <img src="<?= htmlspecialchars($v['imagem'], ENT_QUOTES) ?>" alt="" loading="lazy" width="400" height="120">
+      <img src="<?= htmlspecialchars($capasLeves[$v['imagem']] ?? $v['imagem'], ENT_QUOTES) ?>" alt="" loading="lazy" width="400" height="120">
       <div>
         <h3><?= htmlspecialchars($c['nome'], ENT_QUOTES) ?></h3>
         <p><?= htmlspecialchars($v['etiqueta'], ENT_QUOTES) ?></p>
@@ -299,7 +309,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </section>
 
   <section class="bf-sec bf-quem">
-    <img src="/assets/img/logo.jpg" alt="Logo TECH SANTOS BR" width="96" height="75">
+    <img src="/assets/img/combo/logo.webp" alt="Logo TECH SANTOS BR" width="96" height="75">
     <div>
       <h2>Quem ensina</h2>
       <p><strong>Clariston Santos</strong>, fundador da TECH SANTOS BR. Trabalha com Business Intelligence e Power BI desde 2018, é parceiro Microsoft (Microsoft Partner Network) desde 2021 e já entregou dashboards para empresas de agronegócio, varejo, contabilidade e gestão de pessoas. Os cursos ensinam o que ele usa no dia a dia de projetos reais.</p>
@@ -404,7 +414,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 <div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$&nbsp;<?= $precoBF ?></span><a href="#comprar" data-course-cta="bf-sticky">Quero o combo</a></div>
 <a class="wa-float" href="https://wa.me/5564992905785?text=<?= $whatsMsg ?>" target="_blank" rel="noopener" data-course-cta="bf-float-whatsapp" aria-label="Tirar dúvida no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span>Dúvidas? WhatsApp</span></a>
 <?php endif; ?>
-<script src="/assets/js/analytics-events.js?v=20261204-natal"></script>
+<script src="/assets/js/analytics-events.js?v=20261205-envio"></script>
 <script>
 (function(){
   // Barra fixa no celular: aparece depois que o botão da primeira tela sai de vista e some quando a oferta está na tela.

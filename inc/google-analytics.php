@@ -7,4 +7,4 @@
 
   gtag('config', 'G-QD3YFBCMC6');
 </script>
-<script defer src="/assets/js/analytics-events.js?v=20261204-natal"></script>
+<script defer src="/assets/js/analytics-events.js?v=20261205-envio"></script>

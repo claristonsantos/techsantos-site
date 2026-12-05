@@ -21,7 +21,7 @@ Atualizado em 10/08/2026.
 | `video_complete` | `FreeLessonCompleted` | Aula grátis concluída | aula e título |
 | `generate_lead` | `Lead` | Telefone salvo com sucesso | WhatsApp e origem |
 | `contact` | `Contact` | Clique em link do WhatsApp | página, texto e URL |
-| `begin_checkout` | `InitiateCheckout` | Entrada no checkout | curso e moeda |
+| `begin_checkout` | `InitiateCheckout` | Envio do formulário de compra (desde 05/12/2026) | curso e moeda |
 | `purchase` | `Purchase` | Pagamento aprovado pelo Mercado Pago | pedido, valor, moeda e curso |
 
 ## Conversões recomendadas

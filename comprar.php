@@ -151,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <?php if ($precoCentavos): ?>
 <script>
-// Abrir a página é só visualização; InitiateCheckout dispara ao começar o formulário (analytics-events.js).
+// Abrir a página é só visualização; InitiateCheckout dispara no envio do formulário (analytics-events.js).
 window.tsCheckout = {value: <?= json_encode(round($precoCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, items: [{item_id: <?= json_encode($slug, JSON_HEX_TAG) ?>, item_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, item_category: 'Curso online'}]};
 fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name}); if (window.tsTikTok) tsTikTok('ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name});
 </script>
@@ -276,7 +276,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
     </div>
   </div>
 </footer>
-<script src="/assets/js/analytics-events.js?v=20261204-natal"></script>
+<script src="/assets/js/analytics-events.js?v=20261205-envio"></script>
 <script>
 (function(){
   var a=typeof window.techSantosAttribution==='function'?window.techSantosAttribution():{};

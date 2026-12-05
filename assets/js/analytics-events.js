@@ -164,13 +164,13 @@
   if (path.endsWith('/comprar.php')) {
     const form = document.querySelector('form[method="post"]');
     if (form) {
+      // Só no envio: focar um campo não é início de checkout (robôs de revisão de anúncio faziam isso).
       const begin = () => once('checkout_start', 'begin_checkout', checkoutData, 'InitiateCheckout', true);
-      form.addEventListener('focusin', begin);
       form.addEventListener('submit', function (event) {
         if (form.dataset.tracked) return;
         const filled = ['nome', 'email', 'telefone'].every((name) => (form.elements[name] && form.elements[name].value.trim() !== ''));
         if (!filled) return;
-        begin(); // aluno logado vem com os campos preenchidos e pode enviar sem focar nenhum
+        begin();
         event.preventDefault();
         form.dataset.tracked = '1';
         trackThenGo('add_payment_info', checkoutData, function () { form.submit(); });
@@ -184,18 +184,14 @@
     once('bf_view', 'view_item', combo);
     const checkout = document.querySelector('form[method="post"]:not(.bf-lform)');
     if (checkout) {
-      let started = false;
-      checkout.addEventListener('focusin', function () {
-        if (started) return;
-        started = true;
-        once('bf_begin', 'begin_checkout', { ...combo, content_name: 'Combo de Natal 4 cursos' }, 'InitiateCheckout', true);
-      });
       checkout.addEventListener('submit', function (event) {
         if (checkout.dataset.tracked) return;
-        const filled = ['nome', 'email', 'telefone'].every((name) => (checkout.elements[name] && checkout.elements[name].value.trim() !== ''));
+        // No combo o WhatsApp é opcional.
+        const filled = ['nome', 'email'].every((name) => (checkout.elements[name] && checkout.elements[name].value.trim() !== ''));
         if (!filled) return;
         event.preventDefault();
         checkout.dataset.tracked = '1';
+        once('bf_begin', 'begin_checkout', { ...combo, content_name: 'Combo de Natal 4 cursos' }, 'InitiateCheckout', true);
         trackThenGo('add_payment_info', combo, function () { checkout.submit(); });
       });
     }
