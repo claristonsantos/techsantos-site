@@ -203,7 +203,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
     <div class="buy-social">
       <div class="buy-social-stat yt">
         <span>▶️ Canal no YouTube com mais de 22 mil visualizações em tutoriais de Power BI</span>
-        <a href="https://www.youtube.com/@claristonsantos8129?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal →</a>
+        <a href="https://www.youtube.com/@techsantosbr?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal →</a>
       </div>
       <div class="buy-social-stat">
         <span class="stars">★★★★★</span>
