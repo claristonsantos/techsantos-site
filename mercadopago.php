@@ -145,6 +145,39 @@ function compra_ensure_schema(PDO $pdo): void
 }
 
 /**
+ * Dados do navegador que a Conversions API usa para ligar a compra ao anúncio.
+ * A confirmação chega pelo webhook, sem o navegador do comprador, então são
+ * guardados no pedido na hora do checkout e apagados depois do envio.
+ */
+function compra_meta_contexto(): array
+{
+    $contexto = [];
+    foreach (['fbp' => '_fbp', 'fbc' => '_fbc'] as $campo => $cookie) {
+        $valor = (string)($_COOKIE[$cookie] ?? '');
+        if (preg_match('/^fb\.\d\.\d+\.[A-Za-z0-9_\-.]{1,400}$/', $valor)) $contexto[$campo] = $valor;
+    }
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    if (filter_var($ip, FILTER_VALIDATE_IP)) $contexto['client_ip_address'] = $ip;
+    $agente = mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 400);
+    if ($agente !== '') $contexto['client_user_agent'] = $agente;
+    return $contexto;
+}
+
+/** Nunca interrompe o checkout: sem o contexto a compra ainda é enviada com e-mail e telefone. */
+function compra_guardar_contexto(PDO $pdo, int $pedidoId): void
+{
+    try {
+        if (!$pdo->query("SHOW COLUMNS FROM pedidos LIKE 'meta_contexto'")->fetch()) {
+            $pdo->exec('ALTER TABLE pedidos ADD COLUMN meta_contexto VARCHAR(2000) NULL DEFAULT NULL');
+        }
+        $json = json_encode(compra_meta_contexto(), JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        $pdo->prepare('UPDATE pedidos SET meta_contexto = ? WHERE id = ?')->execute([$json, $pedidoId]);
+    } catch (Throwable $e) {
+        error_log('Meta contexto pedido ' . $pedidoId . ': ' . $e->getMessage());
+    }
+}
+
+/**
  * Avisa Meta e GA4 da compra uma única vez por pedido, venha a confirmação do
  * webhook ou da reconciliação. Chamar compra_ensure_schema() ANTES de
  * marcar_pedido_pago(), senão o próprio pedido entraria como já avisado.
@@ -154,12 +187,15 @@ function compra_avisar(PDO $pdo, int $pedidoId): void
     $claim = $pdo->prepare("UPDATE pedidos SET compra_avisada_em = NOW() WHERE id = ? AND status = 'pago' AND compra_avisada_em IS NULL");
     $claim->execute([$pedidoId]);
     if ($claim->rowCount() === 0) return;
-    $stmt = $pdo->prepare('SELECT p.email,p.telefone,p.valor_centavos,p.ga4_client_id,c.nome AS curso_nome FROM pedidos p JOIN cursos c ON c.id=p.curso_id WHERE p.id=?');
+    // p.* porque meta_contexto só existe depois do primeiro checkout com este código.
+    $stmt = $pdo->prepare('SELECT p.*,c.nome AS curso_nome FROM pedidos p JOIN cursos c ON c.id=p.curso_id WHERE p.id=?');
     $stmt->execute([$pedidoId]);
     $pedido = $stmt->fetch();
     if (!$pedido) return;
-    try { meta_capi_send_purchase($pedidoId, $pedido['email'], $pedido['telefone'], $pedido['valor_centavos'] / 100, $pedido['curso_nome']); }
+    $contexto = json_decode((string)($pedido['meta_contexto'] ?? ''), true);
+    try { meta_capi_send_purchase($pedidoId, $pedido['email'], $pedido['telefone'], $pedido['valor_centavos'] / 100, $pedido['curso_nome'], is_array($contexto) ? $contexto : []); }
     catch (Throwable $e) { error_log('Meta CAPI pedido ' . $pedidoId . ': ' . $e->getMessage()); }
+    if (!empty($pedido['meta_contexto'])) $pdo->prepare('UPDATE pedidos SET meta_contexto = NULL WHERE id = ?')->execute([$pedidoId]);
     try { ga4_send_purchase($pedidoId, $pedido['ga4_client_id'], $pedido['valor_centavos'] / 100, $pedido['curso_nome']); }
     catch (Throwable $e) { error_log('GA4 pedido ' . $pedidoId . ': ' . $e->getMessage()); }
 }
@@ -171,9 +207,10 @@ function compra_avisar(PDO $pdo, int $pedidoId): void
  * signal for buyers whose browser blocks the client-side pixel (ad blockers,
  * Safari ITP), not a replacement for it.
  */
-function meta_capi_send_purchase(int $pedidoId, string $email, string $telefoneDigits, float $valor, string $cursoNome): void
+function meta_capi_send_purchase(int $pedidoId, string $email, string $telefoneDigits, float $valor, string $cursoNome, array $contexto = []): void
 {
     if (META_CAPI_ACCESS_TOKEN === '') {
+        error_log('Meta CAPI Purchase pedido ' . $pedidoId . ' não enviado: META_CAPI_ACCESS_TOKEN vazio');
         return;
     }
 
@@ -181,6 +218,9 @@ function meta_capi_send_purchase(int $pedidoId, string $email, string $telefoneD
     if ($telefoneDigits !== '') {
         $telefoneE164 = str_starts_with($telefoneDigits, '55') ? $telefoneDigits : '55' . $telefoneDigits;
         $userData['ph'] = [hash('sha256', $telefoneE164)];
+    }
+    foreach (['fbp', 'fbc', 'client_ip_address', 'client_user_agent'] as $campo) {
+        if (!empty($contexto[$campo])) $userData[$campo] = (string)$contexto[$campo];
     }
 
     $body = [
@@ -223,7 +263,10 @@ function meta_capi_send_purchase(int $pedidoId, string $email, string $telefoneD
  */
 function meta_capi_send_lesson_event(string $eventName, int $leadId, string $email, string $telefone, string $interesse, ?float $valor = null, array $requestContext = []): bool
 {
-    if (META_CAPI_ACCESS_TOKEN === '') return false;
+    if (META_CAPI_ACCESS_TOKEN === '') {
+        error_log('Meta CAPI aula ' . $eventName . ' não enviado: META_CAPI_ACCESS_TOKEN vazio');
+        return false;
+    }
     $emailNormalized = strtolower(trim($email));
     $phoneDigits = preg_replace('/\D/', '', $telefone) ?? '';
     if ($phoneDigits !== '' && !str_starts_with($phoneDigits, '55')) $phoneDigits = '55' . $phoneDigits;

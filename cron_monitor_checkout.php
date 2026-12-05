@@ -8,6 +8,7 @@ if (php_sapi_name() !== 'cli') {
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/promo_black_friday.php';
 
 const MONITOR_TEST_EMAIL = 'monitor.checkout@techsantos-interno.invalid';
 const MONITOR_ALERT_TO = 'claristonsantos@hotmail.com';
@@ -16,14 +17,14 @@ const MONITOR_ALERT_TO = 'claristonsantos@hotmail.com';
 const MONITOR_TEST_CPF = '52998224725';
 
 /**
- * Simula uma compra real de ponta a ponta (abre comprar.php, extrai o token
+ * Simula uma compra real de ponta a ponta (abre a página, extrai o token
  * CSRF, envia o formulário) e confere se o resultado é o esperado: um
  * redirecionamento real pro Mercado Pago. Detecta tanto "a página não
  * carrega" quanto bugs mais sutis como o de hoje (sessão iniciada tarde
  * demais, quebrando o CSRF em todo POST) — algo que só aparece numa compra
  * de verdade, não num simples "a página abre".
  */
-function checar_checkout(): array
+function checar_checkout(string $pagina): array
 {
     $jar = tempnam(sys_get_temp_dir(), 'ts_monitor_');
     $baseOpts = [
@@ -36,7 +37,7 @@ function checar_checkout(): array
 
     // O CDN da Hostinger (hcdn) às vezes responde 307 apontando pra própria URL;
     // o navegador segue sozinho, então o monitor também segue.
-    $ch = curl_init('https://techsantos.com.br/comprar.php');
+    $ch = curl_init('https://techsantos.com.br/' . $pagina);
     curl_setopt_array($ch, $baseOpts + [CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3]);
     $getResponse = curl_exec($ch);
     $getError = curl_error($ch);
@@ -44,7 +45,7 @@ function checar_checkout(): array
 
     if ($getResponse === false) {
         @unlink($jar);
-        return [false, "GET em comprar.php falhou: {$getError}"];
+        return [false, "GET em {$pagina} falhou: {$getError}"];
     }
 
     if (!preg_match('/name="csrf" value="([^"]+)"/', $getResponse, $m)) {
@@ -61,7 +62,7 @@ function checar_checkout(): array
         'telefone' => '64999999999',
     ]);
 
-    $ch = curl_init('https://techsantos.com.br/comprar.php');
+    $ch = curl_init('https://techsantos.com.br/' . $pagina);
     curl_setopt_array($ch, $baseOpts + [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $postFields,
@@ -74,7 +75,7 @@ function checar_checkout(): array
     @unlink($jar);
 
     if ($postResponse === false) {
-        return [false, "POST em comprar.php falhou: {$postError}"];
+        return [false, "POST em {$pagina} falhou: {$postError}"];
     }
 
     if ($httpCode !== 302 || !preg_match('/Location:\s*(\S+)/i', $postResponse, $loc) || !str_contains($loc[1], 'mercadopago.com.br')) {
@@ -87,10 +88,17 @@ function checar_checkout(): array
 
 // Até 3 tentativas: um 307 avulso do CDN no POST (ou uma falha de rede passageira)
 // não é checkout quebrado. Só alerta se falhar as 3 vezes.
-for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
-    [$ok, $detalhe] = checar_checkout();
-    if ($ok) break;
-    if ($tentativa < 3) sleep(10);
+$paginas = ['comprar.php'];
+if (bf_ativa()) $paginas[] = 'combo-natal.php'; // oferta encerrada: a página redireciona, não há o que testar
+
+$falhas = [];
+foreach ($paginas as $pagina) {
+    for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
+        [$ok, $detalhe] = checar_checkout($pagina);
+        if ($ok) break;
+        if ($tentativa < 3) sleep(10);
+    }
+    if (!$ok) $falhas[$pagina] = $detalhe;
 }
 
 // O teste bem-sucedido cria um pedido real (e chama a API de produção do
@@ -98,17 +106,21 @@ for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
 $pdo = db();
 $pdo->prepare('DELETE FROM pedidos WHERE email = ?')->execute([MONITOR_TEST_EMAIL]);
 
-if ($ok) {
-    echo date('Y-m-d H:i:s') . " - checkout ok\n";
+if (!$falhas) {
+    echo date('Y-m-d H:i:s') . " - checkout ok (" . implode(', ', $paginas) . ")\n";
     exit;
 }
 
-echo date('Y-m-d H:i:s') . " - FALHA: {$detalhe}\n";
+$nomes = implode(', ', array_keys($falhas));
+$detalhe = '';
+foreach ($falhas as $pagina => $texto) $detalhe .= "{$pagina}: {$texto}\n";
+
+echo date('Y-m-d H:i:s') . " - FALHA: {$detalhe}";
 
 $html = '<p style="font-family:Arial,sans-serif; font-size:15px;">'
-    . '<strong>O checkout do curso (comprar.php) parou de funcionar.</strong></p>'
-    . '<p style="font-family:Arial,sans-serif; font-size:14px; color:#48546A;">' . htmlspecialchars($detalhe, ENT_QUOTES) . '</p>'
-    . '<p style="font-family:Arial,sans-serif; font-size:13px; color:#7C8798;">Detectado automaticamente em ' . date('d/m/Y H:i:s') . '. Enquanto isso, nenhum aluno consegue comprar o curso.</p>';
-$text = "O checkout do curso (comprar.php) parou de funcionar.\n\n{$detalhe}\n\nDetectado automaticamente em " . date('d/m/Y H:i:s') . '. Enquanto isso, nenhum aluno consegue comprar o curso.';
+    . '<strong>O checkout parou de funcionar (' . htmlspecialchars($nomes, ENT_QUOTES) . ').</strong></p>'
+    . '<p style="font-family:Arial,sans-serif; font-size:14px; color:#48546A;">' . nl2br(htmlspecialchars($detalhe, ENT_QUOTES)) . '</p>'
+    . '<p style="font-family:Arial,sans-serif; font-size:13px; color:#7C8798;">Detectado automaticamente em ' . date('d/m/Y H:i:s') . '. Enquanto isso, quem tenta comprar por essa página não consegue pagar.</p>';
+$text = "O checkout parou de funcionar ({$nomes}).\n\n{$detalhe}\nDetectado automaticamente em " . date('d/m/Y H:i:s') . '. Enquanto isso, quem tenta comprar por essa página não consegue pagar.';
 
-send_html_email(MONITOR_ALERT_TO, '[URGENTE] Checkout do curso quebrado — techsantos.com.br', $html, $text);
+send_html_email(MONITOR_ALERT_TO, '[URGENTE] Checkout quebrado — techsantos.com.br', $html, $text);

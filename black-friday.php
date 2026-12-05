@@ -68,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ins = $pdo->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,oferta,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $ins->execute([$nome,$email,'',$telefoneDigits,$ancora['id'],BF_PRECO_CENTAVOS,BF_OFERTA,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: 'natal-2026',$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
         $pedidoId = (int)$pdo->lastInsertId();
+        compra_guardar_contexto($pdo, $pedidoId);
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];

@@ -105,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ins = db()->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $ins->execute([$nome,$email,$cpf,$telefoneDigits,$curso['id'],$precoCentavos,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: null,$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
         $pedidoId = (int)db()->lastInsertId();
+        compra_guardar_contexto(db(), $pedidoId);
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
