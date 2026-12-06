@@ -109,6 +109,67 @@ function mercadopago_get_preference_checkout_url(string $preferenceId): ?string
     return is_string($checkoutUrl) && $checkoutUrl !== '' ? $checkoutUrl : null;
 }
 
+/**
+ * Cria um pagamento Pix direto (sem passar pela tela do Checkout Pro). O webhook
+ * existente confirma pelo external_reference PEDIDO-<id>, como no cartão.
+ * Retorna ['id','qr_code','qr_base64','expira'] ou null.
+ */
+function mercadopago_create_pix_payment(array $pedido, string $notificationUrl): ?array
+{
+    $nomes = preg_split('/\s+/', trim((string)$pedido['nome']), 2) ?: [];
+    $body = [
+        'transaction_amount' => round($pedido['valor_centavos'] / 100, 2),
+        'description' => (string)($pedido['descricao'] ?? 'TECH SANTOS BR'),
+        'payment_method_id' => 'pix',
+        'external_reference' => 'PEDIDO-' . $pedido['id'],
+        'notification_url' => $notificationUrl,
+        'date_of_expiration' => (new DateTimeImmutable('+1 day', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d\TH:i:s.000P'),
+        'payer' => [
+            'email' => $pedido['email'],
+            'first_name' => $nomes[0] ?? '',
+            'last_name' => $nomes[1] ?? '',
+        ],
+    ];
+    if (!empty($pedido['cpf'])) {
+        $body['payer']['identification'] = ['type' => 'CPF', 'number' => $pedido['cpf']];
+    }
+    $ch = curl_init('https://api.mercadopago.com/v1/payments');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER => [
+            'Authorization: Bearer ' . MERCADOPAGO_ACCESS_TOKEN,
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'X-Idempotency-Key: pix-pedido-' . $pedido['id'],
+        ],
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 20,
+    ]);
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+    if ($response === false || $httpCode < 200 || $httpCode >= 300) {
+        error_log('MercadoPago create_pix failed: HTTP ' . $httpCode . ' ' . $curlError . ' body=' . mb_substr((string)$response, 0, 500));
+        return null;
+    }
+    $data = json_decode($response, true);
+    $td = is_array($data) ? ($data['point_of_interaction']['transaction_data'] ?? null) : null;
+    if (!is_array($td) || empty($data['id']) || empty($td['qr_code'])) {
+        error_log('MercadoPago create_pix: resposta sem QR');
+        return null;
+    }
+    return ['id' => (string)$data['id'], 'qr_code' => (string)$td['qr_code'], 'qr_base64' => (string)($td['qr_code_base64'] ?? ''), 'expira' => (string)($data['date_of_expiration'] ?? '')];
+}
+
+/** Token que libera a página do Pix (pedido + pagamento). */
+function pix_pagina_token(int $pedidoId, string $paymentId): string
+{
+    return hash_hmac('sha256', 'pix|' . $pedidoId . '|' . $paymentId, MERCADOPAGO_ACCESS_TOKEN);
+}
+
 function mercadopago_resume_token(int $pedidoId, string $preferenceId): string
 {
     return hash_hmac('sha256', $pedidoId . '|' . $preferenceId, MERCADOPAGO_ACCESS_TOKEN);

@@ -72,13 +72,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
-        $checkout = mercadopago_create_preference(
+        if (($_POST['metodo'] ?? '') === 'pix') {
+            // Pix direto: QR na própria página, sem login nem CPF. Cartão segue no botão normal.
+            $pix = mercadopago_create_pix_payment(
+                ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => '', 'valor_centavos' => BF_PRECO_CENTAVOS, 'descricao' => BF_NOME],
+                $scheme . '://' . $host . '/mercadopago-webhook.php'
+            );
+            if ($pix !== null) {
+                $pdo->prepare('UPDATE pedidos SET mercadopago_payment_id = ? WHERE id = ? AND mercadopago_payment_id IS NULL')->execute([$pix['id'], $pedidoId]);
+                header('Location: /pix.php?pedido=' . $pedidoId . '&p=' . rawurlencode($pix['id']) . '&t=' . pix_pagina_token($pedidoId, $pix['id']));
+                exit;
+            }
+            $error = 'Não foi possível gerar o Pix agora. Tente o botão de cartão ou Pix pelo Mercado Pago, ou fale conosco pelo WhatsApp.';
+        }
+        if ($error === null) $checkout = mercadopago_create_preference(
             ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => '', 'telefone_digits' => $telefoneDigits, 'valor_centavos' => BF_PRECO_CENTAVOS],
             ['id' => $ancora['id'], 'nome' => BF_NOME, 'slug' => 'combo-natal'],
             $scheme . '://' . $host . pedido_retorno_caminho($pedidoId),
             $scheme . '://' . $host . '/mercadopago-webhook.php'
         );
-        if ($checkout === null) {
+        if ($error !== null) {
+            // erro do Pix já definido acima
+        } elseif ($checkout === null) {
             $error = 'Não foi possível iniciar o pagamento agora. Tente novamente em instantes ou fale conosco pelo WhatsApp.';
         } else {
             $pdo->prepare('UPDATE pedidos SET mercadopago_preference_id = ? WHERE id = ?')->execute([$checkout['id'], $pedidoId]);
@@ -379,8 +394,11 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
           <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A1A1AA">(opcional)</span></label>
           <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></button>
-        <p class="bf-note">Você vai para o ambiente seguro do Mercado Pago para pagar com Pix ou cartão. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
+        <input type="hidden" name="metodo" value="">
+        <button type="submit" class="btn btn-primary btn-block" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
+        <p class="bf-note" style="margin:.5rem 0 .9rem;text-align:center;">Pix na hora, sem login e sem CPF. O QR aparece aqui mesmo.</p>
+        <button type="submit" class="btn btn-ghost btn-block" onclick="this.form.elements.metodo.value=''">Prefiro cartão (até 12x)</button>
+        <p class="bf-note">O cartão abre o ambiente seguro do Mercado Pago. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
       </form>
       <?php endif; ?>
     </div>
