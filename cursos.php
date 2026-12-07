@@ -11,12 +11,12 @@ $cursos = cursos_a_venda_ordenados(db());
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href="https://techsantos.com.br/cursos.php" />
-<title>Cursos online de Excel, Power BI e Microsoft Fabric | TECH SANTOS BR</title>
-<meta name="description" content="Cursos online em português de Excel, Power BI e Microsoft Fabric, com avaliações, simulados, certificado e acesso imediato. Escolha seu curso e comece hoje." />
+<title>Cursos online de Excel, Power BI, Python, Inglês e Microsoft Fabric | TECH SANTOS BR</title>
+<meta name="description" content="Cursos online em português de Excel, Power BI, Python, Inglês e Microsoft Fabric, com avaliações, simulados, certificado e acesso imediato. Escolha seu curso e comece hoje." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:url" content="https://techsantos.com.br/cursos.php" />
-<meta property="og:title" content="Cursos online de Excel, Power BI e Microsoft Fabric" />
+<meta property="og:title" content="Cursos online de Excel, Power BI, Python, Inglês e Microsoft Fabric" />
 <meta property="og:description" content="Do Excel do zero ao Microsoft Fabric: cursos com teoria completa, áudio, avaliações, simulados e certificado. Com Clariston Santos." />
 <meta property="og:image" content="https://techsantos.com.br/assets/img/promo-curso-1.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -63,7 +63,7 @@ $cursos = cursos_a_venda_ordenados(db());
       </div>
       <p class="eyebrow on-dark">Cursos online TECH SANTOS BR</p>
       <h1>Escolha seu curso e comece <em>hoje</em>.</h1>
-      <p class="lead">Excel, Power BI e Microsoft Fabric em português, com teoria completa, áudio em todas as aulas, avaliações, simulados e certificado de conclusão. Uma trilha do primeiro contato com planilhas até a engenharia de dados.</p>
+      <p class="lead">Excel, Power BI, Python, Inglês e Microsoft Fabric em português, com teoria completa, áudio em todas as aulas, avaliações, simulados e certificado de conclusão. Uma trilha do primeiro contato com planilhas até a engenharia de dados.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#catalogo">Ver os cursos</a>
         <a class="btn btn-ghost" href="/login.php">Já sou aluno</a>
@@ -123,6 +123,10 @@ $cursos = cursos_a_venda_ordenados(db());
           <p class="proof-num">Empresas</p>
           <p class="proof-t">Treinamento para equipes e implementação de Power BI na sua empresa. <a href="/treinamentos.html">Ver treinamentos →</a></p>
         </div>
+        <div class="proof-card">
+          <p class="proof-num">Novo</p>
+          <p class="proof-t">Minicurso Power BI com IA: lista de espera aberta, preço de fundador R$ 47. <a href="/power-bi-com-ia.php">Entrar na lista de espera →</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -162,6 +166,7 @@ $cursos = cursos_a_venda_ordenados(db());
     </div>
     <div class="footer-bottom">
       <span>© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29 · Simples Nacional</span>
+      <span><a href="/termos.html">Termos de Uso</a> · <a href="/privacidade.html">Privacidade</a></span>
     </div>
   </div>
 </footer>

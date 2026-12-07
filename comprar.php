@@ -70,11 +70,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cpf = '';
     $telefoneDigits = preg_replace('/\D/', '', (string)($_POST['telefone'] ?? '')) ?? '';
 
-    if ($nome === '' || $email === '' || $telefoneDigits === '') {
-        $error = 'Preencha nome, e-mail e telefone.';
+    if ($nome === '' || $email === '') {
+        $error = 'Preencha nome e e-mail.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'E-mail inválido.';
-    } elseif (strlen($telefoneDigits) < 10) {
+    } elseif ($telefoneDigits !== '' && strlen($telefoneDigits) < 10) {
         $error = 'Telefone inválido. Use DDD + número, ex.: 64999998888.';
     } elseif ($cupomInvalido) {
         $error = 'Cupom inválido ou expirado. Confira o código ou finalize sem cupom.';
@@ -252,8 +252,8 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
         <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
       </div>
       <div class="field">
-        <label for="telefone">Telefone (com DDD)</label>
-        <input type="tel" id="telefone" name="telefone" required maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
+        <label for="telefone">Telefone (com DDD) (opcional)</label>
+        <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
       </div>
       <div class="field">
         <label for="cupom">Cupom de desconto <span style="font-weight:400;color:var(--ink-faint)">(opcional)</span></label>
@@ -261,12 +261,13 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
       </div>
       <button type="submit" class="btn btn-primary btn-block">Ir para o pagamento</button>
       <p class="buy-note">Você será redirecionado ao ambiente seguro do Mercado Pago para concluir com cartão ou Pix. O acesso é liberado por e-mail assim que o pagamento for confirmado.</p>
+      <p class="buy-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
     </form>
     <?php endif; ?>
 
     <div class="buy-guarantee">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      <span><strong>Garantia incondicional de 7 dias:</strong> se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
+      <span><strong>Garantia incondicional de 30 dias:</strong> se em até 30 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
     </div>
 
     <div class="buy-alt">
@@ -290,6 +291,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
     </div>
     <div class="footer-bottom">
       <span>© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29</span>
+      <span><a href="/termos.html">Termos de Uso</a> · <a href="/privacidade.html">Privacidade</a></span>
     </div>
   </div>
 </footer>
