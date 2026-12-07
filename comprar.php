@@ -5,6 +5,7 @@ require_once __DIR__ . '/mercadopago.php';
 require_once __DIR__ . '/cursos_catalogo.php';
 require_once __DIR__ . '/matriculas.php';
 require_once __DIR__ . '/promo_combo.php';
+require_once __DIR__ . '/cupom.php';
 
 // Precisa iniciar a sessão AQUI, antes de qualquer saída de HTML — o
 // formulário só chama csrf_field() lá embaixo, no meio do body, e a essa
@@ -31,6 +32,14 @@ $urlCompra = '/comprar.php' . ($slug === 'power-bi' ? '' : '?curso=' . rawurlenc
 $nomeCurso = $curso['nome'] ?? 'Power BI Completo';
 $precoCentavos = $curso['preco_centavos'] ?? null;
 $precoFormatado = $precoCentavos ? number_format($precoCentavos / 100, 2, ',', '.') : null;
+
+// Cupom de desconto (TECH10): o código vem do campo do formulário ou de
+// ?cupom=TECH10 no link; a validação e o desconto são sempre no servidor.
+$cupomDigitado = strtoupper(trim((string)($_POST['cupom'] ?? $_GET['cupom'] ?? '')));
+$cupom = $cupomDigitado !== '' ? cupom_validar($cupomDigitado, $slug) : null;
+$cupomInvalido = $cupomDigitado !== '' && $cupom === null;
+$valorCentavos = ($precoCentavos && $cupom) ? cupom_aplicar($precoCentavos, $cupom['desconto_pct']) : $precoCentavos;
+$valorFormatado = $valorCentavos ? number_format($valorCentavos / 100, 2, ',', '.') : null;
 $whatsMsg = rawurlencode('Olá! Quero fazer a matrícula no curso ' . $nomeCurso . '.');
 
 // Aluno logado comprando pela Área do Aluno: preenche os dados e avisa se já tem o curso.
@@ -67,7 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'E-mail inválido.';
     } elseif (strlen($telefoneDigits) < 10) {
         $error = 'Telefone inválido. Use DDD + número, ex.: 64999998888.';
-    } elseif (!$precoCentavos) {
+    } elseif ($cupomInvalido) {
+        $error = 'Cupom inválido ou expirado. Confira o código ou finalize sem cupom.';
+    } elseif (!$valorCentavos) {
         $error = 'Este curso ainda não tem um preço configurado para venda online. Fale conosco pelo WhatsApp.';
     } else {
         // O cookie _ga tem o formato GA1.1.<client_id parte1>.<parte2> — as
@@ -102,15 +113,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $utm['utm_content'] = mb_substr(trim($ftRef . ($ftApp !== '' ? '|' . $ftApp : ''), '|'), 0, 150);
             if ($utm['landing_page'] === '' && $ftLanding !== '') $utm['landing_page'] = $ftLanding;
         }
-        $ins = db()->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)');
-        $ins->execute([$nome,$email,$cpf,$telefoneDigits,$curso['id'],$precoCentavos,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: null,$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
+        cupom_ensure_schema(db());
+        $ins = db()->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,cupom,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+        $ins->execute([$nome,$email,$cpf,$telefoneDigits,$curso['id'],$valorCentavos,$cupom['codigo'] ?? null,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: null,$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
         $pedidoId = (int)db()->lastInsertId();
         compra_guardar_contexto(db(), $pedidoId);
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
         $checkout = mercadopago_create_preference(
-            ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => $cpf, 'telefone_digits' => $telefoneDigits, 'valor_centavos' => $precoCentavos],
+            ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => $cpf, 'telefone_digits' => $telefoneDigits, 'valor_centavos' => $valorCentavos],
             $curso,
             $scheme . '://' . $host . pedido_retorno_caminho($pedidoId),
             $scheme . '://' . $host . '/mercadopago-webhook.php'
@@ -152,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if ($precoCentavos): ?>
 <script>
 // Abrir a página é só visualização; InitiateCheckout dispara no envio do formulário (analytics-events.js).
-window.tsCheckout = {value: <?= json_encode(round($precoCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, items: [{item_id: <?= json_encode($slug, JSON_HEX_TAG) ?>, item_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, item_category: 'Curso online'}]};
+window.tsCheckout = {value: <?= json_encode(round($valorCentavos / 100, 2)) ?>, currency: 'BRL', content_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, items: [{item_id: <?= json_encode($slug, JSON_HEX_TAG) ?>, item_name: <?= json_encode($nomeCurso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>, item_category: 'Curso online'}]};
 fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name}); if (window.tsTikTok) tsTikTok('ViewContent', {value: window.tsCheckout.value, currency: 'BRL', content_name: window.tsCheckout.content_name});
 </script>
 <?php endif; ?>
@@ -191,7 +203,8 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
   <div class="buy-card">
     <h1>Matricule-se no <?= htmlspecialchars($nomeCurso, ENT_QUOTES) ?></h1>
     <?php if ($precoFormatado): ?>
-      <p class="buy-price">R$ <?= $precoFormatado ?> <small>à vista, ou parcelado em até 12x no cartão</small></p>
+      <p class="buy-price"><?php if ($cupom): ?><s style="font-size:1.1rem;color:var(--ink-faint)">R$ <?= $precoFormatado ?></s> <?php endif; ?>R$ <?= $valorFormatado ?> <small>à vista, ou parcelado em até 12x no cartão</small></p>
+      <?php if ($cupom): ?><p class="buy-note" style="margin:-1rem 0 1.5rem;color:var(--green-strong)">✓ Cupom <?= htmlspecialchars($cupom['codigo'], ENT_QUOTES) ?> aplicado: <?= (int)$cupom['desconto_pct'] ?>% de desconto.</p><?php endif; ?>
     <?php endif; ?>
     <?= $slug === PROMO_COMBO_CURSO_PAGO ? promo_combo_banner() : '' ?>
     <ul class="buy-includes">
@@ -241,6 +254,10 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
       <div class="field">
         <label for="telefone">Telefone (com DDD)</label>
         <input type="tel" id="telefone" name="telefone" required maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
+      </div>
+      <div class="field">
+        <label for="cupom">Cupom de desconto <span style="font-weight:400;color:var(--ink-faint)">(opcional)</span></label>
+        <input type="text" id="cupom" name="cupom" maxlength="20" placeholder="Ex.: TECH10" value="<?= $valorCampo('cupom', $cupomDigitado) ?>">
       </div>
       <button type="submit" class="btn btn-primary btn-block">Ir para o pagamento</button>
       <p class="buy-note">Você será redirecionado ao ambiente seguro do Mercado Pago para concluir com cartão ou Pix. O acesso é liberado por e-mail assim que o pagamento for confirmado.</p>
