@@ -8,6 +8,10 @@ RewriteRule ^ https://techsantos.com.br%{REQUEST_URI} [R=301,L]
 # A home canonica nao inclui index.html.
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
 RewriteRule ^index\.html$ https://techsantos.com.br/ [R=301,L]
+
+# O combo agora vive em /combo-natal.php; /black-friday.php segue existindo
+# apenas como include interno (combo-natal.php faz require dele via filesystem).
+Redirect 301 /black-friday.php https://techsantos.com.br/combo-natal.php
 RedirectMatch 301 ^/assets/social-video/(?!quem-e-clariston-santos\.mp4$)(.+)$ https://media.techsantos.com.br/reels/$1
 RedirectMatch 301 ^/assets/videos-preview/(.+)$ https://media.techsantos.com.br/previews/$1
 <IfModule mod_headers.c>

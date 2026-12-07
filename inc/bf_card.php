@@ -24,7 +24,7 @@ function bf_card(string $origem, string $titulo = 'Aprenda a fazer isso (e muito
         . '<div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem;">' . $chips . '</div>'
         . '<p style="margin:0 0 1.2rem;font:600 1rem/1.4 system-ui,sans-serif;color:#CBD5E1;">'
         . 'De <s style="text-decoration-color:#EF4444;">R$ 296,70</s> por <strong style="color:#7ED956;font-size:1.6rem;">R$ 119,90</strong>'
-        . ' · acesso vitalício · garantia incondicional de 7 dias · parcelado em até 12x</p>'
+        . ' · acesso vitalício · garantia incondicional de 30 dias · parcelado em até 12x</p>'
         . '<a href="' . $e($href) . '" data-course-cta="' . $e('bf-card-' . $origem) . '" style="display:inline-block;background:#7ED956;color:#0F2440;'
         . 'font:800 1.05rem/1 system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:.95rem 1.6rem;">Ver a oferta →</a>'
         . '</div></aside>';

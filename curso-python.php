@@ -91,7 +91,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Python para Dados', currenc
         <a class="btn btn-primary" href="<?= $urlCompra ?>" data-course-cta="python_hero_buy">Começar agora<?= $precoFormatado ? ' por R$ ' . $precoFormatado : '' ?></a>
         <a class="btn btn-ghost" href="#curriculo" data-course-cta="python_hero_curriculum">Ver o currículo</a>
       </div>
-      <p class="hero-assurance">Acesso imediato · suporte direto · garantia incondicional de 7 dias</p>
+      <p class="hero-assurance">Acesso imediato · suporte direto · garantia incondicional de 30 dias</p>
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">55</div><div class="kpi-label">aulas em 14 módulos, do zero ao Python para dados</div></div>
         <div class="kpi-tile"><div class="kpi-num">54</div><div class="kpi-label">desafios de cenário: você escreve o script e o site confere</div></div>
@@ -384,7 +384,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Python para Dados', currenc
             <a class="btn btn-primary" href="<?= $urlCompra ?>" data-course-cta="python_final_buy">Começar agora</a>
             <a class="btn btn-ghost" href="https://wa.me/5564992905785?text=<?= $whatsMsg ?>" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
           </div>
-          <p class="hero-assurance">Garantia incondicional de 7 dias: se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</p>
+          <p class="hero-assurance">Garantia incondicional de 30 dias: se em até 30 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</p>
         </div>
       </div>
     </div>
@@ -427,6 +427,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Python para Dados', currenc
     </div>
     <div class="footer-bottom">
       <span>© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29 · Simples Nacional</span>
+      <span><a href="/termos.html">Termos de Uso</a> · <a href="/privacidade.html">Privacidade</a></span>
     </div>
   </div>
 </footer>

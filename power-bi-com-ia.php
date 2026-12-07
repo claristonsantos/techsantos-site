@@ -174,7 +174,7 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
         <li>Recebe o link antes de todo mundo (previsão: <?= IA_LANCAMENTO ?>)</li>
         <li>Vídeo-aulas curtas e práticas, com certificado</li>
         <li>Prompts e arquivos dos exercícios para baixar</li>
-        <li>7 dias de garantia incondicional depois da compra</li>
+        <li>30 dias de garantia incondicional depois da compra</li>
       </ul>
     </div>
     <div class="ia-form">
@@ -215,7 +215,7 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
     <details><summary>A IA não vai fazer tudo sozinha?</summary><p>Não, e esse é o ponto do curso. A IA acelera, mas erra fórmula, inventa coluna e escolhe gráfico ruim. Você aprende a usar a IA e a conferir o que ela entrega.</p></details>
   </section>
 </div>
-<footer class="ia-foot">© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29</footer>
+<footer class="ia-foot">© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29 · <a href="/termos.html">Termos de Uso</a> · <a href="/privacidade.html">Privacidade</a></footer>
 <script src="/assets/js/analytics-events.js?v=20261118-tiktok"></script>
 <script>
 (function(){

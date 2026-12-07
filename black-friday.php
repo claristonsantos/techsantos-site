@@ -260,11 +260,11 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php if ($ativa): ?><div class="bf-cupom"><span>✓</span> Preço de Natal já aplicado · sem cupom para digitar</div><?php endif; ?>
     <h1>A trilha completa para trabalhar com dados por <em>R$&nbsp;<?= $precoBF ?></em></h1>
     <?php if ($ativa): ?><div class="bf-hero-de">De <s>R$ <?= $fmt($somaCentavos) ?></s><?php if ($economiaPct > 0): ?> <span><?= $economiaPct ?>% OFF</span><?php endif; ?> · até 12x no cartão</div><?php endif; ?>
-    <?php if ($ativa): ?><div class="bf-hero-pix">⚡ Pague com Pix no ambiente seguro do Mercado Pago.</div><?php endif; ?>
+    <?php if ($ativa): ?><div class="bf-hero-pix">Pague com Pix no próprio site: QR Code e copia e cola, sem login e sem CPF.</div><?php endif; ?>
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
     <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
-    <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 7 dias</span><span>Acesso na hora</span></div>
+    <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 30 dias</span><span>Acesso na hora</span></div>
     <div class="bf-timer" id="bf-timer" data-fim="<?= htmlspecialchars(str_replace(' ', 'T', BF_FIM_UTC) . 'Z', ENT_QUOTES) ?>" aria-label="Tempo até o fim da oferta">
       <div><b data-u="d">--</b><small>dias</small></div>
       <div><b data-u="h">--</b><small>horas</small></div>
@@ -308,7 +308,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div><b>235</b><span>videoaulas</span></div>
       <div><b>4</b><span>certificados</span></div>
       <div><b>Vitalício</b><span>acesso sem prazo</span></div>
-      <div><b>7 dias</b><span>garantia incondicional</span></div>
+      <div><b>30 dias</b><span>garantia incondicional</span></div>
     </div>
   </section>
 
@@ -399,6 +399,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
         <p class="bf-note" style="margin:.5rem 0 .9rem;text-align:center;">Pix na hora, sem login e sem CPF. O QR aparece aqui mesmo.</p>
         <button type="submit" class="btn btn-ghost btn-block" onclick="this.form.elements.metodo.value=''">Prefiro cartão (até 12x)</button>
         <p class="bf-note">O cartão abre o ambiente seguro do Mercado Pago. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
+        <p class="bf-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
       </form>
       <?php endif; ?>
     </div>
@@ -406,7 +407,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 
   <div class="bf-guarantee">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-    <span><strong>Garantia incondicional de 7 dias:</strong> se em até 7 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
+    <span><strong>Garantia incondicional de 30 dias:</strong> se em até 30 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
   </div>
 
   <?php endif; ?>
@@ -415,7 +416,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <details><summary>Os 4 cursos ficam na mesma conta?</summary><p>Sim. Depois da confirmação do pagamento, os 4 aparecem juntos na sua Área do Aluno, com o mesmo login e senha.</p></details>
     <details><summary>Já tenho um dos cursos. Posso comprar o combo?</summary><p>Pode. O curso que você já tem continua como está e os outros são liberados na mesma conta.</p></details>
     <details><summary>O acesso tem prazo?</summary><p>Não. O acesso é vitalício: você faz no seu ritmo, e cada curso tem avaliações e certificado de conclusão.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. É só pedir pelo WhatsApp ou e-mail dentro desse prazo e devolvemos 100% do valor.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 30 dias de garantia incondicional. É só pedir pelo WhatsApp ou e-mail dentro desse prazo e devolvemos 100% do valor.</p></details>
     <details><summary>Até quando vale a oferta?</summary><p>Para pedidos feitos até <?= BF_FIM_TEXTO ?> (horário de Brasília). Pix gerado dentro do prazo e pago depois também vale.</p></details>
   </section>
 
@@ -425,6 +426,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   <div class="container">
     <div class="footer-bottom">
       <span>© 2026 TECH SANTOS BR Treinamentos e Aulas Particulares · CNPJ 41.135.509/0001-29</span>
+      <span><a href="/termos.html">Termos de Uso</a> · <a href="/privacidade.html">Privacidade</a></span>
     </div>
   </div>
 </footer>
