@@ -500,7 +500,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Microsoft Fabric', currency: '
         <h2>Quem ensina</h2>
       </div>
       <div class="instructor-panel">
-        <div class="instructor-avatar">CS</div>
+        <div class="instructor-avatar"><img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="300" height="300"></div>
         <div>
           <p><strong style="color: var(--ink);">Clariston Santos</strong> é analista de Business Intelligence, fundador da TECH SANTOS BR e instrutor certificado pela Microsoft, com mais de 50 projetos de BI implementados. Escreveu este curso a partir da documentação oficial do Microsoft Fabric e das listas de habilidades das provas DP-600 e DP-700.</p>
         </div>
