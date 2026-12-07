@@ -82,7 +82,7 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
 <link rel="canonical" href="https://techsantos.com.br/power-bi-com-ia.php" />
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261016" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207" />
 <?php require_once __DIR__ . '/inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <?php if ($ok): ?>
@@ -90,49 +90,49 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
 <?php endif; ?>
 <style>
   /* Cores explícitas (sem variáveis do tema): no modo escuro elas somem. */
-  body.ia { background: radial-gradient(ellipse at 50% 0%, #123B2A 0%, #0F2440 38%, #050B16 78%) fixed; color: #F4F4F5; margin: 0; }
+  body.ia { background: radial-gradient(ellipse at 50% 0%, #16324F 0%, #0F2440 38%, #050B16 78%) fixed; color: #F4F4F5; margin: 0; }
   .ia-shell { max-width: 980px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) 1rem 4rem; }
   .ia-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
-  .ia-top a { color: #A1A1AA; text-decoration: none; }
+  .ia-top a { color: #A9B8CC; text-decoration: none; }
   .ia-top strong { letter-spacing: 0.08em; color: #fff; }
-  .ia-top strong span { color: #4ADE80; }
+  .ia-top strong span { color: #6DC24D; }
   .ia-hero { text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 0 1.5rem; }
-  .ia-tag { display: inline-block; background: #22C55E; color: #052E16; font-weight: 800; letter-spacing: 0.14em; font-size: 0.78rem; padding: 0.4rem 0.9rem; border-radius: 4px; }
+  .ia-tag { display: inline-block; background: #6DC24D; color: #08210A; font-weight: 800; letter-spacing: 0.14em; font-size: 0.78rem; padding: 0.4rem 0.9rem; border-radius: 6px; }
   .ia-hero h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.07; margin: 1rem 0 0.8rem; color: #fff; font-weight: 800; }
-  .ia-hero h1 em { font-style: normal; color: #4ADE80; }
+  .ia-hero h1 em { font-style: normal; color: #6DC24D; }
   .ia-hero p { color: #D4D4D8; font-size: clamp(1rem, 2.4vw, 1.18rem); max-width: 660px; margin: 0 auto; line-height: 1.55; }
-  .ia-cta { display: inline-block; margin-top: 1.6rem; background: #22C55E; color: #052E16; font-weight: 800; padding: 0.9rem 1.6rem; border-radius: 8px; text-decoration: none; font-size: 1.05rem; }
-  .ia-sec { background: rgba(15,36,64,0.6); border: 1px solid #1E3A5F; border-radius: 12px; padding: 1.5rem; margin: 1.25rem 0; }
+  .ia-cta { display: inline-block; margin-top: 1.6rem; background: #6DC24D; color: #08210A; font-weight: 800; padding: 0.9rem 1.6rem; border-radius: 6px; text-decoration: none; font-size: 1.05rem; }
+  .ia-sec { background: rgba(15,36,64,0.6); border: 1px solid #233551; border-radius: 6px; padding: 1.5rem; margin: 1.25rem 0; }
   .ia-sec h2 { color: #fff; font-size: 1.3rem; margin: 0 0 1rem; }
   .ia-sec p { color: #CBD5E1; line-height: 1.55; margin: 0 0 0.6rem; }
   .ia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
-  .ia-grid div { background: #0B1628; border-left: 3px solid #22C55E; border-radius: 8px; padding: 0.9rem 1rem; }
-  .ia-grid b { display: block; color: #4ADE80; margin-bottom: 0.3rem; }
+  .ia-grid div { background: #15263F; border-left: 3px solid #6DC24D; border-radius: 6px; padding: 0.9rem 1rem; }
+  .ia-grid b { display: block; color: #6DC24D; margin-bottom: 0.3rem; }
   .ia-grid span { color: #CBD5E1; font-size: 0.9rem; line-height: 1.45; }
   .ia-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; margin-top: 1.25rem; }
   @media (max-width: 760px) { .ia-offer { grid-template-columns: 1fr; } }
-  .ia-price { background: #18181B; border: 2px solid #22C55E; border-radius: 12px; padding: 1.5rem; text-align: center; }
-  .ia-price .de { color: #A1A1AA; } .ia-price .de s { font-family: 'Plex Mono', monospace; }
-  .ia-price .por { font-family: 'Plex Mono', monospace; font-size: clamp(2.4rem, 7vw, 3.1rem); color: #4ADE80; font-weight: 700; margin: 0.3rem 0; }
+  .ia-price { background: #101E33; border: 2px solid #6DC24D; border-radius: 6px; padding: 1.5rem; text-align: center; }
+  .ia-price .de { color: #A9B8CC; } .ia-price .de s { font-family: 'Plex Mono', monospace; }
+  .ia-price .por { font-family: 'Plex Mono', monospace; font-size: clamp(2.4rem, 7vw, 3.1rem); color: #6DC24D; font-weight: 700; margin: 0.3rem 0; }
   .ia-price .obs { color: #D4D4D8; font-size: 0.92rem; }
   .ia-price ul { list-style: none; padding: 0; margin: 1.1rem 0 0; text-align: left; display: grid; gap: 0.5rem; font-size: 0.9rem; color: #D4D4D8; }
-  .ia-price li::before { content: "✓ "; color: #4ADE80; font-weight: 700; }
-  .ia-form { background: #18181B; border: 1px solid #3F3F46; border-radius: 12px; padding: 1.5rem; color: #F4F4F5; }
+  .ia-price li::before { content: "✓ "; color: #6DC24D; font-weight: 700; }
+  .ia-form { background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 1.5rem; color: #F4F4F5; }
   .ia-form h2 { font-size: 1.2rem; margin: 0 0 1rem; color: #fff; }
   .ia-form label { display: block; color: #E4E4E7; font-weight: 600; font-size: 0.9rem; margin: 0.8rem 0 0.3rem; }
-  .ia-form input, .ia-form select { width: 100%; box-sizing: border-box; background: #0B0B0F; color: #fff; border: 1px solid #52525B; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 1rem; }
-  .ia-form input::placeholder { color: #71717A; }
-  .ia-form button { width: 100%; margin-top: 1.1rem; background: #22C55E; color: #052E16; border: 0; border-radius: 8px; padding: 0.9rem; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
-  .ia-form .note { color: #A1A1AA; font-size: 0.78rem; margin-top: 0.8rem; }
-  .ia-msg { border-radius: 10px; padding: 1.2rem; font-size: 0.98rem; line-height: 1.5; }
-  .ia-msg.ok { background: #052E16; border: 1px solid #22C55E; color: #DCFCE7; }
+  .ia-form input, .ia-form select { width: 100%; box-sizing: border-box; background: #0A1524; color: #fff; border: 1px solid #2A4665; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 1rem; }
+  .ia-form input::placeholder { color: #7C8CA2; }
+  .ia-form button { width: 100%; margin-top: 1.1rem; background: #6DC24D; color: #08210A; border: 0; border-radius: 6px; padding: 0.9rem; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+  .ia-form .note { color: #A9B8CC; font-size: 0.78rem; margin-top: 0.8rem; }
+  .ia-msg { border-radius: 6px; padding: 1.2rem; font-size: 0.98rem; line-height: 1.5; }
+  .ia-msg.ok { background: #08210A; border: 1px solid #6DC24D; color: #DCFCE7; }
   .ia-msg.err { background: #450A0A; border: 1px solid #F87171; color: #FEE2E2; margin-bottom: 0.8rem; }
   .ia-hp { position: absolute; left: -9999px; }
   .ia-faq { margin-top: 2rem; display: grid; gap: 0.6rem; }
-  .ia-faq details { background: #18181B; border: 1px solid #27272A; border-radius: 8px; padding: 0.85rem 1rem; }
+  .ia-faq details { background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 0.85rem 1rem; }
   .ia-faq summary { cursor: pointer; font-weight: 600; color: #fff; }
-  .ia-faq p { color: #A1A1AA; font-size: 0.9rem; margin: 0.6rem 0 0; }
-  footer.ia-foot { text-align: center; color: #71717A; font-size: 0.8rem; padding: 1.5rem 1rem; border-top: 1px solid #1E3A5F; }
+  .ia-faq p { color: #A9B8CC; font-size: 0.9rem; margin: 0.6rem 0 0; }
+  footer.ia-foot { text-align: center; color: #A9B8CC; font-size: 0.8rem; padding: 1.5rem 1rem; border-top: 1px solid #233551; }
 </style>
 </head>
 <body class="ia">
@@ -211,7 +211,7 @@ $descricao = 'Minicurso prático: use ChatGPT, Claude e Copilot para limpar dado
   <section class="ia-faq">
     <details><summary>Preciso pagar alguma coisa agora?</summary><p>Não. A lista é grátis. Quando o minicurso abrir, você decide se compra pelo preço de fundador.</p></details>
     <details><summary>Preciso pagar ChatGPT, Claude ou Copilot?</summary><p>Não. O curso funciona com as versões gratuitas do ChatGPT e do Claude. O Copilot do Power BI é bônus para quem tem acesso pela empresa.</p></details>
-    <details><summary>Serve para quem está começando?</summary><p>Sim, mas você aproveita mais se já abriu o Power BI ao menos uma vez. Quem está do zero pode começar pelo <a href="/curso-power-bi.php" style="color:#4ADE80">curso completo de Power BI</a>.</p></details>
+    <details><summary>Serve para quem está começando?</summary><p>Sim, mas você aproveita mais se já abriu o Power BI ao menos uma vez. Quem está do zero pode começar pelo <a href="/curso-power-bi.php" style="color:#6DC24D">curso completo de Power BI</a>.</p></details>
     <details><summary>A IA não vai fazer tudo sozinha?</summary><p>Não, e esse é o ponto do curso. A IA acelera, mas erra fórmula, inventa coluna e escolhe gráfico ruim. Você aprende a usar a IA e a conferir o que ela entrega.</p></details>
   </section>
 </div>

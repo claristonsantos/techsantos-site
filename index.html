@@ -18,7 +18,7 @@
 <meta name="description" content="Implemente Power BI na sua empresa ou aprenda do zero ao certificado. Consultoria, curso online e treinamentos em todo o Brasil." />
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261204" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -49,29 +49,24 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
 </head>
 <body>
 
-<a data-combo href="/combo-natal.php?origem=home" data-course-cta="bf-banner-home" style="display:block;background:#0B0B0F;color:#F4F4F5;text-align:center;padding:.7rem 1rem;font:600 .95rem/1.4 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;border-bottom:3px solid #FACC15;"><span style="background:#FACC15;color:#0B0B0F;font-weight:800;letter-spacing:.08em;padding:.15rem .5rem;border-radius:4px;margin-right:.5rem;">NATAL</span>4 cursos (Excel, Power BI, Python e Inglês) por <strong style="color:#FACC15;white-space:nowrap;">R$&nbsp;119,90</strong> · até 31/12 às 23h59 <span style="text-decoration:underline;margin-left:.35rem;">Ver oferta →</span></a>
+<a data-combo href="/combo-natal.php?origem=home" data-course-cta="bf-banner-home" class="combo-banner"><span class="combo-banner-tag">NATAL</span>4 cursos (Excel, Power BI, Python e Inglês) por <strong>R$&nbsp;119,90</strong> · até 31/12 às 23h59 <span class="combo-banner-link">Ver oferta →</span></a>
 
 <header class="site">
   <div class="nav-row">
     <a class="brand" href="/">
-      <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <span>TECH <em>SANTOS BR</em></span>
     </a>
     <nav class="links">
       <a href="/" aria-current="page">Home</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="servicos.html">Serviços</a>
-      <a href="treinamentos.html">Treinamentos</a>
       <a href="/cursos.php">Cursos</a>
-      <a href="/trilhas/">Trilhas</a>
-      <a href="/aulas-particulares-power-bi.php">Aulas</a>
+      <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
-      <a href="/login.php">Área do Aluno</a>
     </nav>
     <div class="nav-actions">
-      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <a class="btn btn-primary desktop-only" href="/cursos.php">Ver cursos</a><button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
@@ -96,6 +91,11 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
           <span>Excel, Power BI, Python, Inglês e Microsoft Fabric online, com certificado →</span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="kpi-band" aria-label="Números da TECH SANTOS BR">
+    <div class="container">
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">50+</div><div class="kpi-label">projetos de BI implementados</div></div>
         <div class="kpi-tile"><div class="kpi-num">2021</div><div class="kpi-label">parceria ativa na Microsoft Partner Network</div></div>
@@ -114,16 +114,19 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
       </div>
       <div class="course-grid">
         <article class="course-card">
-          <a class="course-card-img" href="/curso-excel.php"><img src="/assets/img/curso-excel/m09/procx-basico.jpg" alt="Curso Excel do zero ao avançado" loading="lazy"></a>
+          <a class="course-card-img" href="/curso-excel.php"><img src="/assets/img/curso-excel/m09/procx-basico.jpg" alt="Curso Excel do zero ao avançado" width="486" height="292" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Do zero ao avançado · MO-210 e MO-211</span>
             <h3>Excel Completo</h3>
             <p>Da primeira planilha a PROCX, tabelas dinâmicas, gráficos, análise de hipóteses e macros — preparatório para as certificações Excel Associate e Excel Expert.</p>
-            <a class="course-card-link" href="/curso-excel.php" data-track-event="home_course_excel">Conhecer o curso de Excel →</a>
+            <div class="course-card-actions">
+              <a class="btn btn-primary" href="/comprar.php?curso=excel" data-course-cta="home_buy_excel">Comprar agora</a>
+              <a class="btn btn-ghost on-light" href="/curso-excel.php" data-course-cta="home_details_excel">Ver detalhes</a>
+            </div>
           </div>
         </article>
         <article class="course-card">
-          <a class="course-card-img" href="/curso-power-bi.php"><img src="/assets/img/promo-curso-1.jpg" alt="Curso Power BI Completo" loading="lazy"></a>
+          <a class="course-card-img" href="/curso-power-bi.php"><img src="/assets/img/promo-curso-1.jpg" alt="Curso Power BI Completo" width="1080" height="1080" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Do zero ao certificado</span>
             <h3>Power BI Completo</h3>
@@ -135,38 +138,50 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
           <a href="https://www.superprof.com.br/power-dax-linguagem-criacao-automacao-relatorios-com-integracao-share-point-one-drive-outros-banco.html" target="_blank" rel="noopener">Ver avaliações →</a>
         </div>
             <a class="course-card-link" href="/aula-gratis.php" data-track-event="home_course_pbi_free">Assistir 3 aulas grátis →</a>
-            <a class="course-card-link" style="margin-top:0" href="/curso-power-bi.php" data-track-event="home_course_pbi">Conhecer o curso de Power BI →</a>
+            <div class="course-card-actions">
+              <a class="btn btn-primary" href="/comprar.php?curso=power-bi" data-course-cta="home_buy_pbi">Comprar agora</a>
+              <a class="btn btn-ghost on-light" href="/curso-power-bi.php" data-course-cta="home_details_pbi">Ver detalhes</a>
+            </div>
           </div>
         </article>
         <article class="course-card">
-          <a class="course-card-img" href="/curso-microsoft-fabric.php"><img src="/assets/img/curso-fabric/m01/arquitetura-fabric.png" alt="Curso Microsoft Fabric" loading="lazy"></a>
+          <a class="course-card-img" href="/curso-microsoft-fabric.php"><img src="/assets/img/curso-fabric/m01/arquitetura-fabric.png" alt="Curso Microsoft Fabric" width="1600" height="815" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Preparatório DP-600 e DP-700</span>
             <h3>Microsoft Fabric</h3>
             <p>OneLake, lakehouse, warehouse, pipelines, Spark, tempo real, modelos semânticos e Direct Lake — mapeado nas certificações DP-600 e DP-700.</p>
-            <a class="course-card-link" href="/curso-microsoft-fabric.php" data-track-event="home_course_fabric">Conhecer o curso de Fabric →</a>
+            <div class="course-card-actions">
+              <a class="btn btn-primary" href="/comprar.php?curso=microsoft-fabric" data-course-cta="home_buy_fabric">Comprar agora</a>
+              <a class="btn btn-ghost on-light" href="/curso-microsoft-fabric.php" data-course-cta="home_details_fabric">Ver detalhes</a>
+            </div>
           </div>
         </article>
         <article class="course-card">
-          <a class="course-card-img" href="/curso-python.php"><img src="/assets/img/curso-python/capa.jpg" alt="Curso de Python" loading="lazy"></a>
+          <a class="course-card-img" href="/curso-python.php"><img src="/assets/img/curso-python/capa.jpg" alt="Curso de Python" width="1600" height="582" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Do zero até Python para dados</span>
             <h3>Python</h3>
             <p>14 módulos e 55 aulas, programando desde a primeira aula num laboratório no navegador: pandas, gráficos e automação de planilhas.</p>
-            <a class="course-card-link" href="/curso-python.php" data-track-event="home_course_python">Conhecer o curso de Python →</a>
+            <div class="course-card-actions">
+              <a class="btn btn-primary" href="/comprar.php?curso=python" data-course-cta="home_buy_python">Comprar agora</a>
+              <a class="btn btn-ghost on-light" href="/curso-python.php" data-course-cta="home_details_python">Ver detalhes</a>
+            </div>
           </div>
         </article>
         <article class="course-card">
-          <a class="course-card-img" href="/curso-ingles.php"><img src="/assets/img/curso-ingles/capa-dados-tecnologia.jpg" alt="Curso de Inglês" loading="lazy"></a>
+          <a class="course-card-img" href="/curso-ingles.php"><img src="/assets/img/curso-ingles/capa-dados-tecnologia.jpg" alt="Curso de Inglês" width="1280" height="720" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Do básico ao avançado · A1 ao C1</span>
             <h3>Inglês para dados e tecnologia</h3>
             <p>17 módulos e 66 aulas, com videoaulas em conversa, mais de 800 exercícios e áudio em todas as frases.</p>
-            <a class="course-card-link" href="/curso-ingles.php" data-track-event="home_course_ingles">Conhecer o curso de Inglês →</a>
+            <div class="course-card-actions">
+              <a class="btn btn-primary" href="/comprar.php?curso=ingles" data-course-cta="home_buy_ingles">Comprar agora</a>
+              <a class="btn btn-ghost on-light" href="/curso-ingles.php" data-course-cta="home_details_ingles">Ver detalhes</a>
+            </div>
           </div>
         </article>
-        <article class="course-card" data-combo style="border:2px solid #6DC24D;">
-          <a class="course-card-img" href="/combo-natal.php?origem=home-card"><img src="/assets/img/bf-card-bg.jpg" alt="Combo de Natal com 4 cursos" loading="lazy"></a>
+        <article class="course-card course-card--combo" data-combo>
+          <a class="course-card-img" href="/combo-natal.php?origem=home-card"><img src="/assets/img/bf-card-bg.jpg" alt="Combo de Natal com 4 cursos" width="1376" height="768" loading="lazy"></a>
           <div class="course-card-body">
             <span class="course-card-tag">Combo de Natal · até 31/12</span>
             <h3>4 cursos por R$&nbsp;119,90</h3>
@@ -175,7 +190,7 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
           </div>
         </article>
       </div>
-      <div class="hero-cta" style="justify-content:center; margin-top:1.75rem;">
+      <div class="hero-cta hero-cta-center">
         <a class="btn btn-primary" href="/cursos.php" data-track-event="home_all_courses">Ver todos os cursos e preços</a>
         <a class="btn btn-ghost on-light" href="/login.php">Já sou aluno</a>
       </div>
@@ -320,7 +335,7 @@ src="https://www.facebook.com/tr?id=453702630601851&ev=PageView&noscript=1"
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+          <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
           <span>TECH <em>SANTOS BR</em></span>
         </a>
         <p>Consultoria e treinamento em Power BI e Excel, com mais de 50 projetos de BI implementados. Itumbiara-GO, atendimento para todo o Brasil.</p>
