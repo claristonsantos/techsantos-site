@@ -22,7 +22,7 @@ $cursos = cursos_a_venda_ordenados(db());
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20260927c" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261207c" />
 <?php require_once __DIR__ . '/inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 </head>
@@ -32,22 +32,19 @@ $cursos = cursos_a_venda_ordenados(db());
 <header class="site">
   <div class="nav-row">
     <a class="brand" href="/">
-      <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <span>TECH <em>SANTOS BR</em></span>
     </a>
     <nav class="links">
       <a href="/">Home</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="servicos.html">Serviços</a>
-      <a href="treinamentos.html">Treinamentos</a>
       <a href="/cursos.php" aria-current="page">Cursos</a>
-      <a href="/trilhas/">Trilhas</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="projetos.html">Projetos</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
-      <a href="/login.php">Área do Aluno</a>
     </nav>
     <div class="nav-actions">
-      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <a class="btn btn-primary desktop-only" href="/cursos.php">Ver cursos</a><button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
@@ -137,7 +134,7 @@ $cursos = cursos_a_venda_ordenados(db());
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+          <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
           <span>TECH <em>SANTOS BR</em></span>
         </a>
         <p>Consultoria e treinamento em Power BI, Microsoft Fabric e Excel, com mais de 50 projetos de BI implementados. Itumbiara-GO, atendimento para todo o Brasil.</p>

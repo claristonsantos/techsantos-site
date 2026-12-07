@@ -124,8 +124,7 @@ $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por 
 <link rel="canonical" href="https://techsantos.com.br/combo-natal.php" />
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261016" />
-<link rel="stylesheet" href="assets/css/admin.css" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207" />
 <?php require_once __DIR__ . '/inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <?php if ($ativa): ?>
@@ -135,111 +134,111 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 </script>
 <?php endif; ?>
 <style>
-  body.bf { background: radial-gradient(ellipse at 50% 0%, #14532D 0%, #0F2440 35%, #050B16 75%) fixed; color: #F4F4F5; }
+  body.bf { background: radial-gradient(ellipse at 50% 0%, #16324F 0%, #0F2440 35%, #050B16 75%) fixed; color: #F4F4F5; }
   .bf-shell { max-width: 980px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) 1rem 4rem; }
   .bf-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.85rem; }
-  .bf-top a { color: #A1A1AA; text-decoration: none; }
+  .bf-top a { color: #A9B8CC; text-decoration: none; }
   .bf-top strong { letter-spacing: 0.08em; }
-  .bf-top strong span { color: #4ADE80; }
+  .bf-top strong span { color: #6DC24D; }
   .bf-hero { text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 0 1.5rem; }
-  .bf-tag { display: inline-block; background: #7ED956; color: #0F2440; font-weight: 800; letter-spacing: 0.14em; font-size: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 4px; }
+  .bf-tag { display: inline-block; background: #6DC24D; color: #08210A; font-weight: 800; letter-spacing: 0.14em; font-size: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 6px; }
   .bf-hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; margin: 1rem 0 0.75rem; color: #fff; font-weight: 800; }
-  .bf-hero h1 em { font-style: normal; color: #7ED956; }
+  .bf-hero h1 em { font-style: normal; color: #6DC24D; }
   .bf-hero p { color: #D4D4D8; font-size: clamp(1rem, 2.4vw, 1.2rem); max-width: 640px; margin: 0 auto; }
   .bf-timer { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
-  .bf-timer div { background: #18181B; border: 1px solid #27272A; border-radius: 8px; padding: 0.55rem 0.8rem; min-width: 64px; }
-  .bf-timer b { display: block; font-family: 'Plex Mono', monospace; font-size: 1.5rem; color: #7ED956; }
-  .bf-timer small { color: #A1A1AA; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .bf-timer div { background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 0.55rem 0.8rem; min-width: 64px; }
+  .bf-timer b { display: block; font-family: 'Plex Mono', monospace; font-size: 1.5rem; color: #6DC24D; }
+  .bf-timer small { color: #A9B8CC; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
   .bf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin: 2rem 0; }
-  .bf-card { background: #18181B; border: 1px solid #27272A; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-  .bf-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+  .bf-card { background: #101E33; border: 1px solid #233551; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+  .bf-card img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: top center; display: block; }
   .bf-card div { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
   .bf-card h3 { font-size: 1rem; color: #fff; margin: 0; }
-  .bf-card p { font-size: 0.82rem; color: #A1A1AA; margin: 0; line-height: 1.45; flex: 1; }
-  .bf-card s { font-family: 'Plex Mono', monospace; color: #71717A; font-size: 0.85rem; }
-  .bf-card .tem { color: #4ADE80; font-size: 0.78rem; font-weight: 600; }
+  .bf-card p { font-size: 0.82rem; color: #A9B8CC; margin: 0; line-height: 1.45; flex: 1; }
+  .bf-card s { font-family: 'Plex Mono', monospace; color: #7C8CA2; font-size: 0.85rem; }
+  .bf-card .tem { color: #6DC24D; font-size: 0.78rem; font-weight: 600; }
   .bf-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
   @media (max-width: 760px) { .bf-offer { grid-template-columns: 1fr; } }
-  .bf-price { background: #18181B; border: 2px solid #7ED956; border-radius: 12px; padding: 1.5rem; text-align: center; }
-  .bf-price .de { color: #A1A1AA; font-size: 1rem; }
+  .bf-price { background: #101E33; border: 2px solid #6DC24D; border-radius: 6px; padding: 1.5rem; text-align: center; }
+  .bf-price .de { color: #A9B8CC; font-size: 1rem; }
   .bf-price .de s { font-family: 'Plex Mono', monospace; }
-  .bf-price .por { font-family: 'Plex Mono', monospace; font-size: clamp(2.4rem, 7vw, 3.2rem); color: #7ED956; font-weight: 700; line-height: 1.1; margin: 0.35rem 0; }
+  .bf-price .por { font-family: 'Plex Mono', monospace; font-size: clamp(2.4rem, 7vw, 3.2rem); color: #6DC24D; font-weight: 700; line-height: 1.1; margin: 0.35rem 0; }
   .bf-price .parc { color: #D4D4D8; font-size: 0.95rem; }
-  .bf-price .eco { display: inline-block; margin-top: 0.8rem; background: #14532D; color: #4ADE80; font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 999px; }
+  .bf-price .eco { display: inline-block; margin-top: 0.8rem; background: #16324F; color: #6DC24D; font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 999px; }
   .bf-price ul { list-style: none; padding: 0; margin: 1.2rem 0 0; text-align: left; display: grid; gap: 0.5rem; font-size: 0.88rem; color: #D4D4D8; }
-  .bf-price li::before { content: "✓ "; color: #4ADE80; font-weight: 700; }
+  .bf-price li::before { content: "✓ "; color: #6DC24D; font-weight: 700; }
   /* Cores explícitas: as variáveis do tema mudam no modo escuro e deixavam rótulo branco em fundo branco. */
-  .bf-form { background: #18181B; color: #F4F4F5; border: 1px solid #3F3F46; border-radius: 12px; padding: 1.5rem; }
+  .bf-form { background: #101E33; color: #F4F4F5; border: 1px solid #233551; border-radius: 6px; padding: 1.5rem; }
   .bf-form h2 { font-size: 1.2rem; margin: 0 0 1rem; color: #fff; }
   .bf-form label { color: #E4E4E7; font-weight: 600; }
-  .bf-form input { background: #0B0B0F; color: #fff; border: 1px solid #52525B; }
-  .bf-form input::placeholder { color: #71717A; }
-  .bf-form input:focus { border-color: #7ED956; outline: 2px solid rgba(126, 217, 86, 0.35); outline-offset: 0; }
-  .bf-form input[readonly] { color: #A1A1AA; }
-  .bf-form .bf-note { color: #A1A1AA; }
+  .bf-form input { background: #0A1524; color: #fff; border: 1px solid #2A4665; }
+  .bf-form input::placeholder { color: #7C8CA2; }
+  .bf-form input:focus { border-color: #6DC24D; outline: 2px solid rgba(109, 194, 77, 0.35); outline-offset: 0; }
+  .bf-form input[readonly] { color: #A9B8CC; }
+  .bf-form .bf-note { color: #A9B8CC; }
   .bf-form .bf-note strong { color: #F4F4F5; }
-  .bf-form .btn-primary { background: #7ED956; border-color: #7ED956; color: #0B0B0F; font-weight: 800; font-size: 1.05rem; }
-  .bf-form .btn-primary:hover { background: #6DC24D; border-color: #6DC24D; }
-  .bf-note { font-size: 0.78rem; color: #52525B; margin-top: 0.8rem; }
-  .bf-guarantee { display: flex; gap: 0.75rem; margin-top: 1.5rem; font-size: 0.88rem; color: #D4D4D8; background: #18181B; border: 1px solid #27272A; border-radius: 10px; padding: 1rem 1.2rem; }
-  .bf-guarantee svg { width: 22px; height: 22px; color: #4ADE80; flex: none; }
+  .bf-form .btn-primary { background: #6DC24D; border-color: #6DC24D; color: #08210A; font-weight: 800; font-size: 1.05rem; }
+  .bf-form .btn-primary:hover { background: #7FDD5E; border-color: #7FDD5E; }
+  .bf-note { font-size: 0.78rem; color: #2A4665; margin-top: 0.8rem; }
+  .bf-guarantee { display: flex; gap: 0.75rem; margin-top: 1.5rem; font-size: 0.88rem; color: #D4D4D8; background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 1rem 1.2rem; }
+  .bf-guarantee svg { width: 22px; height: 22px; color: #6DC24D; flex: none; }
   .bf-faq { margin-top: 2.5rem; display: grid; gap: 0.6rem; }
-  .bf-faq details { background: #18181B; border: 1px solid #27272A; border-radius: 8px; padding: 0.85rem 1rem; }
+  .bf-faq details { background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 0.85rem 1rem; }
   .bf-faq summary { cursor: pointer; font-weight: 600; color: #fff; }
-  .bf-faq p { color: #A1A1AA; font-size: 0.9rem; margin: 0.6rem 0 0; }
+  .bf-faq p { color: #A9B8CC; font-size: 0.9rem; margin: 0.6rem 0 0; }
   .bf-alt { text-align: center; margin-top: 2rem; font-size: 0.88rem; }
-  .bf-alt a { color: #A1A1AA; }
-  .bf-closed { text-align: center; background: #18181B; border: 1px solid #27272A; border-radius: 12px; padding: 2rem; margin-top: 1.5rem; }
-  .bf-closed a { color: #7ED956; }
-  .bf-sec { background: rgba(15,36,64,0.6); border: 1px solid #1E3A5F; border-radius: 12px; padding: 1.5rem; margin: 1.25rem 0; }
+  .bf-alt a { color: #A9B8CC; }
+  .bf-closed { text-align: center; background: #101E33; border: 1px solid #233551; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; }
+  .bf-closed a { color: #6DC24D; }
+  .bf-sec { background: rgba(15,36,64,0.6); border: 1px solid #233551; border-radius: 6px; padding: 1.5rem; margin: 1.25rem 0; }
   .bf-sec h2 { color: #fff; font-size: 1.3rem; margin: 0 0 1rem; }
   .bf-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
-  .bf-res div { background: #0B1628; border-left: 3px solid #7ED956; border-radius: 8px; padding: 0.85rem 1rem; }
-  .bf-res b { display: block; color: #7ED956; margin-bottom: 0.3rem; }
+  .bf-res div { background: #15263F; border-left: 3px solid #6DC24D; border-radius: 6px; padding: 0.85rem 1rem; }
+  .bf-res b { display: block; color: #6DC24D; margin-bottom: 0.3rem; }
   .bf-res span { color: #CBD5E1; font-size: 0.88rem; line-height: 1.45; }
   .bf-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 1rem; text-align: center; }
   @media (max-width: 560px) { .bf-nums { grid-template-columns: repeat(2, 1fr); } }
   .bf-nums b { display: block; color: #fff; font-size: 1.35rem; }
-  .bf-nums span { color: #94A3B8; font-size: 0.78rem; }
+  .bf-nums span { color: #A9B8CC; font-size: 0.78rem; }
   .bf-stars { color: #E2E8F0; font-size: 0.92rem; margin-bottom: 1rem; }
   .bf-stars span { color: #E3A008; letter-spacing: 2px; }
   .bf-depo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
-  .bf-depo blockquote { margin: 0; background: #0B1628; border-radius: 8px; padding: 1rem; color: #CBD5E1; font-size: 0.88rem; line-height: 1.5; }
-  .bf-depo cite { display: block; margin-top: 0.5rem; color: #7ED956; font-style: normal; font-weight: 700; }
-  .bf-link { display: inline-block; margin-top: 0.9rem; color: #7ED956; font-size: 0.88rem; }
+  .bf-depo blockquote { margin: 0; background: #15263F; border-radius: 6px; padding: 1rem; color: #CBD5E1; font-size: 0.88rem; line-height: 1.5; }
+  .bf-depo cite { display: block; margin-top: 0.5rem; color: #6DC24D; font-style: normal; font-weight: 700; }
+  .bf-link { display: inline-block; margin-top: 0.9rem; color: #6DC24D; font-size: 0.88rem; }
   .bf-quem { display: flex; gap: 1.1rem; align-items: flex-start; }
-  .bf-quem img { border-radius: 10px; border: 3px solid #fff; flex: none; }
+  .bf-quem img { border-radius: 50%; border: 3px solid #fff; flex: none; }
   .bf-quem p { color: #CBD5E1; font-size: 0.92rem; line-height: 1.55; margin: 0; }
   .bf-lembrete p { color: #CBD5E1; font-size: 0.92rem; margin: 0 0 0.9rem; }
   .bf-lform { display: grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap: 0.5rem; }
   @media (max-width: 720px) { .bf-lform { grid-template-columns: 1fr; } }
-  .bf-lform input { background: #0B1628; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 0.7rem 0.8rem; font-size: 0.95rem; }
-  .bf-lform input::placeholder { color: #64748B; }
-  .bf-lform button { background: #7ED956; color: #0F2440; border: 0; border-radius: 8px; padding: 0.7rem 1.2rem; font-weight: 800; cursor: pointer; }
-  .bf-cupom { display: flex; width: fit-content; align-items: center; gap: 0.4rem; margin: 0.8rem auto 0; border: 1px dashed #7ED956; color: #D9F99D; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 6px; }
-  .bf-cupom span { color: #7ED956; font-weight: 800; }
+  .bf-lform input { background: #15263F; color: #fff; border: 1px solid #233551; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 0.95rem; }
+  .bf-lform input::placeholder { color: #7C8CA2; }
+  .bf-lform button { background: #6DC24D; color: #08210A; border: 0; border-radius: 6px; padding: 0.7rem 1.2rem; font-weight: 800; cursor: pointer; }
+  .bf-cupom { display: flex; width: fit-content; align-items: center; gap: 0.4rem; margin: 0.8rem auto 0; border: 1px dashed #6DC24D; color: #EAF0EC; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 6px; }
+  .bf-cupom span { color: #6DC24D; font-weight: 800; }
   .bf-stack { display: grid; gap: 0; margin-bottom: 1.2rem; }
-  .bf-stack div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #1E3A5F; color: #E2E8F0; font-size: 0.92rem; }
-  .bf-stack s { font-family: 'Plex Mono', monospace; color: #94A3B8; white-space: nowrap; }
-  .bf-stack em { font-style: normal; color: #4ADE80; font-weight: 600; white-space: nowrap; }
+  .bf-stack div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #233551; color: #E2E8F0; font-size: 0.92rem; }
+  .bf-stack s { font-family: 'Plex Mono', monospace; color: #A9B8CC; white-space: nowrap; }
+  .bf-stack em { font-style: normal; color: #6DC24D; font-weight: 600; white-space: nowrap; }
   .bf-stack .tot { color: #CBD5E1; font-weight: 600; }
   .bf-stack .hoje { border-bottom: 0; font-size: 1.1rem; font-weight: 800; color: #fff; }
-  .bf-stack .hoje b { font-family: 'Plex Mono', monospace; color: #7ED956; font-size: 1.4rem; }
-  footer.site { background: #050B16; border-top: 1px solid #1E3A5F; }
+  .bf-stack .hoje b { font-family: 'Plex Mono', monospace; color: #6DC24D; font-size: 1.4rem; }
+  footer.site { background: #050B16; border-top: 1px solid #233551; }
   /* Primeira tela no celular: preço de/por, botão e confiança antes de rolar (87% saíam sem rolar). */
   .bf-hero-de { color: #D4D4D8; font-size: 1rem; margin: 0 0 0.75rem; }
-  .bf-hero .bf-hero-pix { color: #D9F99D; font-size: .9rem; line-height: 1.45; max-width: 20rem; margin: -.25rem auto .9rem; text-wrap: balance; }
-  .bf-hero-de s { font-family: 'Plex Mono', monospace; color: #A1A1AA; }
-  .bf-hero-de span { background: #FACC15; color: #0B0B0F; font-weight: 800; font-size: 0.8rem; padding: 0.15rem 0.45rem; border-radius: 4px; }
-  .bf-hero-cta { display: inline-block; margin-top: 1.25rem; background: #7ED956; color: #0B0B0F; font-weight: 800; font-size: 1.1rem; padding: 0.95rem 1.6rem; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 24px rgba(126, 217, 86, 0.35); }
-  .bf-hero-cta:hover { background: #6DC24D; }
+  .bf-hero .bf-hero-pix { color: #EAF0EC; font-size: .9rem; line-height: 1.45; max-width: 20rem; margin: -.25rem auto .9rem; text-wrap: balance; }
+  .bf-hero-de s { font-family: 'Plex Mono', monospace; color: #A9B8CC; }
+  .bf-hero-de span { background: #6DC24D; color: #08210A; font-weight: 800; font-size: 0.8rem; padding: 0.15rem 0.45rem; border-radius: 6px; }
+  .bf-hero-cta { display: inline-block; margin-top: 1.25rem; background: #6DC24D; color: #08210A; font-weight: 800; font-size: 1.1rem; padding: 0.95rem 1.6rem; border-radius: 6px; text-decoration: none; box-shadow: 0 6px 24px rgba(109, 194, 77, 0.35); }
+  .bf-hero-cta:hover { background: #7FDD5E; }
   .bf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1rem; margin-top: 0.9rem; font-size: 0.85rem; color: #CBD5E1; }
   .bf-trust b { color: #E3A008; }
-  .bf-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: #0B0B0F; border-top: 2px solid #7ED956; }
+  .bf-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: #0A1524; border-top: 2px solid #6DC24D; }
   .bf-sticky.on { display: flex; }
   .bf-sticky span { color: #fff; font-weight: 700; font-size: 0.95rem; }
-  .bf-sticky span s { color: #A1A1AA; font-weight: 400; font-size: 0.8rem; margin-right: 0.3rem; }
-  .bf-sticky a { background: #7ED956; color: #0B0B0F; font-weight: 800; padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; white-space: nowrap; }
+  .bf-sticky span s { color: #A9B8CC; font-weight: 400; font-size: 0.8rem; margin-right: 0.3rem; }
+  .bf-sticky a { background: #6DC24D; color: #08210A; font-weight: 800; padding: 0.65rem 1rem; border-radius: 6px; text-decoration: none; white-space: nowrap; }
   @media (min-width: 761px) { .bf-sticky.on { display: none; } }
   /* WhatsApp flutuante: no celular sobe acima da barra fixa quando ela aparece. */
   .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: .5rem; background: #25D366; color: #fff; font-weight: 700; padding: .8rem 1.1rem; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.35); text-decoration: none; transition: bottom .2s; }
@@ -285,7 +284,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     ];
     foreach ($cursos as $c): $v = curso_vitrine($c['slug']); ?>
     <article class="bf-card">
-      <img src="<?= htmlspecialchars($capasLeves[$v['imagem']] ?? $v['imagem'], ENT_QUOTES) ?>" alt="" loading="lazy" width="400" height="120">
+      <img src="<?= htmlspecialchars($capasLeves[$v['imagem']] ?? $v['imagem'], ENT_QUOTES) ?>" alt="Capa do curso <?= htmlspecialchars($c['nome'], ENT_QUOTES) ?>" loading="lazy" width="640" height="360">
       <div>
         <h3><?= htmlspecialchars($c['nome'], ENT_QUOTES) ?></h3>
         <p><?= htmlspecialchars($v['etiqueta'], ENT_QUOTES) ?></p>
@@ -324,7 +323,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </section>
 
   <section class="bf-sec bf-quem">
-    <img src="/assets/img/combo/logo.webp" alt="Logo TECH SANTOS BR" width="96" height="75">
+    <img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="96" height="96">
     <div>
       <h2>Quem ensina</h2>
       <p><strong>Clariston Santos</strong>, fundador da TECH SANTOS BR. Trabalha com Business Intelligence e Power BI desde 2018, é parceiro Microsoft (Microsoft Partner Network) desde 2021 e já entregou dashboards para empresas de agronegócio, varejo, contabilidade e gestão de pessoas. Os cursos ensinam o que ele usa no dia a dia de projetos reais.</p>
@@ -391,7 +390,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
           <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
         </div>
         <div class="field">
-          <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A1A1AA">(opcional)</span></label>
+          <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A9B8CC">(opcional)</span></label>
           <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
         </div>
         <input type="hidden" name="metodo" value="">

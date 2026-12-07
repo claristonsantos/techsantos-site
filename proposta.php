@@ -98,7 +98,7 @@ $naturezaLbl = $proposta ? proposta_natureza_labels($proposta['natureza']) : pro
   </div>
   <div class="sheet">
     <div class="sheet-header">
-      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <h1>Proposta Comercial</h1>
       <span class="page-badge">1</span>
     </div>

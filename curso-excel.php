@@ -55,22 +55,19 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
 <header class="site">
   <div class="nav-row">
     <a class="brand" href="/">
-      <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <span>TECH <em>SANTOS BR</em></span>
     </a>
     <nav class="links">
       <a href="/">Home</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="servicos.html">Serviços</a>
-      <a href="treinamentos.html">Treinamentos</a>
       <a href="/cursos.php">Cursos</a>
-      <a href="/trilhas/">Trilhas</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="projetos.html">Projetos</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
-      <a href="/login.php">Área do Aluno</a>
     </nav>
     <div class="nav-actions">
-      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <a class="btn btn-primary desktop-only" href="/cursos.php">Ver cursos</a><button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
@@ -518,7 +515,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
         <h2>Quem ensina</h2>
       </div>
       <div class="instructor-panel">
-        <div class="instructor-avatar">CS</div>
+        <div class="instructor-avatar"><img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="300" height="300"></div>
         <div>
           <p><strong style="color: var(--ink);">Clariston Santos</strong> é analista de Business Intelligence, fundador da TECH SANTOS BR e instrutor certificado pela Microsoft, com mais de 50 projetos de BI implementados. Escreveu este curso a partir da documentação oficial do Excel e das listas de habilidades das provas MO-210 e MO-211.</p>
         </div>
@@ -595,7 +592,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img src="assets/img/logo.jpg" alt="Tech Santos BR" />
+          <img src="assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
           <span>TECH <em>SANTOS BR</em></span>
         </a>
         <p>Consultoria e treinamento em Power BI, Microsoft Fabric e Excel, com mais de 50 projetos de BI implementados. Itumbiara-GO, atendimento para todo o Brasil.</p>

@@ -31,14 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Entrar — Área do Aluno — TECH SANTOS BR</title>
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css" />
-<link rel="stylesheet" href="/assets/css/admin.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261207" />
 </head>
 <body>
 <div class="auth-shell">
   <div class="auth-card">
     <a class="auth-brand" href="/curso-power-bi.php">
-      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <span>TECH <em>SANTOS BR</em></span>
     </a>
     <h1>Área do Aluno</h1>

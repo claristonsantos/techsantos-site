@@ -25,7 +25,7 @@ $comboAtivo = promo_combo_ativa();
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261016" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261207" />
 <?php require_once __DIR__ . '/inc/meta-pixel.php'; ?>
 <?php require_once __DIR__ . '/inc/google-analytics.php'; ?>
 <style>
@@ -200,7 +200,7 @@ $comboAtivo = promo_combo_ativa();
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
     <a class="student-brand" href="/curso-power-bi.php">
-      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" />
+      <img src="/assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" />
       <span>TECH <em>SANTOS BR</em> · Prévia gratuita</span>
     </a>
   </div>
