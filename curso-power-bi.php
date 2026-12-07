@@ -115,6 +115,10 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
         <div class="kpi-tile"><div class="kpi-num">1</div><div class="kpi-label">apostila própria + laboratórios guiados</div></div>
         <div class="kpi-tile"><div class="kpi-num">MS</div><div class="kpi-label">instrutor certificado pela Microsoft</div></div>
       </div>
+      <figure class="hero-shot">
+        <img src="/assets/img/curso-power-bi/dashboard-omie-visao-geral.jpg" alt="Dashboard financeiro no Power BI (Visão Geral)" width="2075" height="1200" loading="lazy">
+        <figcaption>Dashboard financeiro no Power BI — Visão Geral</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -559,7 +563,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
         <h2>Quem ensina</h2>
       </div>
       <div class="instructor-panel">
-        <div class="instructor-avatar">CS</div>
+        <div class="instructor-avatar"><img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="300" height="300"></div>
         <div>
           <p><strong style="color: var(--ink);">Clariston Santos</strong> é analista de Business Intelligence especializado em Power BI, fundador da TECH SANTOS BR e instrutor certificado pela Microsoft. Escreveu a apostila usada neste curso do zero, pensada para quem nunca usou Power BI, com foco em ensinar cada conceito de forma clara e progressiva até o certificado.</p>
         </div>
