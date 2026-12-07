@@ -370,7 +370,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Inglês para Dados e Tecnol
         <h2>Quem ensina</h2>
       </div>
       <div class="instructor-panel">
-        <div class="instructor-avatar">CS</div>
+        <div class="instructor-avatar"><img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="300" height="300"></div>
         <div>
           <p><strong style="color: var(--ink);">Clariston Santos</strong> é analista de Business Intelligence, fundador da TECH SANTOS BR e instrutor certificado pela Microsoft, com mais de 50 projetos de BI implementados. Escreveu este curso com 17 módulos e 66 aulas, com videoaulas em formato de conversa com personagens e mais de 800 exercícios interativos.</p>
         </div>
