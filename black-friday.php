@@ -207,7 +207,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   .bf-depo cite { display: block; margin-top: 0.5rem; color: #6DC24D; font-style: normal; font-weight: 700; }
   .bf-link { display: inline-block; margin-top: 0.9rem; color: #6DC24D; font-size: 0.88rem; }
   .bf-quem { display: flex; gap: 1.1rem; align-items: flex-start; }
-  .bf-quem img { border-radius: 6px; border: 3px solid #fff; flex: none; }
+  .bf-quem img { border-radius: 50%; border: 3px solid #fff; flex: none; }
   .bf-quem p { color: #CBD5E1; font-size: 0.92rem; line-height: 1.55; margin: 0; }
   .bf-lembrete p { color: #CBD5E1; font-size: 0.92rem; margin: 0 0 0.9rem; }
   .bf-lform { display: grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap: 0.5rem; }
@@ -323,7 +323,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </section>
 
   <section class="bf-sec bf-quem">
-    <img src="/assets/img/combo/logo.webp" alt="Logo TECH SANTOS BR" width="96" height="75">
+    <img src="/assets/img/clariston.jpg" alt="Clariston Santos" width="96" height="96">
     <div>
       <h2>Quem ensina</h2>
       <p><strong>Clariston Santos</strong>, fundador da TECH SANTOS BR. Trabalha com Business Intelligence e Power BI desde 2018, é parceiro Microsoft (Microsoft Partner Network) desde 2021 e já entregou dashboards para empresas de agronegócio, varejo, contabilidade e gestão de pessoas. Os cursos ensinam o que ele usa no dia a dia de projetos reais.</p>
