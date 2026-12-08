@@ -24,7 +24,7 @@ const MONITOR_TEST_CPF = '52998224725';
  * demais, quebrando o CSRF em todo POST) — algo que só aparece numa compra
  * de verdade, não num simples "a página abre".
  */
-function checar_checkout(string $pagina): array
+function checar_checkout(string $pagina, ?string $metodo = null): array
 {
     $jar = tempnam(sys_get_temp_dir(), 'ts_monitor_');
     $baseOpts = [
@@ -54,13 +54,15 @@ function checar_checkout(string $pagina): array
     }
     $token = $m[1];
 
-    $postFields = http_build_query([
+    $campos = [
         'csrf' => $token,
         'nome' => 'Monitor Automatico',
         'email' => MONITOR_TEST_EMAIL,
         'cpf' => MONITOR_TEST_CPF,
         'telefone' => '64999999999',
-    ]);
+    ];
+    if ($metodo !== null) $campos['metodo'] = $metodo;
+    $postFields = http_build_query($campos);
 
     $ch = curl_init('https://techsantos.com.br/' . $pagina);
     curl_setopt_array($ch, $baseOpts + [
@@ -78,9 +80,12 @@ function checar_checkout(string $pagina): array
         return [false, "POST em {$pagina} falhou: {$postError}"];
     }
 
-    if ($httpCode !== 302 || !preg_match('/Location:\s*(\S+)/i', $postResponse, $loc) || !str_contains($loc[1], 'mercadopago.com.br')) {
+    // Cartão: o POST volta com redirect pro Mercado Pago. Pix: volta com
+    // redirect pra /pix.php (o QR é gerado no próprio site).
+    $esperado = $metodo === 'pix' ? '/pix.php' : 'mercadopago.com.br';
+    if ($httpCode !== 302 || !preg_match('/Location:\s*(\S+)/i', $postResponse, $loc) || !str_contains($loc[1], $esperado)) {
         $trecho = strip_tags(substr($postResponse, 0, 500));
-        return [false, "Checkout não redirecionou pro Mercado Pago (HTTP {$httpCode}). O formulário pode ter rejeitado algum campo ou a criação da preferência pode ter falhado. Resposta: " . trim($trecho)];
+        return [false, "Checkout" . ($metodo === 'pix' ? ' Pix' : '') . " não redirecionou para {$esperado} (HTTP {$httpCode}). O formulário pode ter rejeitado algum campo ou a criação do pagamento pode ter falhado. Resposta: " . trim($trecho)];
     }
 
     return [true, 'ok'];
@@ -88,17 +93,23 @@ function checar_checkout(string $pagina): array
 
 // Até 3 tentativas: um 307 avulso do CDN no POST (ou uma falha de rede passageira)
 // não é checkout quebrado. Só alerta se falhar as 3 vezes.
+$comboAtivo = bf_ativa();
 $paginas = ['comprar.php'];
-if (bf_ativa()) $paginas[] = 'combo-natal.php'; // oferta encerrada: a página redireciona, não há o que testar
+if ($comboAtivo) $paginas[] = 'combo-natal.php'; // oferta encerrada: a página redireciona, não há o que testar
 
 $falhas = [];
 foreach ($paginas as $pagina) {
-    for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
-        [$ok, $detalhe] = checar_checkout($pagina);
-        if ($ok) break;
-        if ($tentativa < 3) sleep(10);
+    // No combo, testa as duas rotas: cartão (sem metodo) e Pix (metodo=pix).
+    $metodos = $pagina === 'combo-natal.php' ? [null, 'pix'] : [null];
+    foreach ($metodos as $metodo) {
+        $chave = $metodo === 'pix' ? $pagina . ' (Pix)' : $pagina;
+        for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
+            [$ok, $detalhe] = checar_checkout($pagina, $metodo);
+            if ($ok) break;
+            if ($tentativa < 3) sleep(10);
+        }
+        if (!$ok) $falhas[$chave] = $detalhe;
     }
-    if (!$ok) $falhas[$pagina] = $detalhe;
 }
 
 // O teste bem-sucedido cria um pedido real (e chama a API de produção do
@@ -107,7 +118,9 @@ $pdo = db();
 $pdo->prepare('DELETE FROM pedidos WHERE email = ?')->execute([MONITOR_TEST_EMAIL]);
 
 if (!$falhas) {
-    echo date('Y-m-d H:i:s') . " - checkout ok (" . implode(', ', $paginas) . ")\n";
+    $testados = $paginas;
+    if ($comboAtivo) $testados[] = 'combo-natal.php (Pix)';
+    echo date('Y-m-d H:i:s') . " - checkout ok (" . implode(', ', $testados) . ")\n";
     exit;
 }
 
