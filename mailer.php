@@ -333,7 +333,7 @@ function send_sale_notice_email(array $pedido, string $cursoNome, bool $contaNov
     return send_html_email(OWNER_COPY_EMAIL, 'Venda #' . (int)$pedido['id'] . ': ' . $valor . ' · ' . $cursoNome, $html, $text);
 }
 
-function send_abandoned_cart_email(string $toEmail, string $toName, array $curso, float $valorReais, int $pedidoId = 0, string $preferenceId = ''): bool
+function send_abandoned_cart_email(string $toEmail, string $toName, array $curso, float $valorReais, int $pedidoId = 0, string $preferenceId = '', bool $isCombo = false): bool
 {
     $subject = 'Sua matrícula no ' . $curso['nome'] . ' ficou pendente — TECH SANTOS BR';
 
@@ -349,6 +349,10 @@ function send_abandoned_cart_email(string $toEmail, string $toName, array $curso
     if ($pedidoId > 0 && $preferenceId !== '' && defined('MERCADOPAGO_ACCESS_TOKEN')) {
         $token = hash_hmac('sha256', $pedidoId . '|' . $preferenceId, MERCADOPAGO_ACCESS_TOKEN);
         $checkoutUrl = 'https://techsantos.com.br/retomar-pagamento.php?pedido=' . $pedidoId . '&token=' . rawurlencode($token);
+    } elseif ($isCombo) {
+        // Pedido do combo sem preferência (rota Pix): o botão volta ao combo
+        // para gerar um novo Pix. comprar.php é a página do curso avulso.
+        $checkoutUrl = 'https://techsantos.com.br/combo-natal.php';
     }
     $footerHtml = email_footer_html();
 
