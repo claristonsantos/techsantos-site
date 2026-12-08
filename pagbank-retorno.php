@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/promo_black_friday.php';
 require_once __DIR__ . '/mercadopago.php';
+require_once __DIR__ . '/pedidos.php';
 
 header('Referrer-Policy: strict-origin-when-cross-origin');
 $pedidoId = (int)($_GET['pedido'] ?? 0);
@@ -15,6 +16,31 @@ if ($autorizado) {
     $stmt->execute([$pedidoId]);
     $pedido = $stmt->fetch();
 }
+// Pedido ainda pendente? Consulta o Mercado Pago na hora: o webhook pode
+// atrasar ou falhar, e o comprador está olhando esta tela. Se a consulta
+// falhar, a página continua mostrando "Confirmando seu pagamento…".
+if ($pedido && $pedido['status'] === 'pendente') {
+    try {
+        $payment = null;
+        if (!empty($pedido['mercadopago_payment_id'])) {
+            $payment = mercadopago_get_payment((string)$pedido['mercadopago_payment_id']);
+        }
+        if ($payment === null) {
+            $payment = mercadopago_search_approved_payment('PEDIDO-' . $pedidoId);
+        }
+        if ($payment && ($payment['status'] ?? '') === 'approved') {
+            compra_ensure_schema(db());
+            marcar_pedido_pago($pedidoId, $payment['payer']['identification']['number'] ?? null, (string)$payment['id']);
+            compra_avisar(db(), $pedidoId);
+            // Relê o pedido para a página renderizar "Pagamento confirmado!".
+            $stmt->execute([$pedidoId]);
+            $pedido = $stmt->fetch();
+        }
+    } catch (Throwable $e) {
+        error_log('Retorno pedido ' . $pedidoId . ': ' . $e->getMessage());
+    }
+}
+
 if ($pedido && bf_pedido_e_combo($pedido)) $pedido['curso_nome'] = 'Combo de 4 cursos (Excel, Inglês, Power BI e Python)';
 $pago = $pedido && $pedido['status'] === 'pago';
 // Purchase no navegador só enquanto a Meta ainda junta com o envio do servidor (48h).

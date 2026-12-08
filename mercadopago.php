@@ -41,6 +41,10 @@ function mercadopago_create_preference(array $pedido, array $curso, string $back
         'external_reference' => 'PEDIDO-' . $pedido['id'],
         'notification_url' => $notificationUrl,
         'payment_methods' => [
+            // Boleto fora: quem escolhe boleto sai do fluxo e quase nunca volta
+            // para pagar — o pedido fica pendente e a venda se perde. O saldo em
+            // conta (account_money) não pode ser excluído no Checkout Pro.
+            'excluded_payment_types' => [['id' => 'ticket']],
             'installments' => MERCADOPAGO_MAX_INSTALLMENTS,
         ],
     ];

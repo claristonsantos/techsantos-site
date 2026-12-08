@@ -72,7 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
-        if (($_POST['metodo'] ?? '') === 'pix') {
+        // Sem JavaScript o onclick não roda: o botão Pix usa formaction com
+        // ?metodo=pix, e o servidor aceita o GET como fallback do POST.
+        $metodo = (string)($_POST['metodo'] ?? '');
+        if ($metodo === '') $metodo = (string)($_GET['metodo'] ?? '');
+        if ($metodo === 'pix') {
             // Pix direto: QR na própria página, sem login nem CPF. Cartão segue no botão normal.
             $pix = mercadopago_create_pix_payment(
                 ['id' => $pedidoId, 'nome' => $nome, 'email' => $email, 'cpf' => '', 'valor_centavos' => BF_PRECO_CENTAVOS, 'descricao' => BF_NOME],
@@ -394,7 +398,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
           <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
         </div>
         <input type="hidden" name="metodo" value="">
-        <button type="submit" class="btn btn-primary btn-block" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
+        <button type="submit" class="btn btn-primary btn-block" formaction="/combo-natal.php?metodo=pix#comprar" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
         <p class="bf-note" style="margin:.5rem 0 .9rem;text-align:center;">Pix na hora, sem login e sem CPF. O QR aparece aqui mesmo.</p>
         <button type="submit" class="btn btn-ghost btn-block" onclick="this.form.elements.metodo.value=''">Prefiro cartão (até 12x)</button>
         <p class="bf-note">O cartão abre o ambiente seguro do Mercado Pago. O acesso chega por e-mail assim que o pagamento é confirmado.</p>

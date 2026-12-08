@@ -83,15 +83,20 @@ $whats = 'https://wa.me/5564992905785?text=' . rawurlencode('Olá! Tive um probl
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c.value).then(ok,function(){c.select();document.execCommand('copy');ok();});}
     else{c.select();document.execCommand('copy');ok();}
   });
-  var url=location.pathname+location.search+'&status=1',n=0;
+  var url=location.pathname+location.search+'&status=1',n=0,parado=false;
   (function poll(){
-    n++; if(n>360){document.getElementById('st').textContent='Se já pagou, aguarde um instante e recarregue a página.';return;}
+    n++; if(n>360){document.getElementById('st').textContent='Se já pagou, aguarde um instante e recarregue a página.';parado=true;return;}
     fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       if(d.status==='approved'){location.href=d.destino;return;}
       if(d.status&&d.status!=='pending'&&d.status!=='in_process'){location.reload();return;}
       setTimeout(poll,5000);
     }).catch(function(){setTimeout(poll,8000);});
   })();
+  // O limite de 30 min existe para não consultar para sempre; se o comprador
+  // voltar à aba depois disso, a verificação retoma sozinha.
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&parado){parado=false;n=0;document.getElementById('st').textContent='Aguardando o pagamento…';poll();}
+  });
 })();
 </script>
 <?php elseif ($payment && in_array($status, ['cancelled', 'expired', 'rejected'], true)): ?>
