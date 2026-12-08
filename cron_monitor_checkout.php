@@ -10,7 +10,7 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 require_once __DIR__ . '/promo_black_friday.php';
 
-const MONITOR_TEST_EMAIL = 'monitor.checkout@techsantos-interno.invalid';
+const MONITOR_TEST_EMAIL = 'monitor.checkout@techsantos.com.br';
 const MONITOR_ALERT_TO = 'claristonsantos@hotmail.com';
 // CPF matematicamente valido reservado ao teste sintetico. O pedido criado
 // pelo monitor e removido ao final da execucao e nunca vira matricula.
