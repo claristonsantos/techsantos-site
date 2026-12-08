@@ -37,6 +37,7 @@
 <header class="site"><div class="nav-row"><a class="brand" href="/"><img src="/assets/img/logo.jpg" alt="Tech Santos BR" width="500" height="392" /><span>TECH <em>SANTOS BR</em></span></a><nav class="links">
       <a href="/">Home</a>
       <a href="/cursos.php">Cursos</a>
+      <a href="/trilhas/">Trilhas</a>
       <a href="/treinamentos.html">Treinamentos</a>
       <a href="/projetos.html">Projetos</a>
       <a href="/blog/">Blog</a>

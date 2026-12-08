@@ -38,6 +38,7 @@ $cursos = cursos_a_venda_ordenados(db());
     <nav class="links">
       <a href="/">Home</a>
       <a href="/cursos.php" aria-current="page">Cursos</a>
+      <a href="/trilhas/">Trilhas</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
       <a href="blog/index.php">Blog</a>
