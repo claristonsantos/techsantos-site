@@ -56,7 +56,8 @@ foreach ($pendentes as $p) {
         ['nome' => $p['curso_nome']],
         $p['valor_centavos'] / 100,
         (int)$p['id'],
-        (string)($p['mercadopago_preference_id'] ?? '')
+        (string)($p['mercadopago_preference_id'] ?? ''),
+        ($p['oferta'] ?? '') === BF_OFERTA
     );
 
     if ($enviado) {
@@ -80,7 +81,7 @@ $segundo = $pdo->query(
        AND p.criado_em >= NOW() - INTERVAL 7 DAY"
 )->fetchAll();
 foreach ($segundo as $p) {
-    if (send_abandoned_cart_email($p['email'], $p['nome'], ['nome' => $p['curso_nome']], $p['valor_centavos'] / 100, (int)$p['id'], (string)($p['mercadopago_preference_id'] ?? ''))) {
+    if (send_abandoned_cart_email($p['email'], $p['nome'], ['nome' => $p['curso_nome']], $p['valor_centavos'] / 100, (int)$p['id'], (string)($p['mercadopago_preference_id'] ?? ''), ($p['oferta'] ?? '') === BF_OFERTA)) {
         $pdo->prepare('UPDATE pedidos SET lembrete2_em = NOW() WHERE id = ?')->execute([$p['id']]);
         echo "pedido {$p['id']}: segundo lembrete enviado\n";
     }
