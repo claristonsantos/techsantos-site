@@ -417,6 +417,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Python para Dados', currenc
       <div class="footer-col">
         <h4>Cursos</h4>
         <a href="/cursos.php">Todos os cursos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/curso-excel.php">Excel do zero ao avançado (MO-210 e MO-211)</a>
         <a href="/curso-microsoft-fabric.php">Microsoft Fabric (DP-600 e DP-700)</a>
         <a href="/curso-power-bi.php">Curso completo de Power BI</a>
