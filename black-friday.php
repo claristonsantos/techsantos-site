@@ -154,6 +154,9 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   .bf-top a { color: #A9B8CC; text-decoration: none; }
   .bf-top strong { letter-spacing: 0.08em; }
   .bf-top strong span { color: #6DC24D; }
+  .bf-form { scroll-margin-top: 1rem; }
+  .bf-sticky a { min-height: 44px; display: inline-flex; align-items: center; }
+  @media (max-width: 760px) { .bf-top a.bf-top-out { display: none; } }
   .bf-hero { text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 0 1.5rem; }
   .bf-tag { display: inline-block; background: #6DC24D; color: #08210A; font-weight: 800; letter-spacing: 0.14em; font-size: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 6px; }
   .bf-hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; margin: 1rem 0 0.75rem; color: #fff; font-weight: 800; }
@@ -226,7 +229,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   .bf-lembrete p { color: #CBD5E1; font-size: 0.92rem; margin: 0 0 0.9rem; }
   .bf-lform { display: grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap: 0.5rem; }
   @media (max-width: 720px) { .bf-lform { grid-template-columns: 1fr; } }
-  .bf-lform input { background: #15263F; color: #fff; border: 1px solid #233551; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 0.95rem; }
+  .bf-lform input { background: #15263F; color: #fff; border: 1px solid #233551; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 1rem; }
   .bf-lform input::placeholder { color: #7C8CA2; }
   .bf-lform button { background: #6DC24D; color: #08210A; border: 0; border-radius: 6px; padding: 0.7rem 1.2rem; font-weight: 800; cursor: pointer; }
   .bf-cupom { display: flex; width: fit-content; align-items: center; gap: 0.4rem; margin: 0.8rem auto 0; border: 1px dashed #6DC24D; color: #EAF0EC; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 6px; }
@@ -265,7 +268,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 <div class="bf-shell">
   <div class="bf-top">
     <strong style="display:flex;align-items:center;gap:.5rem"><img src="/assets/img/combo/logo.webp" alt="" width="34" height="27" style="border-radius:4px;border:2px solid #fff">TECH <span>SANTOS</span> BR</strong>
-    <a href="<?= $alunoLogado ? '/aluno/' : '/cursos.php' ?>"><?= $alunoLogado ? '← Área do Aluno' : 'Ver todos os cursos →' ?></a>
+    <a<?= $alunoLogado ? '' : ' class="bf-top-out"' ?> href="<?= $alunoLogado ? '/aluno/' : '/cursos.php' ?>"><?= $alunoLogado ? '← Área do Aluno' : 'Ver todos os cursos →' ?></a>
   </div>
 
   <section class="bf-hero">
@@ -276,7 +279,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php if ($ativa): ?><div class="bf-hero-pix">Pague com Pix no próprio site: QR Code e copia e cola, sem login e sem CPF.</div><?php endif; ?>
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
-    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
+    <a class="bf-hero-cta" href="#pagar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
     <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 30 dias</span><span>Acesso na hora</span></div>
     <div class="bf-timer" id="bf-timer" data-fim="<?= htmlspecialchars(str_replace(' ', 'T', BF_FIM_UTC) . 'Z', ENT_QUOTES) ?>" aria-label="Tempo até o fim da oferta">
       <div><b data-u="d">--</b><small>dias</small></div>
@@ -308,7 +311,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       </ul>
     </div>
 
-    <div class="bf-form">
+    <div class="bf-form" id="pagar">
       <h2>Garanta o combo</h2>
       <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error, ENT_QUOTES) ?></div><?php endif; ?>
       <?php if ($temTodos): ?>
@@ -322,15 +325,15 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
         <input type="hidden" name="utm_term"><input type="hidden" name="landing_page">
         <div class="field">
           <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
+          <input type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
         </div>
         <div class="field">
           <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
         </div>
         <div class="field">
           <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A9B8CC">(opcional)</span></label>
-          <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel-national" inputmode="tel" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
         </div>
         <input type="hidden" name="metodo" value="">
         <button type="submit" class="btn btn-primary btn-block" formaction="/combo-natal.php?metodo=pix#comprar" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
@@ -421,7 +424,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div class="tot"><span>Valor somando os cursos separados</span><s>R$ <?= $fmt($somaCentavos) ?></s></div>
       <div class="hoje"><span>Hoje, no combo de Natal</span><b>R$&nbsp;<?= $precoBF ?></b></div>
     </div>
-    <a class="bf-hero-cta" href="#comprar" data-course-cta="bf-stack" style="display:block;text-align:center">Quero tudo isso por R$&nbsp;<?= $precoBF ?></a>
+    <a class="bf-hero-cta" href="#pagar" data-course-cta="bf-stack" style="display:block;text-align:center">Quero tudo isso por R$&nbsp;<?= $precoBF ?></a>
   </section>
   <?php endif; ?>
 
@@ -445,10 +448,9 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </div>
 </footer>
 <?php if ($ativa): ?>
-<div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$&nbsp;<?= $precoBF ?></span><a href="#comprar" data-course-cta="bf-sticky">Quero o combo</a></div>
+<div class="bf-sticky" id="bf-sticky"><span><s>R$ <?= $fmt($somaCentavos) ?></s>R$&nbsp;<?= $precoBF ?></span><a href="#pagar" data-course-cta="bf-sticky">Pagar com Pix</a></div>
 <a class="wa-float" href="https://wa.me/5564992905785?text=<?= $whatsMsg ?>" target="_blank" rel="noopener" data-course-cta="bf-float-whatsapp" aria-label="Tirar dúvida no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span>Dúvidas? WhatsApp</span></a>
 <?php endif; ?>
-<script src="/assets/js/analytics-events.js?v=20261205-envio"></script>
 <script>
 (function(){
   // Barra fixa no celular: aparece depois que o botão da primeira tela sai de vista e some quando a oferta está na tela.

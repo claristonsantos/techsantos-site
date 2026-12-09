@@ -103,11 +103,9 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
       <?php endif; ?>
       <?= promo_combo_banner() ?>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="/aula-gratis.php" data-course-cta="hero_preview">Assistir 3 aulas grátis</a>
-        <a class="btn btn-ghost" href="/comprar.php" data-course-cta="hero_buy">Começar agora<?= $precoFormatado ? ' por R$ ' . $precoFormatado : '' ?></a>
-        <a class="btn btn-ghost" href="#curriculo" data-course-cta="hero_curriculum">Ver o currículo</a>
+        <a class="btn btn-primary" href="/comprar.php" data-course-cta="hero_buy">Começar agora<?= $precoFormatado ? ' por R$ ' . $precoFormatado : '' ?></a>
+        <a class="btn btn-ghost" href="/aula-gratis.php" data-course-cta="hero_preview">Assistir 3 aulas grátis</a>
       </div>
-      <p style="margin-top:.75rem;">Novo: <a href="/power-bi-com-ia.php">Minicurso Power BI com IA — lista de espera aberta, preço de fundador R$ 47 →</a></p>
       <p class="hero-assurance">Acesso imediato após a confirmação · suporte direto com o instrutor · garantia incondicional de 30 dias</p>
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">46</div><div class="kpi-label">videoaulas práticas, mais de 7 horas de conteúdo</div></div>
@@ -632,17 +630,18 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
     <div class="container">
       <div class="contact-panel">
         <div>
-          <p class="eyebrow on-dark">Matrículas</p>
-          <h2>Fale sobre a próxima turma</h2>
-          <p class="lead">Turmas em grupo fechado, in company ou aulas individuais. Conte seu nível atual em Excel/Power BI e o formato que prefere, e retornamos com data e valores da próxima turma.</p>
+          <p class="eyebrow on-dark">Dúvidas antes de comprar?</p>
+          <h2>Fale com o instrutor</h2>
+          <p class="lead">Dúvida sobre o conteúdo, o seu nível ou o pagamento? Chame no WhatsApp. Turmas fechadas, in company e aulas individuais são tratadas à parte: é só avisar.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://wa.me/5564992905785?text=<?= rawurlencode('Olá! Quero saber sobre turma fechada / in company / aulas individuais de Power BI.') ?>" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-primary" href="https://wa.me/5564992905785?text=<?= rawurlencode('Olá! Tenho uma dúvida sobre o curso de Power BI.') ?>" target="_blank" rel="noopener">Chamar no WhatsApp</a>
             <a class="btn btn-ghost" href="mailto:claristonsantos@techsantos.com.br">Enviar e-mail</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+  <p class="section-foot" style="text-align:center;margin:2rem 0">Novo: <a href="/power-bi-com-ia.php">Minicurso Power BI com IA — lista de espera aberta, preço de fundador R$ 47 →</a></p>
 </main>
 
 <footer class="site footer-wide">
@@ -673,7 +672,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
         <a href="/curso-microsoft-fabric.php">Curso Microsoft Fabric (DP-600 e DP-700)</a>
         <a href="/curso-excel.php">Curso Excel do zero ao avançado (MO-210 e MO-211)</a>
         <a href="/aula-gratis.php">Assistir aula grátis</a>
-        <a href="/cursos.php">Matricule-se</a>
+        <a href="/comprar.php">Matricule-se</a>
         <a href="/login.php">Área do Aluno</a>
       </div>
       <div class="footer-col">

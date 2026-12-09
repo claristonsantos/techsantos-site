@@ -196,7 +196,7 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
 </style>
 </head>
 <body>
-<?php require_once __DIR__ . '/inc/banner_black_friday.php'; echo bf_banner('comprar-' . $slug); ?>
+<?php require_once __DIR__ . '/inc/banner_black_friday.php'; /* sem a barra de Natal no checkout: o combo vira uma linha discreta abaixo do botão */ ?>
 <div class="buy-shell">
   <div class="buy-top"><a href="<?= $alunoLogado ? '/aluno/' : htmlspecialchars($vitrine['pagina'], ENT_QUOTES) ?>">← <?= $alunoLogado ? 'Voltar para a Área do Aluno' : 'Voltar para a página do curso' ?></a></div>
   <div class="buy-card">
@@ -244,15 +244,15 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
       <input type="hidden" name="ft_ref"><input type="hidden" name="ft_app"><input type="hidden" name="ft_landing">
       <div class="field">
         <label for="nome">Nome completo</label>
-        <input type="text" id="nome" name="nome" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
+        <input type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
       </div>
       <div class="field">
         <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
       </div>
       <div class="field">
         <label for="telefone">Telefone (com DDD) (opcional)</label>
-        <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
+        <input type="tel" id="telefone" name="telefone" autocomplete="tel-national" inputmode="tel" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
       </div>
       <?php if ($cupomDigitado !== ''): ?>
       <div class="field">
@@ -260,12 +260,13 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
         <input type="text" id="cupom" name="cupom" maxlength="20" value="<?= $valorCampo('cupom', $cupomDigitado) ?>">
       </div>
       <?php else: ?>
-      <details class="field" style="margin-bottom:1rem"><summary style="cursor:pointer;color:var(--ink-faint);font-size:.9rem">Tenho um cupom</summary>
+      <details class="field" style="margin-bottom:1rem"><summary style="cursor:pointer;color:var(--ink-faint);font-size:.9rem;padding:.7rem 0;min-height:44px;box-sizing:border-box">Tenho um cupom</summary>
         <input type="text" id="cupom" name="cupom" maxlength="20" aria-label="Cupom de desconto" style="margin-top:.5rem">
       </details>
       <?php endif; ?>
-      <button type="submit" class="btn btn-primary btn-block">Ir para o pagamento</button>
+      <button type="submit" class="btn btn-primary btn-block" id="btn-pagar">Matricular e pagar<?= $valorFormatado ? ' R$ ' . $valorFormatado : '' ?></button>
       <p class="buy-note" style="text-align:center;margin-top:.6rem"><strong>Garantia de 30 dias: devolvemos 100%.</strong> Pagamento pelo Mercado Pago, dados protegidos. Dúvidas: WhatsApp (64) 99290-5785.</p>
+      <?php if (function_exists('bf_ativa') && bf_ativa()): ?><p class="buy-note" style="text-align:center"><a href="/combo-natal.php">Prefere levar os 4 cursos? Combo de Natal por R$&nbsp;119,90 até 31/12.</a></p><?php endif; ?>
       <p class="buy-note">Você será redirecionado ao ambiente seguro do Mercado Pago para concluir com cartão ou Pix. O acesso é liberado por e-mail assim que o pagamento for confirmado.</p>
       <p class="buy-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
     </form>
@@ -301,7 +302,14 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
     </div>
   </div>
 </footer>
-<script src="/assets/js/analytics-events.js?v=20261205-envio"></script>
+<script>
+(function(){
+  var f=document.querySelector('form[action="#matricula"]'),b=document.getElementById('btn-pagar');
+  if(!f||!b)return; var t=b.textContent;
+  f.addEventListener('submit',function(){b.disabled=true;b.textContent='Abrindo o Mercado Pago…';});
+  window.addEventListener('pageshow',function(e){if(e.persisted){b.disabled=false;b.textContent=t;}});
+})();
+</script>
 <script>
 (function(){
   var a=typeof window.techSantosAttribution==='function'?window.techSantosAttribution():{};
