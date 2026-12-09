@@ -381,7 +381,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
       <div><b>Excel</b><span>Fórmulas, PROCX, tabelas dinâmicas, gráficos e macros, preparatório para as provas Microsoft MO-210 e MO-211.</span></div>
       <div><b>Power BI</b><span>Power Query, modelagem, DAX e dashboards prontos para apresentar, do zero ao projeto de portfólio.</span></div>
       <div><b>Python</b><span>pandas para limpar e cruzar dados, gráficos e relatórios Excel automáticos, com 54 desafios de cenário real.</span></div>
-      <div><b>Inglês</b><span>Do A1 ao C1 com foco no trabalho: e-mails, reuniões, apresentações e entrevista de emprego.</span></div>
+      <div><b>Inglês para Dados</b><span>Do A1 ao C1: o vocabulário de Excel e Power BI, documentação e mensagens de erro em inglês, reuniões e entrevista de emprego.</span></div>
     </div>
     <div class="bf-nums">
       <div><b>235</b><span>videoaulas</span></div>
