@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $article = [
- 'slug'=>'quebrar-linha-celula-excel-alt-enter','title'=>'Como pular linha no Excel na mesma célula (Alt+Enter)','description'=>'Para pular linha na mesma célula do Excel, aperte Alt+Enter (no Mac, Control+Option+Return). Veja também como quebrar linha com fórmula e por que a segunda linha às vezes não aparece.','minutes'=>3,'video'=>'dica-excel-altenter.mp4',
+ 'slug'=>'quebrar-linha-celula-excel-alt-enter','title'=>'Alt+Enter no Excel: pular linha na mesma célula (Windows, Mac e fórmula)','description'=>'Alt+Enter pula linha dentro da mesma célula do Excel. No Mac: Control+Option+Return. Com fórmula: CARACT(10). E o que fazer quando a 2ª linha some.','minutes'=>3,'video'=>'dica-excel-altenter.mp4',
  'intro'=>'Pressionar Enter normalmente confirma o conteúdo e leva a seleção para outra célula. Quando você precisa organizar endereço, observação ou descrição em várias linhas dentro da mesma célula, o atalho certo é Alt+Enter.',
  'takeaways'=>['Alt+Enter inicia uma nova linha na mesma célula no Excel para Windows.','Entre no modo de edição e posicione o cursor no ponto exato da quebra.','Ative Quebrar Texto Automaticamente se a altura da linha não se ajustar.'],
  'sections'=>[
