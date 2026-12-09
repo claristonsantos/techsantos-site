@@ -63,6 +63,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
       <a href="/cursos.php">Cursos</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
+      <a href="/trilhas/">Trilhas grátis</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -95,6 +96,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
         <a class="btn btn-ghost" href="#curriculo" data-course-cta="excel_hero_curriculum">Ver o currículo</a>
       </div>
       <p class="hero-assurance">Acesso imediato · suporte direto com o instrutor · garantia incondicional de 30 dias</p>
+      <p style="margin-top:.5rem;font-size:.95rem">Quer treinar antes de decidir? Faça as <a href="/trilhas/">trilhas práticas grátis</a>.</p>
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">68</div><div class="kpi-label">videoaulas com demonstração no Excel, em 17 módulos</div></div>
         <div class="kpi-tile"><div class="kpi-num">3h50</div><div class="kpi-label">de vídeo, e cada aula também em áudio (modo podcast)</div></div>
@@ -611,6 +613,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Excel do zero ao avançado', c
         <a href="/sobre.html">Sobre</a>
         <a href="/servicos.html">Serviços</a>
         <a href="/treinamentos.html">Treinamentos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/blog/">Blog</a>
       </div>
       <div class="footer-col">

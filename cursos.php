@@ -40,6 +40,7 @@ $cursos = cursos_a_venda_ordenados(db());
       <a href="/cursos.php" aria-current="page">Cursos</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
+      <a href="/trilhas/">Trilhas grátis</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -152,6 +153,7 @@ $cursos = cursos_a_venda_ordenados(db());
         <a href="/sobre.html">Sobre</a>
         <a href="/servicos.html">Serviços</a>
         <a href="/treinamentos.html">Treinamentos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/blog/">Blog</a>
       </div>
       <div class="footer-col">

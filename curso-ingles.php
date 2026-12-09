@@ -63,6 +63,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Inglês para Dados e Tecnol
       <a href="/cursos.php">Cursos</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
+      <a href="/trilhas/">Trilhas grátis</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -95,6 +96,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Inglês para Dados e Tecnol
         <a class="btn btn-ghost" href="#curriculo" data-course-cta="ingles_hero_curriculum">Ver o currículo</a>
       </div>
       <p class="hero-assurance">Acesso imediato · suporte direto · garantia incondicional de 30 dias</p>
+      <p style="margin-top:.5rem;font-size:.95rem">Quer treinar antes de decidir? Faça as <a href="/trilhas/">trilhas práticas grátis</a>.</p>
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">66</div><div class="kpi-label">aulas em 17 módulos, do A1 ao C1</div></div>
         <div class="kpi-tile"><div class="kpi-num">800+</div><div class="kpi-label">exercícios interativos: ouvir, montar, ligar, escrever e falar</div></div>
@@ -467,6 +469,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso de Inglês para Dados e Tecnol
         <a href="/sobre.html">Sobre</a>
         <a href="/servicos.html">Serviços</a>
         <a href="/treinamentos.html">Treinamentos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/blog/">Blog</a>
       </div>
       <div class="footer-col">

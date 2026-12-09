@@ -63,6 +63,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Microsoft Fabric', currency: '
       <a href="/cursos.php">Cursos</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
+      <a href="/trilhas/">Trilhas grátis</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -591,6 +592,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Microsoft Fabric', currency: '
         <a href="/sobre.html">Sobre</a>
         <a href="/servicos.html">Serviços</a>
         <a href="/treinamentos.html">Treinamentos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/blog/">Blog</a>
       </div>
       <div class="footer-col">

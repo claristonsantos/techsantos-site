@@ -74,6 +74,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
       <a href="/cursos.php">Cursos</a>
       <a href="treinamentos.html">Treinamentos</a>
       <a href="projetos.html">Projetos</a>
+      <a href="/trilhas/">Trilhas grátis</a>
       <a href="blog/index.php">Blog</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -107,6 +108,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
         <a class="btn btn-ghost" href="/aula-gratis.php" data-course-cta="hero_preview">Assistir 3 aulas grátis</a>
       </div>
       <p class="hero-assurance">Acesso imediato após a confirmação · suporte direto com o instrutor · garantia incondicional de 30 dias</p>
+      <p style="margin-top:.5rem;font-size:.95rem">Quer treinar antes de decidir? Faça as <a href="/trilhas/">trilhas práticas grátis</a>.</p>
       <div class="kpi-row">
         <div class="kpi-tile"><div class="kpi-num">46</div><div class="kpi-label">videoaulas práticas, mais de 7 horas de conteúdo</div></div>
         <div class="kpi-tile"><div class="kpi-num">13</div><div class="kpi-label">módulos, da modelagem aos laboratórios práticos</div></div>
@@ -681,6 +683,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
         <a href="/servicos.html">Serviços</a>
         <a href="/treinamentos.html">Treinamentos</a>
         <a href="/projetos.html">Projetos</a>
+        <a href="/trilhas/">Trilhas grátis</a>
         <a href="/blog/">Blog</a>
       </div>
       <div class="footer-col">
