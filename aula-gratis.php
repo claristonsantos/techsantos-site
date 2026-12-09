@@ -10,15 +10,15 @@ $comboAtivo = promo_combo_ativa();
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href="https://techsantos.com.br/aula-gratis.php" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"3 aulas grátis — Curso Power BI","description":"Assista gratuitamente às três primeiras aulas do curso completo de Power BI da TECH SANTOS BR.","url":"https://techsantos.com.br/aula-gratis.php","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","url":"https://techsantos.com.br/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"3 aulas grátis — Curso Power BI","description":"Assista grátis a 3 aulas completas do curso de Power BI da TECH SANTOS BR: as mais longas do curso, com quase 1h30 de conteúdo.","url":"https://techsantos.com.br/aula-gratis.php","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","url":"https://techsantos.com.br/"}}
 </script>
 <title>3 aulas grátis — Curso Power BI — TECH SANTOS BR</title>
-<meta name="description" content="Assista de graça às 3 primeiras aulas do curso completo de Power BI da TECH SANTOS BR, dentro da mesma área do aluno que você usa depois de se matricular." />
+<meta name="description" content="Assista de graça a 3 aulas completas do curso de Power BI da TECH SANTOS BR, as mais longas do curso (quase 1h30), dentro da mesma área do aluno que você usa depois de se matricular." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:url" content="https://techsantos.com.br/aula-gratis.php" />
 <meta property="og:title" content="3 aulas grátis — Curso Power BI — TECH SANTOS BR" />
-<meta property="og:description" content="Assista de graça às 3 primeiras aulas do curso completo de Power BI da TECH SANTOS BR." />
+<meta property="og:description" content="Assista de graça a 3 aulas completas do curso de Power BI: as mais longas do curso, quase 1h30 de conteúdo." />
 <meta property="og:image" content="https://techsantos.com.br/assets/img/promo-curso-1.jpg" />
 <meta property="og:image:width" content="1080" />
 <meta property="og:image:height" content="1080" />
@@ -229,7 +229,10 @@ $comboAtivo = promo_combo_ativa();
 const COMBO_HTML = <?= json_encode($comboAtivo ? promo_combo_banner() . '<div class="combo-cta"><a class="btn btn-primary" href="/comprar.php" data-course-cta="aula_gratis_combo">Quero o combo Power BI + Excel</a></div>' : '', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
 // Aula 1 é uma aula prática (mesclar consultas, o "PROCV do Power Query") e não o tour do curso:
 // quem chega por um Reel de técnica precisa ver técnica logo de cara (36 visitas e 1 play em 14 dias com o tour).
-const FREE_LESSON_IDS = ['mesclar-consultas', 'introducao', 'normalizacao-desnormalizacao'];
+// 09/12/2026: as 3 aulas grátis passam a ser as mais longas do curso (37, 30 e 20 min), a pedido do dono.
+const FREE_LESSON_IDS = ['construindo-visualizacoes', 'enriquecendo-relatorios', 'importancia-modelagem'];
+// Só estas aulas têm legenda em /assets/legendas/; sem o arquivo, o <track> vira 404.
+const LEGENDA_IDS = ['mesclar-consultas'];
 </script>
 <script src="/assets/js/course-data.js"></script>
 <script>
@@ -420,7 +423,7 @@ function renderLesson(id) {
       <div class="player">
         <video class="player-video" controls preload="${autoMuted ? 'auto' : 'metadata'}" playsinline ${autoMuted ? 'muted autoplay' : ''}>
           <source src="https://media.techsantos.com.br/previews/${lesson.id}.mp4#t=0.5" type="video/mp4">
-          <track kind="captions" srclang="pt-BR" label="Português" src="${legendaUrl(lesson.id)}" ${autoMuted ? 'default' : ''}>
+          ${LEGENDA_IDS.includes(lesson.id) ? `<track kind="captions" srclang="pt-BR" label="Português" src="${legendaUrl(lesson.id)}" ${autoMuted ? 'default' : ''}>` : ''}
         </video>
         <div class="player-placeholder">
           <div class="play-btn">${ICON_PLAY.replace('<svg ', '<svg width="18" height="18" ')}</div>
