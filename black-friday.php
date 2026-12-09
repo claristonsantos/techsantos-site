@@ -65,10 +65,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach (['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_page'] as $field) {
             $utm[$field] = mb_substr(trim((string)($_POST[$field] ?? '')), 0, $field === 'landing_page' ? 255 : 150);
         }
+        // Duplo clique ou Pix que falhou e depois cartão: reaproveita o pedido pendente do mesmo
+        // e-mail (15 min). A chave de idempotência do Pix é por pedido, então não gera 2 Pix.
+        $reuse = $pdo->prepare("SELECT id FROM pedidos WHERE email = ? AND oferta = ? AND status = 'pendente' AND criado_em >= DATE_SUB(NOW(), INTERVAL 15 MINUTE) ORDER BY id DESC LIMIT 1");
+        $reuse->execute([$email, BF_OFERTA]);
+        $pedidoId = (int)$reuse->fetchColumn();
+        if ($pedidoId === 0) {
         $ins = $pdo->prepare('INSERT INTO pedidos (nome,email,cpf,telefone,curso_id,valor_centavos,oferta,ga4_client_id,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $ins->execute([$nome,$email,'',$telefoneDigits,$ancora['id'],BF_PRECO_CENTAVOS,BF_OFERTA,$ga4ClientId,$utm['utm_source'] ?: null,$utm['utm_medium'] ?: null,$utm['utm_campaign'] ?: 'natal-2026',$utm['utm_content'] ?: null,$utm['utm_term'] ?: null,$utm['landing_page'] ?: null]);
         $pedidoId = (int)$pdo->lastInsertId();
         compra_guardar_contexto($pdo, $pedidoId);
+        }
 
         $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
@@ -126,6 +133,9 @@ $descricao = 'Excel, Inglês, Power BI e Python completos, com certificado, por 
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://techsantos.com.br/combo-natal.php" />
+<?php if ($ativa): ?>
+<script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'Product','name'=>BF_NOME,'description'=>'Os 4 cursos completos de Excel, Inglês, Power BI e Python, com acesso vitalício e certificado.','image'=>'https://techsantos.com.br/assets/img/combo-natal-og.jpg','brand'=>['@type'=>'Organization','name'=>'TECH SANTOS BR'],'offers'=>['@type'=>'Offer','price'=>number_format(BF_PRECO_CENTAVOS/100,2,'.',''),'priceCurrency'=>'BRL','availability'=>'https://schema.org/InStock','url'=>'https://techsantos.com.br/combo-natal.php','priceValidUntil'=>'2026-12-31']], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG) ?></script>
+<?php endif; ?>
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="stylesheet" href="assets/css/style.css?v=20261207" />

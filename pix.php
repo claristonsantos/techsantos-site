@@ -14,6 +14,7 @@ $autorizado = $pedidoId > 0 && $paymentId !== '' && preg_match('/^\d+$/', $payme
     && hash_equals(pix_pagina_token($pedidoId, $paymentId), $token);
 
 $payment = $autorizado ? mercadopago_get_payment($paymentId) : null;
+$apiFalhou = $autorizado && $payment === null; // erro/timeout na consulta: não convidar a gerar outro Pix
 if ($payment && (string)($payment['external_reference'] ?? '') !== 'PEDIDO-' . $pedidoId) $payment = null;
 $status = $payment ? (string)($payment['status'] ?? '') : '';
 $destino = $autorizado ? pedido_retorno_caminho($pedidoId) : '/login.php';
@@ -105,9 +106,15 @@ $whats = 'https://wa.me/5564992905785?text=' . rawurlencode('Olá! Tive um probl
   <p>Volte para a página do combo e gere um novo código.</p>
   <p style="margin-top:1.5rem"><a class="btn btn-primary" href="/combo-natal.php">Gerar novo Pix</a></p>
 <?php else: ?>
+  <?php if ($apiFalhou): ?>
+  <h1>Não conseguimos consultar o Pix agora</h1>
+  <p>Foi uma instabilidade momentânea. Recarregue a página em instantes e <strong>não gere outro Pix</strong>. Se você já pagou, o acesso chega por e-mail assim que o pagamento for confirmado.</p>
+  <p style="margin-top:1.5rem"><a class="btn btn-primary" href="">Recarregar</a></p>
+  <?php else: ?>
   <h1>Não encontramos este Pix</h1>
   <p>O link pode estar incompleto. Se você já pagou, o acesso chega por e-mail assim que o pagamento for confirmado.</p>
   <p style="margin-top:1.5rem"><a class="btn btn-primary" href="<?= htmlspecialchars($whats, ENT_QUOTES) ?>" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  <?php endif; ?>
 <?php endif; ?>
 </div>
 </body>

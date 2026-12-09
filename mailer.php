@@ -333,7 +333,7 @@ function send_sale_notice_email(array $pedido, string $cursoNome, bool $contaNov
     return send_html_email(OWNER_COPY_EMAIL, 'Venda #' . (int)$pedido['id'] . ': ' . $valor . ' · ' . $cursoNome, $html, $text);
 }
 
-function send_abandoned_cart_email(string $toEmail, string $toName, array $curso, float $valorReais, int $pedidoId = 0, string $preferenceId = '', bool $isCombo = false): bool
+function send_abandoned_cart_email(string $toEmail, string $toName, array $curso, float $valorReais, int $pedidoId = 0, string $preferenceId = '', bool $isCombo = false, string $cursoSlug = ''): bool
 {
     $subject = 'Sua matrícula no ' . $curso['nome'] . ' ficou pendente — TECH SANTOS BR';
 
@@ -345,7 +345,7 @@ function send_abandoned_cart_email(string $toEmail, string $toName, array $curso
     $sLinked = SOCIAL_LINKEDIN;
     $waLink = WHATSAPP_LINK;
     $waDisplay = WHATSAPP_DISPLAY;
-    $checkoutUrl = 'https://techsantos.com.br/comprar.php';
+    $checkoutUrl = 'https://techsantos.com.br/comprar.php' . ($cursoSlug !== '' && $cursoSlug !== 'power-bi' ? '?curso=' . rawurlencode($cursoSlug) : '');
     if ($pedidoId > 0 && $preferenceId !== '' && defined('MERCADOPAGO_ACCESS_TOKEN')) {
         $token = hash_hmac('sha256', $pedidoId . '|' . $preferenceId, MERCADOPAGO_ACCESS_TOKEN);
         $checkoutUrl = 'https://techsantos.com.br/retomar-pagamento.php?pedido=' . $pedidoId . '&token=' . rawurlencode($token);

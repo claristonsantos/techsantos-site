@@ -40,7 +40,7 @@ function avisar_dono_pedido(array $p): void
 // pagamento, não abandono precoce) e criados nos últimos 7 dias (não reenviar
 // pra pedidos antigos/de teste que já passaram do prazo de fazer sentido).
 $pendentes = $pdo->query(
-    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
+    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome, c.slug AS curso_slug
      FROM pedidos p
      JOIN cursos c ON c.id = p.curso_id
      WHERE p.status = 'pendente' AND p.hotmart_transaction IS NULL
@@ -57,7 +57,8 @@ foreach ($pendentes as $p) {
         $p['valor_centavos'] / 100,
         (int)$p['id'],
         (string)($p['mercadopago_preference_id'] ?? ''),
-        ($p['oferta'] ?? '') === BF_OFERTA
+        bf_pedido_e_combo($p),
+        (string)($p['curso_slug'] ?? '')
     );
 
     if ($enviado) {
@@ -71,7 +72,7 @@ foreach ($pendentes as $p) {
 
 // Segundo e último lembrete, 24h depois: o mesmo e-mail de retomada (que já fala do parcelamento e do Pix).
 $segundo = $pdo->query(
-    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome
+    "SELECT p.*, IF(p.oferta = '" . BF_OFERTA . "', 'combo de Natal (Excel, Inglês, Power BI e Python)', c.nome) AS curso_nome, c.slug AS curso_slug
      FROM pedidos p
      JOIN cursos c ON c.id = p.curso_id
      WHERE p.status = 'pendente' AND p.hotmart_transaction IS NULL
@@ -81,7 +82,7 @@ $segundo = $pdo->query(
        AND p.criado_em >= NOW() - INTERVAL 7 DAY"
 )->fetchAll();
 foreach ($segundo as $p) {
-    if (send_abandoned_cart_email($p['email'], $p['nome'], ['nome' => $p['curso_nome']], $p['valor_centavos'] / 100, (int)$p['id'], (string)($p['mercadopago_preference_id'] ?? ''), ($p['oferta'] ?? '') === BF_OFERTA)) {
+    if (send_abandoned_cart_email($p['email'], $p['nome'], ['nome' => $p['curso_nome']], $p['valor_centavos'] / 100, (int)$p['id'], (string)($p['mercadopago_preference_id'] ?? ''), bf_pedido_e_combo($p), (string)($p['curso_slug'] ?? ''))) {
         $pdo->prepare('UPDATE pedidos SET lembrete2_em = NOW() WHERE id = ?')->execute([$p['id']]);
         echo "pedido {$p['id']}: segundo lembrete enviado\n";
     }
