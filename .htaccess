@@ -17,6 +17,7 @@ RedirectMatch 301 ^/assets/videos-preview/(.+)$ https://media.techsantos.com.br/
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # microphone=(self): exercício "Fale esta frase" do curso de Inglês (assets/js/pratica.js)
   Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=()"

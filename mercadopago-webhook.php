@@ -12,7 +12,7 @@ try {
     $paymentId=null;
     if(is_array($data) && (($data['type']??'')==='payment' || in_array($data['action']??'', ['payment.updated','payment.created'],true))) $paymentId=$data['data']['id']??null;
     if(!$paymentId && (($_GET['type']??'')==='payment' || ($_GET['topic']??'')==='payment')) $paymentId=$_GET['data_id']??$_GET['id']??null;
-    if(!$paymentId){http_response_code(200);exit('ignored');}
+    if(!$paymentId||!preg_match('/^\d+$/',(string)$paymentId)){http_response_code(200);exit('ignored');}
     $payment=mercadopago_get_payment((string)$paymentId);
     if(!$payment){http_response_code(503);exit('payment unavailable');}
     $reference=(string)($payment['external_reference']??'');
@@ -39,6 +39,7 @@ try {
     if(($payment['status']??'')!=='approved'){http_response_code(200);exit('not approved yet');}
     $pedidoId=(int)$m[1];
     compra_ensure_schema(db());
+    if(!pagamento_cobre_pedido($pedidoId,$payment)){http_response_code(200);exit('valor insuficiente');}
     marcar_pedido_pago($pedidoId,$payment['payer']['identification']['number']??null,(string)$paymentId);
     compra_avisar(db(),$pedidoId);
     http_response_code(200); echo 'ok';

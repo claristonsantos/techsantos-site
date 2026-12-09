@@ -277,6 +277,69 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <?php endif; ?>
   </section>
 
+  <?php if (!$ativa): ?>
+  <div class="bf-closed">
+    <h2>A oferta de Natal foi encerrada.</h2>
+    <p>Os cursos continuam à venda separadamente. <a href="/cursos.php">Ver os cursos →</a></p>
+  </div>
+  <?php else: ?>
+  <div class="bf-offer" id="comprar">
+    <div class="bf-price">
+      <div class="de">De <s>R$ <?= $fmt($somaCentavos) ?></s> por</div>
+      <div class="por">R$&nbsp;<?= $precoBF ?></div>
+      <div class="parc">à vista no Pix, ou parcelado em até 12x no cartão</div>
+      <?php if ($economiaPct > 0): ?><span class="eco">Economia de <?= $economiaPct ?>%</span><?php endif; ?>
+      <ul>
+        <li>Os 4 cursos completos, com todas as videoaulas e exercícios</li>
+        <li><strong>Acesso vitalício</strong>: sem prazo para terminar</li>
+        <li>Certificado de conclusão em cada curso</li>
+        <li>Acesso liberado na hora, no mesmo login, assim que o pagamento é confirmado</li>
+        <li>Oferta válida para pedidos feitos até <?= BF_FIM_TEXTO ?></li>
+      </ul>
+    </div>
+
+    <div class="bf-form">
+      <h2>Garanta o combo</h2>
+      <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error, ENT_QUOTES) ?></div><?php endif; ?>
+      <?php if ($temTodos): ?>
+      <div class="alert alert-success">Você já tem os 4 cursos. <a href="/aluno/">Ir para a Área do Aluno →</a></div>
+      <?php else: ?>
+      <?php if ($alunoLogado): ?><p class="bf-note" style="margin:0 0 1rem;">Comprando como <strong><?= htmlspecialchars($alunoLogado['email'], ENT_QUOTES) ?></strong>: os cursos novos aparecem na sua Área do Aluno com o mesmo login.</p><?php endif; ?>
+      <form method="post" action="#comprar">
+        <?= csrf_field() ?>
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium">
+        <input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
+        <input type="hidden" name="utm_term"><input type="hidden" name="landing_page">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
+        </div>
+        <div class="field">
+          <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A9B8CC">(opcional)</span></label>
+          <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
+        </div>
+        <input type="hidden" name="metodo" value="">
+        <button type="submit" class="btn btn-primary btn-block" formaction="/combo-natal.php?metodo=pix#comprar" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
+        <p class="bf-note" style="margin:.5rem 0 .9rem;text-align:center;">Pix na hora, sem login e sem CPF. O QR aparece aqui mesmo.</p>
+        <button type="submit" class="btn btn-ghost btn-block" onclick="this.form.elements.metodo.value=''">Prefiro cartão (até 12x)</button>
+        <p class="bf-note">O cartão abre o ambiente seguro do Mercado Pago. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
+        <p class="bf-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
+      </form>
+      <?php endif; ?>
+    </div>
+  </div>
+
+  <div class="bf-guarantee">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span><strong>Garantia incondicional de 30 dias:</strong> se em até 30 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
+  </div>
+
+  <?php endif; ?>
+
   <div class="bf-grid">
     <?php
     // Capas leves só desta página; os originais continuam em uso nas outras páginas e nas aulas.
@@ -352,68 +415,6 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
   </section>
   <?php endif; ?>
 
-  <?php if (!$ativa): ?>
-  <div class="bf-closed">
-    <h2>A oferta de Natal foi encerrada.</h2>
-    <p>Os cursos continuam à venda separadamente. <a href="/cursos.php">Ver os cursos →</a></p>
-  </div>
-  <?php else: ?>
-  <div class="bf-offer" id="comprar">
-    <div class="bf-price">
-      <div class="de">De <s>R$ <?= $fmt($somaCentavos) ?></s> por</div>
-      <div class="por">R$&nbsp;<?= $precoBF ?></div>
-      <div class="parc">à vista no Pix, ou parcelado em até 12x no cartão</div>
-      <?php if ($economiaPct > 0): ?><span class="eco">Economia de <?= $economiaPct ?>%</span><?php endif; ?>
-      <ul>
-        <li>Os 4 cursos completos, com todas as videoaulas e exercícios</li>
-        <li><strong>Acesso vitalício</strong>: sem prazo para terminar</li>
-        <li>Certificado de conclusão em cada curso</li>
-        <li>Acesso liberado na hora, no mesmo login, assim que o pagamento é confirmado</li>
-        <li>Oferta válida para pedidos feitos até <?= BF_FIM_TEXTO ?></li>
-      </ul>
-    </div>
-
-    <div class="bf-form">
-      <h2>Garanta o combo</h2>
-      <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error, ENT_QUOTES) ?></div><?php endif; ?>
-      <?php if ($temTodos): ?>
-      <div class="alert alert-success">Você já tem os 4 cursos. <a href="/aluno/">Ir para a Área do Aluno →</a></div>
-      <?php else: ?>
-      <?php if ($alunoLogado): ?><p class="bf-note" style="margin:0 0 1rem;">Comprando como <strong><?= htmlspecialchars($alunoLogado['email'], ENT_QUOTES) ?></strong>: os cursos novos aparecem na sua Área do Aluno com o mesmo login.</p><?php endif; ?>
-      <form method="post" action="#comprar">
-        <?= csrf_field() ?>
-        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium">
-        <input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
-        <input type="hidden" name="utm_term"><input type="hidden" name="landing_page">
-        <div class="field">
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" required value="<?= $valorCampo('nome', (string)($alunoLogado['nome'] ?? '')) ?>">
-        </div>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" required value="<?= $valorCampo('email', (string)($alunoLogado['email'] ?? '')) ?>"<?= $alunoLogado ? ' readonly' : '' ?>>
-        </div>
-        <div class="field">
-          <label for="telefone">WhatsApp com DDD <span style="font-weight:400;color:#A9B8CC">(opcional)</span></label>
-          <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
-        </div>
-        <input type="hidden" name="metodo" value="">
-        <button type="submit" class="btn btn-primary btn-block" formaction="/combo-natal.php?metodo=pix#comprar" onclick="this.form.elements.metodo.value='pix'">Pagar com Pix: R$&nbsp;<?= $precoBF ?></button>
-        <p class="bf-note" style="margin:.5rem 0 .9rem;text-align:center;">Pix na hora, sem login e sem CPF. O QR aparece aqui mesmo.</p>
-        <button type="submit" class="btn btn-ghost btn-block" onclick="this.form.elements.metodo.value=''">Prefiro cartão (até 12x)</button>
-        <p class="bf-note">O cartão abre o ambiente seguro do Mercado Pago. O acesso chega por e-mail assim que o pagamento é confirmado.</p>
-        <p class="bf-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
-      </form>
-      <?php endif; ?>
-    </div>
-  </div>
-
-  <div class="bf-guarantee">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-    <span><strong>Garantia incondicional de 30 dias:</strong> se em até 30 dias você achar que não é para você, é só pedir pelo WhatsApp ou e-mail e devolvemos 100% do valor, sem perguntas.</span>
-  </div>
-
-  <?php endif; ?>
 
   <section class="bf-faq">
     <details><summary>Os 4 cursos ficam na mesma conta?</summary><p>Sim. Depois da confirmação do pagamento, os 4 aparecem juntos na sua Área do Aluno, com o mesmo login e senha.</p></details>

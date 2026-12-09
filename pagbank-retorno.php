@@ -28,7 +28,7 @@ if ($pedido && $pedido['status'] === 'pendente') {
         if ($payment === null) {
             $payment = mercadopago_search_approved_payment('PEDIDO-' . $pedidoId);
         }
-        if ($payment && ($payment['status'] ?? '') === 'approved') {
+        if ($payment && ($payment['status'] ?? '') === 'approved' && pagamento_cobre_pedido((int)$pedidoId, $payment)) {
             compra_ensure_schema(db());
             marcar_pedido_pago($pedidoId, $payment['payer']['identification']['number'] ?? null, (string)$payment['id']);
             compra_avisar(db(), $pedidoId);

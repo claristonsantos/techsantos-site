@@ -437,6 +437,23 @@ function mercadopago_get_payment(string $paymentId): ?array
     return is_array($data) ? $data : null;
 }
 
+/**
+ * Confere se o valor realmente pago cobre o valor do pedido. Sem isso, qualquer
+ * pagamento "approved" com o external_reference certo liberaria o curso, mesmo
+ * parcial. Aceita >= porque cartão parcelado com juros cobra a mais.
+ */
+function pagamento_cobre_pedido(int $pedidoId, array $payment): bool
+{
+    $stmt = db()->prepare('SELECT valor_centavos FROM pedidos WHERE id = ?');
+    $stmt->execute([$pedidoId]);
+    $esperado = $stmt->fetchColumn();
+    if ($esperado === false) return false;
+    $pago = (int)round(((float)($payment['transaction_amount'] ?? 0)) * 100);
+    if ($pago + 1 >= (int)$esperado) return true;
+    error_log('Pagamento ' . ($payment['id'] ?? '?') . ' cobre ' . $pago . ' de ' . (int)$esperado . ' centavos do pedido ' . $pedidoId . ': nao liberado');
+    return false;
+}
+
 /** Localiza um pagamento aprovado pela referência interna do pedido. */
 function mercadopago_search_approved_payment(string $externalReference): ?array
 {

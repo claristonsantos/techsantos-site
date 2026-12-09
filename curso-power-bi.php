@@ -616,6 +616,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
           <p class="lead">Acesso liberado automaticamente após a confirmação do pagamento — sem esperar turma fechar.</p>
           <?php if ($precoFormatado): ?>
           <p class="price">R$ <?= $precoFormatado ?><small>à vista ou parcelado em até 12x no cartão · acesso vitalício</small></p>
+          <?php if (function_exists('bf_ativa') && bf_ativa()): ?><p class="combo-upsell" style="margin:.6rem 0 0;font-size:.95rem"><a href="/combo-natal.php"><strong>Leve os 4 cursos por R$&nbsp;119,90</strong></a> no combo de Natal, até 31/12.</p><?php endif; ?>
           <?php endif; ?>
           <?= promo_combo_banner() ?>
           <div class="hero-cta">

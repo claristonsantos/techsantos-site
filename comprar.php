@@ -254,11 +254,18 @@ fbq('track', 'ViewContent', {value: window.tsCheckout.value, currency: 'BRL', co
         <label for="telefone">Telefone (com DDD) (opcional)</label>
         <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(64) 99999-8888" value="<?= $valorCampo('telefone', $telefoneAnterior) ?>">
       </div>
+      <?php if ($cupomDigitado !== ''): ?>
       <div class="field">
-        <label for="cupom">Cupom de desconto <span style="font-weight:400;color:var(--ink-faint)">(opcional)</span></label>
-        <input type="text" id="cupom" name="cupom" maxlength="20" placeholder="Ex.: TECH10" value="<?= $valorCampo('cupom', $cupomDigitado) ?>">
+        <label for="cupom">Cupom de desconto</label>
+        <input type="text" id="cupom" name="cupom" maxlength="20" value="<?= $valorCampo('cupom', $cupomDigitado) ?>">
       </div>
+      <?php else: ?>
+      <details class="field" style="margin-bottom:1rem"><summary style="cursor:pointer;color:var(--ink-faint);font-size:.9rem">Tenho um cupom</summary>
+        <input type="text" id="cupom" name="cupom" maxlength="20" aria-label="Cupom de desconto" style="margin-top:.5rem">
+      </details>
+      <?php endif; ?>
       <button type="submit" class="btn btn-primary btn-block">Ir para o pagamento</button>
+      <p class="buy-note" style="text-align:center;margin-top:.6rem"><strong>Garantia de 30 dias: devolvemos 100%.</strong> Pagamento pelo Mercado Pago, dados protegidos. Dúvidas: WhatsApp (64) 99290-5785.</p>
       <p class="buy-note">Você será redirecionado ao ambiente seguro do Mercado Pago para concluir com cartão ou Pix. O acesso é liberado por e-mail assim que o pagamento for confirmado.</p>
       <p class="buy-note">Ao continuar, você concorda com os <a href="/termos.html">Termos de Uso</a> e a <a href="/privacidade.html">Política de Privacidade</a>.</p>
     </form>
