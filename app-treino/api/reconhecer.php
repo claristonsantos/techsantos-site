@@ -15,16 +15,20 @@ if ($img === '' || !preg_match('/^[A-Za-z0-9+\/=]+$/', $img)) responder(422, ['e
 $bin = base64_decode($img, true);
 if ($bin === false || strlen($bin) < 2000 || substr($bin, 0, 3) !== "\xFF\xD8\xFF") responder(422, ['erro' => 'Envie uma foto JPEG.']);
 
-$cand = json_decode((string)file_get_contents(__DIR__ . '/aparelhos.json'), true) ?: [];
-$lista = implode("\n", array_map(fn($c) => $c['id'] . ': ' . $c['n'], $cand));
-$prompt = "Foto tirada numa academia. Identifique o APARELHO (máquina ou estação de cabo) e diga quais exercícios da lista abaixo se fazem nele. "
-    . "Se a foto não mostrar um aparelho de academia, responda ids vazio. "
-    . "Responda SOMENTE JSON {\"aparelho\":\"nome em pt-BR\",\"ids\":[até 3 ids da lista, do mais provável ao menos]}.\nLista:\n" . $lista;
-
+$tipos = json_decode((string)file_get_contents(__DIR__ . '/tipos.json'), true) ?: [];
+$lista = implode("\n", array_map(fn($t) => $t['codigo'] . ': ' . $t['nome'] . ' (' . $t['desc'] . ')', $tipos));
+// O modelo escolhe um TIPO de aparelho (lista curta); os exercícios vêm do mapa tipos.json.
+// Testado: com a lista longa de exercícios ele confundia fotos giradas (leg press virava hack/smith).
+$prompt = "Foto de academia (pode estar girada, tremida ou ser foto de uma tela). Olhe a POSIÇÃO DO CORPO e a MECÂNICA do aparelho:\n"
+    . "- onde a pessoa apoia (sentada, reclinada, deitada de bruços, deitada de costas, em pé)\n"
+    . "- o que ela move (plataforma com os pés, rolo nas pernas, barra, pegadores, cabo)\n"
+    . "- como a carga se move (trilho diagonal com anilhas, pilha de placas com cabo, barra em trilho vertical)\n"
+    . "Depois escolha UM tipo desta lista:\n" . $lista
+    . "\nResponda SOMENTE JSON {\"descricao\":\"frase curta\",\"tipo\":\"codigo\"}. Se não for aparelho de academia, tipo \"nenhum\".";
 $body = [
     'model' => 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     'temperature' => 0.1,
-    'max_tokens' => 1500,
+    'max_tokens' => 800,
     'reasoning_effort' => 'none',
     'messages' => [[
         'role' => 'user',
@@ -54,6 +58,14 @@ $txt = (string)(json_decode($resp, true)['choices'][0]['message']['content'] ?? 
 $ini = strpos($txt, '{');
 $fim = strrpos($txt, '}');
 $out = ($ini !== false && $fim !== false) ? json_decode(substr($txt, $ini, $fim - $ini + 1), true) : null;
-$validos = array_column($cand, 'id');
-$ids = array_values(array_filter(array_map('strval', (array)($out['ids'] ?? [])), fn($i) => in_array($i, $validos, true)));
-responder(200, ['aparelho' => (string)($out['aparelho'] ?? ''), 'ids' => array_slice($ids, 0, 3)]);
+$cod = (string)($out['tipo'] ?? '');
+$achado = null;
+foreach ($tipos as $t) if ($t['codigo'] === $cod) $achado = $t;
+// lista de tipos vai junto para o app oferecer "Não é esse? Escolher aparelho"
+$menu = array_map(fn($t) => ['codigo' => $t['codigo'], 'nome' => $t['nome'], 'ids' => $t['ids']], $tipos);
+responder(200, [
+    'tipo' => $achado['codigo'] ?? '',
+    'aparelho' => $achado['nome'] ?? '',
+    'ids' => $achado ? array_slice($achado['ids'], 0, 6) : [],
+    'tipos' => $menu,
+]);

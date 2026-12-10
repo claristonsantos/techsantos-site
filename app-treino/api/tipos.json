@@ -1,0 +1,230 @@
+[
+ {
+  "codigo": "leg_press",
+  "nome": "Leg press 45°",
+  "desc": "reclinado, empurra plataforma com os pés, carro com anilhas em trilho diagonal",
+  "ids": [
+   "Leg_Press",
+   "Narrow_Stance_Leg_Press",
+   "Calf_Press_On_The_Leg_Press_Machine",
+   "Calf_Press"
+  ]
+ },
+ {
+  "codigo": "hack",
+  "nome": "Hack squat",
+  "desc": "em pé de costas no encosto, ombros sob almofadas, desce agachando",
+  "ids": [
+   "Hack_Squat",
+   "Narrow_Stance_Hack_Squats",
+   "Lying_Machine_Squat"
+  ]
+ },
+ {
+  "codigo": "smith",
+  "nome": "Smith machine",
+  "desc": "barra presa em trilhos verticais",
+  "ids": [
+   "Smith_Machine_Squat",
+   "Smith_Machine_Bench_Press",
+   "Smith_Machine_Incline_Bench_Press",
+   "Smith_Machine_Overhead_Shoulder_Press",
+   "Smith_Machine_Bent_Over_Row",
+   "Smith_Machine_Calf_Raise",
+   "Smith_Single-Leg_Split_Squat",
+   "Smith_Machine_Stiff-Legged_Deadlift"
+  ]
+ },
+ {
+  "codigo": "extensora",
+  "nome": "Cadeira extensora",
+  "desc": "sentado, rolo na frente da canela, estende os joelhos",
+  "ids": [
+   "Leg_Extensions",
+   "Single-Leg_Leg_Extension"
+  ]
+ },
+ {
+  "codigo": "flexora_sentada",
+  "nome": "Cadeira flexora",
+  "desc": "sentado, rolo atrás da canela, dobra os joelhos",
+  "ids": [
+   "Seated_Leg_Curl"
+  ]
+ },
+ {
+  "codigo": "mesa_flexora",
+  "nome": "Mesa flexora",
+  "desc": "deitado de bruços, rolo no calcanhar, dobra os joelhos",
+  "ids": [
+   "Lying_Leg_Curls",
+   "Standing_Leg_Curl"
+  ]
+ },
+ {
+  "codigo": "adutora",
+  "nome": "Cadeira adutora",
+  "desc": "sentado, fecha as pernas",
+  "ids": [
+   "Thigh_Adductor",
+   "Cable_Hip_Adduction"
+  ]
+ },
+ {
+  "codigo": "abdutora",
+  "nome": "Cadeira abdutora",
+  "desc": "sentado, abre as pernas",
+  "ids": [
+   "Thigh_Abductor"
+  ]
+ },
+ {
+  "codigo": "panturrilha",
+  "nome": "Panturrilha",
+  "desc": "em pé ou sentado, sobe na ponta dos pés",
+  "ids": [
+   "Standing_Calf_Raises",
+   "Seated_Calf_Raise",
+   "Calf_Press"
+  ]
+ },
+ {
+  "codigo": "gluteo",
+  "nome": "Glúteo / coice",
+  "desc": "chuta a perna para trás",
+  "ids": [
+   "One-Legged_Cable_Kickback",
+   "Glute_Ham_Raise",
+   "Reverse_Hyperextension",
+   "Pull_Through"
+  ]
+ },
+ {
+  "codigo": "puxada",
+  "nome": "Puxada alta",
+  "desc": "sentado, puxa barra do alto até o peito",
+  "ids": [
+   "Wide-Grip_Lat_Pulldown",
+   "Close-Grip_Front_Lat_Pulldown",
+   "V-Bar_Pulldown",
+   "Underhand_Cable_Pulldowns",
+   "Straight-Arm_Pulldown"
+  ]
+ },
+ {
+  "codigo": "remada_cabo",
+  "nome": "Remada baixa no cabo",
+  "desc": "sentado, puxa cabo na horizontal até a barriga",
+  "ids": [
+   "Seated_Cable_Rows",
+   "Seated_One-arm_Cable_Pulley_Rows",
+   "Elevated_Cable_Rows",
+   "Low_Pulley_Row_To_Neck"
+  ]
+ },
+ {
+  "codigo": "remada_maquina",
+  "nome": "Remada articulada",
+  "desc": "peito apoiado, puxa pegadores",
+  "ids": [
+   "Leverage_Iso_Row",
+   "Leverage_High_Row",
+   "Lying_T-Bar_Row"
+  ]
+ },
+ {
+  "codigo": "supino_maquina",
+  "nome": "Supino em máquina",
+  "desc": "sentado, empurra pegadores para frente",
+  "ids": [
+   "Leverage_Chest_Press",
+   "Machine_Bench_Press",
+   "Leverage_Incline_Chest_Press",
+   "Leverage_Decline_Chest_Press"
+  ]
+ },
+ {
+  "codigo": "voador",
+  "nome": "Voador / peck deck",
+  "desc": "sentado, fecha os braços à frente (ou abre para trás)",
+  "ids": [
+   "Butterfly",
+   "Reverse_Machine_Flyes"
+  ]
+ },
+ {
+  "codigo": "desenvolvimento",
+  "nome": "Desenvolvimento em máquina",
+  "desc": "sentado, empurra pegadores para cima",
+  "ids": [
+   "Machine_Shoulder_Military_Press",
+   "Leverage_Shoulder_Press"
+  ]
+ },
+ {
+  "codigo": "crossover",
+  "nome": "Crossover",
+  "desc": "em pé entre duas torres de cabo",
+  "ids": [
+   "Cable_Crossover",
+   "Low_Cable_Crossover",
+   "Face_Pull",
+   "Cable_Rear_Delt_Fly",
+   "Incline_Cable_Flye"
+  ]
+ },
+ {
+  "codigo": "polia",
+  "nome": "Polia simples",
+  "desc": "em pé, um cabo: tríceps, rosca, elevação",
+  "ids": [
+   "Triceps_Pushdown",
+   "Triceps_Pushdown_-_Rope_Attachment",
+   "Standing_Biceps_Cable_Curl",
+   "Cable_Hammer_Curls_-_Rope_Attachment",
+   "Triceps_Overhead_Extension_with_Rope",
+   "Front_Cable_Raise",
+   "Cable_Crunch"
+  ]
+ },
+ {
+  "codigo": "rosca_maquina",
+  "nome": "Rosca em máquina / Scott",
+  "desc": "sentado com braços apoiados, dobra os cotovelos",
+  "ids": [
+   "Machine_Preacher_Curls",
+   "Machine_Bicep_Curl"
+  ]
+ },
+ {
+  "codigo": "triceps_maquina",
+  "nome": "Tríceps / mergulho em máquina",
+  "desc": "sentado, empurra para baixo",
+  "ids": [
+   "Machine_Triceps_Extension",
+   "Dip_Machine"
+  ]
+ },
+ {
+  "codigo": "abdominal",
+  "nome": "Abdominal em máquina",
+  "desc": "sentado, flexiona o tronco",
+  "ids": [
+   "Ab_Crunch_Machine",
+   "Cable_Seated_Crunch"
+  ]
+ },
+ {
+  "codigo": "cardio",
+  "nome": "Cardio",
+  "desc": "esteira, bicicleta, elíptico, escada, remo",
+  "ids": [
+   "Walking_Treadmill",
+   "Bicycling_Stationary",
+   "Recumbent_Bike",
+   "Elliptical_Trainer",
+   "Stairmaster",
+   "Rowing_Stationary"
+  ]
+ }
+]
