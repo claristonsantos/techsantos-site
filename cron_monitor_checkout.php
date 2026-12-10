@@ -97,10 +97,13 @@ $comboAtivo = bf_ativa();
 $paginas = ['comprar.php'];
 if ($comboAtivo) $paginas[] = 'combo-natal.php'; // oferta encerrada: a página redireciona, não há o que testar
 
+// A rota Pix cria um Pix real no Mercado Pago: testa só uma vez por dia (9h BRT).
+$horaBrt = (int)(new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))->format('G');
+
 $falhas = [];
 foreach ($paginas as $pagina) {
     // No combo, testa as duas rotas: cartão (sem metodo) e Pix (metodo=pix).
-    $metodos = $pagina === 'combo-natal.php' ? [null, 'pix'] : [null];
+    $metodos = ($pagina === 'combo-natal.php' && $horaBrt === 9) ? [null, 'pix'] : [null];
     foreach ($metodos as $metodo) {
         $chave = $metodo === 'pix' ? $pagina . ' (Pix)' : $pagina;
         for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
@@ -148,7 +151,7 @@ $pdo->prepare('DELETE FROM pedidos WHERE email = ?')->execute([MONITOR_TEST_EMAI
 
 if (!$falhas) {
     $testados = $paginas;
-    if ($comboAtivo) $testados[] = 'combo-natal.php (Pix)';
+    if ($comboAtivo && $horaBrt === 9) $testados[] = 'combo-natal.php (Pix)';
     echo date('Y-m-d H:i:s') . " - checkout ok (" . implode(', ', $testados) . ")\n";
     exit;
 }
