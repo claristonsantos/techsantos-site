@@ -77,6 +77,7 @@ function admin_topbar(string $active): void
         'Configurações' => [
             'google_calendar' => ['/admin/google_calendar_setup.php', 'Google Calendar', 'lessons'],
             'administradores' => ['/admin/administradores.php', 'Administradores', 'admin'],
+            'app_treino' => ['/admin/app_treino.php', 'App Treino (APK)', 'course'],
         ],
     ];
     ?>
