@@ -115,6 +115,35 @@ foreach ($paginas as $pagina) {
 // O teste bem-sucedido cria um pedido real (e chama a API de produção do
 // Mercado Pago) — limpa esse rastro de teste a cada execução.
 $pdo = db();
+
+// A rota Pix cria um pagamento Pix de verdade no Mercado Pago (pendente, expira
+// em 1 dia) e ele aparecia no painel/app do MP a cada hora. Cancela esses
+// pagamentos de teste antes de apagar os pedidos.
+$stmt = $pdo->prepare('SELECT mercadopago_payment_id FROM pedidos WHERE email = ? AND mercadopago_payment_id IS NOT NULL');
+$stmt->execute([MONITOR_TEST_EMAIL]);
+foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $paymentId) {
+    $paymentId = (string)$paymentId;
+    if (!ctype_digit($paymentId)) continue;
+    $ch = curl_init('https://api.mercadopago.com/v1/payments/' . $paymentId);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => 'PUT',
+        CURLOPT_POSTFIELDS => json_encode(['status' => 'cancelled']),
+        CURLOPT_HTTPHEADER => [
+            'Authorization: Bearer ' . MERCADOPAGO_ACCESS_TOKEN,
+            'Content-Type: application/json',
+        ],
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 15,
+    ]);
+    curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($code < 200 || $code >= 300) {
+        echo date('Y-m-d H:i:s') . " - aviso: não cancelou o Pix de teste {$paymentId} (HTTP {$code})\n";
+    }
+}
+
 $pdo->prepare('DELETE FROM pedidos WHERE email = ?')->execute([MONITOR_TEST_EMAIL]);
 
 if (!$falhas) {
