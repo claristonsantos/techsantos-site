@@ -1,0 +1,7 @@
+Options -Indexes
+<Files "aparelhos.json">
+  Require all denied
+</Files>
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
