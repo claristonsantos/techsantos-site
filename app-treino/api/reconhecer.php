@@ -46,6 +46,7 @@ function postar_json(string $url, array $headers, array $body, string $rotulo): 
         $resp = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
+        $GLOBALS['diag'][$rotulo] = $code;
         if ($resp !== false && $code === 200) return (string)$resp;
         error_log('treino reconhecer ' . $rotulo . ': HTTP ' . $code . ' ' . substr((string)$resp, 0, 200));
         if ($code !== 0 && $code !== 429 && $code < 500) return null;
@@ -103,6 +104,7 @@ function texto_nvidia(string $prompt, string $img): ?string
     return $txt !== '' ? $txt : null;
 }
 
+$diag = ['gemini' => $temGemini ? 'nao chamado' : 'sem chave', 'nvidia' => $temNvidia ? 'nao chamado' : 'sem chave'];
 $txt = null;
 if ($temGemini) $txt = texto_gemini($prompt, $img);
 if ($txt === null && $temNvidia) $txt = texto_nvidia($prompt, $img);
@@ -111,6 +113,7 @@ if ($txt === null) {
     responder(200, [
         'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu,
         'aviso' => 'O reconhecimento automático está fora do ar agora. Escolha o aparelho na lista.',
+        'diag' => $diag,
     ]);
 }
 $ini = strpos($txt, '{');
