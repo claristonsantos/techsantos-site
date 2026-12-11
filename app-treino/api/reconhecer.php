@@ -38,21 +38,34 @@ $body = [
         ],
     ]],
 ];
-$ch = curl_init('https://integrate.api.nvidia.com/v1/chat/completions');
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
-    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . NVIDIA_API_KEY, 'Content-Type: application/json'],
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT => 45,
-]);
-$resp = curl_exec($ch);
-$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+// lista de tipos vai junto para o app oferecer "Não é esse? Escolher aparelho"
+$menu = array_map(fn($t) => ['codigo' => $t['codigo'], 'nome' => $t['nome'], 'ids' => $t['ids']], $tipos);
+// chama o modelo; em falha passageira (429/5xx) tenta mais uma vez
+$resp = false; $code = 0;
+for ($tent = 0; $tent < 2; $tent++) {
+    $ch = curl_init('https://integrate.api.nvidia.com/v1/chat/completions');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . NVIDIA_API_KEY, 'Content-Type: application/json'],
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 40,
+    ]);
+    $resp = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($resp !== false && $code === 200) break;
+    if ($code !== 0 && $code !== 429 && $code < 500) break;
+    if ($tent === 0) usleep(1500000);
+}
 if ($resp === false || $code !== 200) {
-    error_log('treino reconhecer: HTTP ' . $code);
-    responder(502, ['erro' => 'Não consegui analisar a foto agora. Tente de novo.']);
+    error_log('treino reconhecer: HTTP ' . $code . ' ' . substr((string)$resp, 0, 200));
+    // sem reconhecimento automático: o app mostra a lista para escolher o aparelho
+    responder(200, [
+        'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu,
+        'aviso' => 'O reconhecimento automático está fora do ar agora. Escolha o aparelho na lista.',
+    ]);
 }
 $txt = (string)(json_decode($resp, true)['choices'][0]['message']['content'] ?? '');
 $ini = strpos($txt, '{');
@@ -61,8 +74,6 @@ $out = ($ini !== false && $fim !== false) ? json_decode(substr($txt, $ini, $fim 
 $cod = (string)($out['tipo'] ?? '');
 $achado = null;
 foreach ($tipos as $t) if ($t['codigo'] === $cod) $achado = $t;
-// lista de tipos vai junto para o app oferecer "Não é esse? Escolher aparelho"
-$menu = array_map(fn($t) => ['codigo' => $t['codigo'], 'nome' => $t['nome'], 'ids' => $t['ids']], $tipos);
 responder(200, [
     'tipo' => $achado['codigo'] ?? '',
     'aparelho' => $achado['nome'] ?? '',
