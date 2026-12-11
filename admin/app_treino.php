@@ -38,6 +38,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'gemini'
 }
 $gemConfigurada = defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '';
 
+// Usuários do app: liberar assinatura manualmente (até o Play Billing) e zerar fotos grátis.
+$usuMsg = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['acao'] ?? '', ['assinar', 'cancelar', 'zerar_fotos'], true)) {
+    csrf_check();
+    $uid = (int)($_POST['usuario'] ?? 0);
+    $pdo = db();
+    if ($uid > 0) {
+        if ($_POST['acao'] === 'assinar') {
+            $meses = max(1, min(24, (int)($_POST['meses'] ?? 12)));
+            $pdo->prepare("INSERT INTO treino_assinaturas (usuario_id, ate, origem) VALUES (?, DATE_ADD(NOW(), INTERVAL ? MONTH), 'manual')
+                ON DUPLICATE KEY UPDATE ate = DATE_ADD(GREATEST(ate, NOW()), INTERVAL ? MONTH), origem = 'manual', atualizado_em = NOW()")->execute([$uid, $meses, $meses]);
+        } elseif ($_POST['acao'] === 'cancelar') {
+            $pdo->prepare('DELETE FROM treino_assinaturas WHERE usuario_id = ?')->execute([$uid]);
+        } else {
+            $pdo->prepare('DELETE FROM treino_fotos_uso WHERE usuario_id = ?')->execute([$uid]);
+        }
+    }
+    header('Location: /admin/app_treino.php?usu=ok#usuarios');
+    exit;
+}
+$usuarios = [];
+try {
+    $usuarios = db()->query("SELECT u.id, u.nome, u.email, u.criado_em, a.ate, COALESCE(f.n, 0) AS fotos
+        FROM treino_usuarios u
+        LEFT JOIN treino_assinaturas a ON a.usuario_id = u.id
+        LEFT JOIN treino_fotos_uso f ON f.usuario_id = u.id
+        ORDER BY u.criado_em DESC LIMIT 200")->fetchAll();
+} catch (Throwable $e) {
+    $usuarios = []; // tabelas ainda não criadas (app nunca usado)
+}
+
 // APKs do app Tech Santos Treino ficam em /private-apps (bloqueado por .htaccess) e só saem por aqui.
 $dir = __DIR__ . '/../private-apps';
 $apks = glob($dir . '/TechSantosTreino-*.apk') ?: [];
@@ -99,6 +130,40 @@ admin_topbar('app_treino');
     <li>Se o Android bloquear, toque em Configurações e ative "Permitir desta fonte". Volte e instale.</li>
     <li>Para atualizar, baixe a versão nova e instale por cima: os treinos continuam no celular.</li>
   </ol>
+
+  <div id="usuarios" class="buy-card" style="max-width:900px; margin-top:2rem;">
+    <h2 style="font-size:1.05rem; margin-bottom:.4rem;">Usuários e assinatura</h2>
+    <p style="color:var(--ink-soft); font-size:.9rem; margin-bottom:.8rem;">
+      Plano grátis: 1º treino do programa, treinos próprios, treino rápido e 3 fotos. Enquanto a cobrança pela Play Store não existe, libere aqui.
+    </p>
+    <?php if (isset($_GET['usu'])): ?><div class="alert alert-success">Atualizado.</div><?php endif; ?>
+    <?php if (!$usuarios): ?>
+      <p>Nenhum usuário ainda.</p>
+    <?php else: ?>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:.88rem;">
+        <tr style="text-align:left;"><th>Nome</th><th>E-mail</th><th>Assinatura</th><th>Fotos usadas</th><th></th></tr>
+        <?php foreach ($usuarios as $us): $ativa = $us['ate'] && strtotime((string)$us['ate']) > time(); ?>
+          <tr style="border-top:1px solid var(--line);">
+            <td style="padding:.5rem .4rem;"><?= $h($us['nome']) ?></td>
+            <td style="padding:.5rem .4rem;"><?= $h($us['email']) ?></td>
+            <td style="padding:.5rem .4rem;"><?= $ativa ? 'até ' . $h(date('d/m/Y', strtotime((string)$us['ate']))) : 'grátis' ?></td>
+            <td style="padding:.5rem .4rem;"><?= (int)$us['fotos'] ?></td>
+            <td style="padding:.5rem .4rem; white-space:nowrap;">
+              <form method="post" action="/admin/app_treino.php#usuarios" style="display:inline;">
+                <?= csrf_field() ?><input type="hidden" name="usuario" value="<?= (int)$us['id'] ?>">
+                <select name="meses" aria-label="Meses"><option value="1">1 mês</option><option value="3">3 meses</option><option value="12" selected>12 meses</option></select>
+                <button class="btn btn-primary" name="acao" value="assinar" type="submit" style="padding:.3rem .7rem;">Liberar</button>
+                <?php if ($ativa): ?><button class="btn btn-ghost on-light" name="acao" value="cancelar" type="submit" style="padding:.3rem .7rem;">Cancelar</button><?php endif; ?>
+                <?php if ((int)$us['fotos'] > 0): ?><button class="btn btn-ghost on-light" name="acao" value="zerar_fotos" type="submit" style="padding:.3rem .7rem;">Zerar fotos</button><?php endif; ?>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </table>
+      </div>
+    <?php endif; ?>
+  </div>
 
   <div id="gemini" class="buy-card" style="max-width:640px; margin-top:2rem;">
     <h2 style="font-size:1.05rem; margin-bottom:.4rem;">Reconhecimento por foto (chave do Gemini)</h2>
