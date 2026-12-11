@@ -280,7 +280,7 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
     <p>Excel, Power BI, Python e Inglês: os 4 cursos completos, com <strong>acesso vitalício</strong> e certificado. E as trilhas práticas liberadas por completo, no estilo app de idiomas.</p>
     <?php if ($ativa): ?>
     <a class="bf-hero-cta" href="#pagar" data-course-cta="bf-hero">Quero os 4 cursos por R$&nbsp;<?= $precoBF ?></a>
-    <div class="bf-trust"><span><b>★ 5,0</b> · 46 avaliações de aulas particulares</span><span>Garantia incondicional de 30 dias</span><span>Acesso na hora</span></div>
+    <div class="bf-trust"><span><b>★ 5,0</b> · 29 avaliações de aulas particulares no Superprof, todas 5 estrelas</span><span>Garantia incondicional de 30 dias</span><span>Acesso na hora</span></div>
     <div class="bf-timer" id="bf-timer" data-fim="<?= htmlspecialchars(str_replace(' ', 'T', BF_FIM_UTC) . 'Z', ENT_QUOTES) ?>" aria-label="Tempo até o fim da oferta">
       <div><b data-u="d">--</b><small>dias</small></div>
       <div><b data-u="h">--</b><small>horas</small></div>
@@ -393,11 +393,11 @@ fbq('track', 'ViewContent', {value: <?= json_encode(BF_PRECO_CENTAVOS / 100) ?>,
 
   <section class="bf-sec">
     <h2>Quem já estudou com o professor</h2>
-    <div class="bf-stars"><span>★★★★★</span> 5.0 · 46 avaliações reais de alunos de aulas particulares no Superprof · canal no YouTube com mais de 22 mil visualizações</div>
+    <div class="bf-stars"><span>★★★★★</span> 5.0 · 29 avaliações de aulas particulares de Power BI no Superprof, todas 5 estrelas · canal no YouTube com mais de 22 mil visualizações</div>
     <div class="bf-depo">
-      <blockquote>“Amei a aula de Power BI do professor Clariston! Ele me ensinou de forma clara e objetiva e demonstrou dominar o assunto, além de ser muito atencioso. Super indico!”<cite>Thamirys</cite></blockquote>
-      <blockquote>“Ótimo professor que realmente entende de Power BI. Aulas conceituais e práticas para a melhor fixação do conteúdo lecionado. Nota 10!”<cite>Leandro</cite></blockquote>
-      <blockquote>“O Clariston é um professor extraordinário, tem conhecimento do assunto, tem didática, ensina quantas vezes for necessário até você aprender!”<cite>Joice</cite></blockquote>
+      <blockquote>“Amei a aula de Power BI do professor Clariston! Ele me ensinou de forma clara e objetiva e demonstrou domínio total do assunto!”<cite>Thamirys</cite></blockquote>
+      <blockquote>“Ótimo professor que realmente entende de Power BI. Recomendo a todos que queiram aprender ou se especializar nesta ferramenta. Aulas conceituais e práticas para a melhor fixação do conteúdo lecionado. Nota 10 !”<cite>Leandro</cite></blockquote>
+      <blockquote>“O Clariston é um professor extraordinário, sua forma de transmitir o conhecimento é diferenciada, ele consegue transformar em algo simples, o que antes era incompreensível, recomendo para todos aqueles que desejam aprender Power BI de verdade.”<cite>Joice</cite></blockquote>
     </div>
     <a class="bf-link" href="https://www.superprof.com.br/power-dax-linguagem-criacao-automacao-relatorios-com-integracao-share-point-one-drive-outros-banco.html" target="_blank" rel="noopener">Ver todas as avaliações no Superprof →</a>
   </section>
