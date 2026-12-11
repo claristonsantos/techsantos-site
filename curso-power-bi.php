@@ -125,7 +125,7 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
   <section>
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Avaliações</p>
+        <p class="eyebrow">Avaliações de aulas particulares</p>
         <h2>O que dizem os alunos</h2>
       </div>
       <div class="testimonial-stat yt">
@@ -134,21 +134,33 @@ fbq('track', 'ViewContent', {content_name: 'Curso Power BI', currency: 'BRL', va
       </div>
       <div class="testimonial-stat">
         <span class="stars">★★★★★</span>
-        <span><span class="num">5.0</span> · 46 avaliações reais de aulas particulares · 50+ alunos</span>
+        <span><span class="num">5.0</span> · 29 avaliações de aulas particulares de Power BI no Superprof, todas 5 estrelas</span>
         <a href="https://www.superprof.com.br/power-dax-linguagem-criacao-automacao-relatorios-com-integracao-share-point-one-drive-outros-banco.html" target="_blank" rel="noopener">Ver todas as avaliações no Superprof →</a>
       </div>
       <div class="testimonial-grid">
         <div class="testimonial-card">
-          <p>"Amei a aula de Power BI do professor Clariston! Ele me ensinou de forma clara e objetiva e demonstrou dominar o assunto, além de ser muito atencioso. Super indico!"</p>
+          <p>"Amei a aula de Power BI do professor Clariston! Ele me ensinou de forma clara e objetiva e demonstrou domínio total do assunto!"</p>
           <span class="who">Thamirys</span>
         </div>
         <div class="testimonial-card">
-          <p>"Ótimo professor que realmente entende de Power BI. Aulas conceituais e práticas para a melhor fixação do conteúdo lecionado. Nota 10!"</p>
+          <p>"Ótimo professor que realmente entende de Power BI. Recomendo a todos que queiram aprender ou se especializar nesta ferramenta. Aulas conceituais e práticas para a melhor fixação do conteúdo lecionado. Nota 10 !"</p>
           <span class="who">Leandro</span>
         </div>
         <div class="testimonial-card">
-          <p>"O Clariston é um professor extraordinário, tem conhecimento do assunto, tem didática, ensina quantas vezes for necessário até você aprender! Muito mais que professor, ele é um mestre!"</p>
+          <p>"O Clariston é um professor extraordinário, sua forma de transmitir o conhecimento é diferenciada, ele consegue transformar em algo simples, o que antes era incompreensível, recomendo para todos aqueles que desejam aprender Power BI de verdade."</p>
           <span class="who">Joice</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"O Clariston é de fácil comunicação que facilita o contato. Tem conhecimento e domínio sobre o assunto. Super recomendo."</p>
+          <span class="who">Debora</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Didática excelente, me ajudou a corrigir um erro conceitual em um dos meus projetos! Obrigado!"</p>
+          <span class="who">Willian</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Clariston é de uma paciência inimaginável, além de ter total domínio da ferramenta. Ele Sempre está disposto a ajudar. Suas aulas são dinâmicas e divertidas e super indico para quem quer aprender."</p>
+          <span class="who">Lara</span>
         </div>
       </div>
     </div>
