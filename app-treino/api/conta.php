@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// POST {acao: registrar|entrar|sair|apagar, ...}
+// POST {acao: registrar|entrar|plano|sair|apagar, ...}
 require_once __DIR__ . '/lib.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder(405, ['erro' => 'Use POST.']);
@@ -27,11 +27,16 @@ if ($acao === 'registrar' || $acao === 'entrar') {
         if ($nome === '' || mb_strlen($nome) > 120) responder(422, ['erro' => 'Informe seu nome.']);
         $pdo->prepare('INSERT INTO treino_usuarios (email, nome, senha_hash) VALUES (?, ?, ?)')->execute([$email, $nome, password_hash($senha, PASSWORD_DEFAULT)]);
         $id = (int)$pdo->lastInsertId();
-        responder(200, ['token' => novo_token($id), 'nome' => $nome, 'email' => $email]);
+        responder(200, ['token' => novo_token($id), 'nome' => $nome, 'email' => $email, 'plano' => plano_usuario($id)]);
     }
 
     if (!$u || !password_verify($senha, $u['senha_hash'])) responder(401, ['erro' => 'E-mail ou senha incorretos.']);
-    responder(200, ['token' => novo_token((int)$u['id']), 'nome' => $u['nome'], 'email' => $email]);
+    responder(200, ['token' => novo_token((int)$u['id']), 'nome' => $u['nome'], 'email' => $email, 'plano' => plano_usuario((int)$u['id'])]);
+}
+
+if ($acao === 'plano') {
+    $u = usuario_autenticado();
+    responder(200, ['plano' => plano_usuario((int)$u['id'])]);
 }
 
 if ($acao === 'sair') {
@@ -46,6 +51,8 @@ if ($acao === 'apagar') {
     // LGPD: apaga conta, tokens e backup
     $u = usuario_autenticado();
     $pdo->prepare('DELETE FROM treino_backups WHERE usuario_id = ?')->execute([$u['id']]);
+    $pdo->prepare('DELETE FROM treino_fotos_uso WHERE usuario_id = ?')->execute([$u['id']]);
+    $pdo->prepare('DELETE FROM treino_assinaturas WHERE usuario_id = ?')->execute([$u['id']]);
     $pdo->prepare('DELETE FROM treino_tokens WHERE usuario_id = ?')->execute([$u['id']]);
     $pdo->prepare('DELETE FROM treino_usuarios WHERE id = ?')->execute([$u['id']]);
     responder(200, ['ok' => true]);

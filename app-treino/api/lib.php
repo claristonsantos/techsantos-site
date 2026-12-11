@@ -37,7 +37,53 @@ function treino_tabelas(): void
         n INT NOT NULL DEFAULT 0,
         PRIMARY KEY (chave, dia)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // assinatura: por enquanto só liberada manualmente (Play Billing entra na publicação)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS treino_assinaturas (
+        usuario_id INT PRIMARY KEY,
+        ate DATETIME NOT NULL,
+        origem VARCHAR(40) NOT NULL DEFAULT 'manual',
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // fotos reconhecidas pela IA (o plano grátis tem TREINO_FOTOS_GRATIS)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS treino_fotos_uso (
+        usuario_id INT PRIMARY KEY,
+        n INT NOT NULL DEFAULT 0
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // resultado por foto: hash exato (sha256) e perceptual (dHash 64 bits em hex)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS treino_foto_cache (
+        sha CHAR(64) PRIMARY KEY,
+        dhash CHAR(16) NOT NULL DEFAULT '',
+        tipo VARCHAR(40) NOT NULL,
+        confirmado TINYINT NOT NULL DEFAULT 0,
+        usos INT NOT NULL DEFAULT 1,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX (atualizado_em)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     $ok = true;
+}
+
+const TREINO_FOTOS_GRATIS = 3;
+
+/** Plano do usuário: assinante e fotos grátis restantes. */
+function plano_usuario(int $usuarioId): array
+{
+    treino_tabelas();
+    $pdo = db();
+    $st = $pdo->prepare('SELECT ate FROM treino_assinaturas WHERE usuario_id = ? AND ate > NOW()');
+    $st->execute([$usuarioId]);
+    $ate = $st->fetchColumn();
+    $st = $pdo->prepare('SELECT n FROM treino_fotos_uso WHERE usuario_id = ?');
+    $st->execute([$usuarioId]);
+    $usadas = (int)$st->fetchColumn();
+    $assinante = $ate !== false;
+    return [
+        'assinante' => $assinante,
+        'assinatura_ate' => $assinante ? (string)$ate : null,
+        'fotos_gratis' => TREINO_FOTOS_GRATIS,
+        'fotos_usadas' => $usadas,
+        'fotos_restantes' => $assinante ? null : max(0, TREINO_FOTOS_GRATIS - $usadas),
+    ];
 }
 
 function responder(int $status, array $dados): never
