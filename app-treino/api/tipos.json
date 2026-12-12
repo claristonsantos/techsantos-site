@@ -16,14 +16,13 @@
   "desc": "em pé de costas no encosto, ombros sob almofadas, desce agachando",
   "ids": [
    "Hack_Squat",
-   "Narrow_Stance_Hack_Squats",
-   "Lying_Machine_Squat"
+   "Narrow_Stance_Hack_Squats"
   ]
  },
  {
   "codigo": "smith",
   "nome": "Smith machine",
-  "desc": "barra presa em trilhos verticais",
+  "desc": "barra presa em trilhos verticais guiados, dentro de uma estrutura (barra não é livre)",
   "ids": [
    "Smith_Machine_Squat",
    "Smith_Machine_Bench_Press",
@@ -38,7 +37,7 @@
  {
   "codigo": "extensora",
   "nome": "Cadeira extensora",
-  "desc": "sentado, rolo na frente da canela, estende os joelhos",
+  "desc": "sentado, rolo NA FRENTE da canela, sobe o pé estendendo o joelho",
   "ids": [
    "Leg_Extensions",
    "Single-Leg_Leg_Extension"
@@ -47,7 +46,7 @@
  {
   "codigo": "flexora_sentada",
   "nome": "Cadeira flexora",
-  "desc": "sentado, rolo atrás da canela, dobra os joelhos",
+  "desc": "sentado, rolo ATRÁS da canela (e outro sobre a coxa), puxa o pé para baixo e para trás",
   "ids": [
    "Seated_Leg_Curl"
   ]
@@ -55,25 +54,23 @@
  {
   "codigo": "mesa_flexora",
   "nome": "Mesa flexora",
-  "desc": "deitado de bruços, rolo no calcanhar, dobra os joelhos",
+  "desc": "deitado de BRUÇOS numa mesa, rolo atrás do calcanhar, dobra os joelhos",
   "ids": [
-   "Lying_Leg_Curls",
-   "Standing_Leg_Curl"
+   "Lying_Leg_Curls"
   ]
  },
  {
   "codigo": "adutora",
   "nome": "Cadeira adutora",
-  "desc": "sentado, fecha as pernas",
+  "desc": "sentado com pernas ABERTAS, almofadas no lado INTERNO dos joelhos, fecha as pernas",
   "ids": [
-   "Thigh_Adductor",
-   "Cable_Hip_Adduction"
+   "Thigh_Adductor"
   ]
  },
  {
   "codigo": "abdutora",
   "nome": "Cadeira abdutora",
-  "desc": "sentado, abre as pernas",
+  "desc": "sentado com pernas FECHADAS, almofadas no lado EXTERNO dos joelhos, abre as pernas",
   "ids": [
    "Thigh_Abductor"
   ]
@@ -91,18 +88,19 @@
  {
   "codigo": "gluteo",
   "nome": "Glúteo / coice",
-  "desc": "chuta a perna para trás",
+  "desc": "máquina ou cabo em que a pessoa chuta a perna para trás (coice), em pé ou ajoelhada",
   "ids": [
    "One-Legged_Cable_Kickback",
-   "Glute_Ham_Raise",
+   "Glute_Kickback",
+   "Pull_Through",
    "Reverse_Hyperextension",
-   "Pull_Through"
+   "Glute_Ham_Raise"
   ]
  },
  {
   "codigo": "puxada",
   "nome": "Puxada alta",
-  "desc": "sentado, puxa barra do alto até o peito",
+  "desc": "sentado com coxas presas sob almofada, puxa barra que vem do ALTO até o peito",
   "ids": [
    "Wide-Grip_Lat_Pulldown",
    "Close-Grip_Front_Lat_Pulldown",
@@ -114,7 +112,7 @@
  {
   "codigo": "remada_cabo",
   "nome": "Remada baixa no cabo",
-  "desc": "sentado, puxa cabo na horizontal até a barriga",
+  "desc": "sentado no chão ou banco baixo, pés apoiados à frente, puxa cabo na HORIZONTAL até a barriga",
   "ids": [
    "Seated_Cable_Rows",
    "Seated_One-arm_Cable_Pulley_Rows",
@@ -135,7 +133,7 @@
  {
   "codigo": "supino_maquina",
   "nome": "Supino em máquina",
-  "desc": "sentado, empurra pegadores para frente",
+  "desc": "sentado com costas no encosto, empurra pegadores para a FRENTE (na altura do peito)",
   "ids": [
    "Leverage_Chest_Press",
    "Machine_Bench_Press",
@@ -146,7 +144,7 @@
  {
   "codigo": "voador",
   "nome": "Voador / peck deck",
-  "desc": "sentado, fecha os braços à frente (ou abre para trás)",
+  "desc": "sentado, braços abertos nas laterais, fecha os braços à frente do peito (ou abre para trás de frente para o encosto)",
   "ids": [
    "Butterfly",
    "Reverse_Machine_Flyes"
@@ -155,7 +153,7 @@
  {
   "codigo": "desenvolvimento",
   "nome": "Desenvolvimento em máquina",
-  "desc": "sentado, empurra pegadores para cima",
+  "desc": "sentado com costas no encosto, empurra pegadores para CIMA da cabeça",
   "ids": [
    "Machine_Shoulder_Military_Press",
    "Leverage_Shoulder_Press"
@@ -164,7 +162,7 @@
  {
   "codigo": "crossover",
   "nome": "Crossover",
-  "desc": "em pé entre duas torres de cabo",
+  "desc": "DUAS torres de cabo lado a lado com polias reguláveis, pessoa em pé no meio",
   "ids": [
    "Cable_Crossover",
    "Low_Cable_Crossover",
@@ -176,7 +174,7 @@
  {
   "codigo": "polia",
   "nome": "Polia simples",
-  "desc": "em pé, um cabo: tríceps, rosca, elevação",
+  "desc": "UMA torre ou coluna com um cabo só: tríceps, rosca, elevação",
   "ids": [
    "Triceps_Pushdown",
    "Triceps_Pushdown_-_Rope_Attachment",
@@ -212,6 +210,131 @@
   "ids": [
    "Ab_Crunch_Machine",
    "Cable_Seated_Crunch"
+  ]
+ },
+ {
+  "codigo": "barra_paralela",
+  "nome": "Barra fixa / paralelas",
+  "desc": "barra horizontal alta para pendurar, ou duas barras paralelas na altura da cintura; sem pilha de peso",
+  "ids": [
+   "Pullups",
+   "Chin-Up",
+   "Hanging_Leg_Raise",
+   "Parallel_Bar_Dip",
+   "Dips_-_Chest_Version",
+   "Dips_-_Triceps_Version"
+  ]
+ },
+ {
+  "codigo": "graviton",
+  "nome": "Graviton (barra e paralela assistidas)",
+  "desc": "aparelho com pilha de placas e plataforma onde a pessoa AJOELHA ou pisa, que empurra para cima; barra e paralelas no alto",
+  "ids": [
+   "Pullups",
+   "Chin-Up",
+   "Parallel_Bar_Dip",
+   "Dips_-_Triceps_Version"
+  ]
+ },
+ {
+  "codigo": "rack",
+  "nome": "Rack / gaiola de agachamento",
+  "desc": "estrutura com 4 (ou 2) colunas altas, barra LIVRE apoiada em ganchos, travas de segurança",
+  "ids": [
+   "Barbell_Squat",
+   "Barbell_Full_Squat",
+   "Front_Barbell_Squat",
+   "Standing_Military_Press",
+   "Romanian_Deadlift",
+   "Barbell_Shrug"
+  ]
+ },
+ {
+  "codigo": "banco_supino",
+  "nome": "Banco de supino com barra",
+  "desc": "banco reto, inclinado ou declinado com suporte em pé para barra livre",
+  "ids": [
+   "Barbell_Bench_Press_-_Medium_Grip",
+   "Barbell_Incline_Bench_Press_-_Medium_Grip",
+   "Decline_Barbell_Bench_Press",
+   "Close-Grip_Barbell_Bench_Press"
+  ]
+ },
+ {
+  "codigo": "banco_scott",
+  "nome": "Banco Scott",
+  "desc": "banco com apoio acolchoado INCLINADO para os braços, sem cabo nem pilha de peso; usa barra ou halter",
+  "ids": [
+   "Preacher_Curl",
+   "One_Arm_Dumbbell_Preacher_Curl",
+   "Reverse_Barbell_Preacher_Curls",
+   "Preacher_Hammer_Dumbbell_Curl"
+  ]
+ },
+ {
+  "codigo": "banco_regulavel",
+  "nome": "Banco regulável com halteres",
+  "desc": "banco simples com encosto que inclina, sem suporte de barra; halteres ao lado",
+  "ids": [
+   "Dumbbell_Bench_Press",
+   "Incline_Dumbbell_Press",
+   "Incline_Dumbbell_Flyes",
+   "One-Arm_Dumbbell_Row",
+   "Seated_Dumbbell_Press",
+   "Incline_Dumbbell_Curl"
+  ]
+ },
+ {
+  "codigo": "lombar",
+  "nome": "Banco lombar 45° / hiperextensão",
+  "desc": "apoio acolchoado no quadril e rolo prendendo os tornozelos, tronco inclinado para a frente e para baixo",
+  "ids": [
+   "Hyperextensions_Back_Extensions",
+   "Weighted_Ball_Hyperextension"
+  ]
+ },
+ {
+  "codigo": "remada_cavalinho",
+  "nome": "Remada cavalinho (T-bar)",
+  "desc": "barra presa no chão por uma ponta, anilhas na outra ponta; pessoa inclinada puxa o pegador",
+  "ids": [
+   "T-Bar_Row_with_Handle",
+   "Bent_Over_Two-Arm_Long_Bar_Row",
+   "Bent_Over_One-Arm_Long_Bar_Row"
+  ]
+ },
+ {
+  "codigo": "hip_thrust",
+  "nome": "Hip thrust / elevação pélvica",
+  "desc": "costas apoiadas num banco ou máquina, carga sobre o quadril, sobe o quadril",
+  "ids": [
+   "Barbell_Hip_Thrust",
+   "Barbell_Glute_Bridge",
+   "Single_Leg_Glute_Bridge"
+  ]
+ },
+ {
+  "codigo": "multiestacao",
+  "nome": "Multiestação",
+  "desc": "UM aparelho grande com vários postos: puxada no alto, supino/voador sentado, cadeira de pernas e polia baixa, uma pilha de placas",
+  "ids": [
+   "Wide-Grip_Lat_Pulldown",
+   "Leverage_Chest_Press",
+   "Butterfly",
+   "Leg_Extensions",
+   "Seated_Cable_Rows",
+   "Triceps_Pushdown"
+  ]
+ },
+ {
+  "codigo": "kettlebell",
+  "nome": "Kettlebell",
+  "desc": "peso de ferro redondo com alça em cima",
+  "ids": [
+   "Goblet_Squat",
+   "One-Arm_Kettlebell_Swings",
+   "Kettlebell_Sumo_High_Pull",
+   "Two-Arm_Kettlebell_Row"
   ]
  },
  {

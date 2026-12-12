@@ -22,8 +22,19 @@ if (($d['acao'] ?? '') === 'confirmar') {
     $sha = (string)($d['foto'] ?? '');
     $cod = (string)($d['tipo'] ?? '');
     if (!preg_match('/^[a-f0-9]{64}$/', $sha) || !isset($porCodigo[$cod])) responder(422, ['erro' => 'Dados inválidos.']);
-    $pdo->prepare('UPDATE treino_foto_cache SET tipo = ?, confirmado = 1, atualizado_em = NOW() WHERE sha = ?')->execute([$cod, $sha]);
-    responder(200, ['ok' => true]);
+    $st = $pdo->prepare('SELECT tipo, usuario_id, contou, devolvida FROM treino_foto_cache WHERE sha = ?');
+    $st->execute([$sha]);
+    $row = $st->fetch();
+    // só quem enviou a foto pode corrigir o cache dela (evita que um usuário estrague o resultado de todos)
+    if ($row && (int)$row['usuario_id'] === $uid) {
+        $pdo->prepare('UPDATE treino_foto_cache SET tipo = ?, confirmado = 1, atualizado_em = NOW() WHERE sha = ?')->execute([$cod, $sha]);
+        // "Não é esse?": a IA errou, então a foto grátis gasta nela volta
+        if ($row['tipo'] !== $cod && (int)$row['contou'] === 1 && (int)$row['devolvida'] === 0) {
+            $pdo->prepare('UPDATE treino_foto_cache SET devolvida = 1 WHERE sha = ?')->execute([$sha]);
+            $pdo->prepare('UPDATE treino_fotos_uso SET n = GREATEST(n - 1, 0) WHERE usuario_id = ?')->execute([$uid]);
+        }
+    }
+    responder(200, ['ok' => true, 'plano' => plano_usuario($uid)]);
 }
 
 $img = (string)($d['imagem'] ?? '');
@@ -81,13 +92,13 @@ $sha = hash('sha256', $bin);
 $dh = dhash_hex($bin);
 $plano = plano_usuario($uid);
 
-// 1) cache: foto idêntica ou quase igual (distância de Hamming <= 5 em 64 bits)
+// 1) cache: foto idêntica ou quase igual (distância de Hamming <= 3 em 64 bits; 5 juntava fotos escuras de aparelhos diferentes)
 $hit = null;
 $st = $pdo->prepare('SELECT sha, tipo FROM treino_foto_cache WHERE sha = ?');
 $st->execute([$sha]);
 $hit = $st->fetch() ?: null;
 if (!$hit && $dh !== '') {
-    $melhor = 6;
+    $melhor = 4;
     $rows = $pdo->query("SELECT sha, dhash, tipo FROM treino_foto_cache WHERE dhash <> '' ORDER BY confirmado DESC, atualizado_em DESC LIMIT 3000")->fetchAll();
     foreach ($rows as $r) {
         $dist = distancia_hex($dh, (string)$r['dhash']);
@@ -99,17 +110,33 @@ if ($hit && isset($porCodigo[$hit['tipo']])) {
     resposta_tipo($porCodigo[$hit['tipo']], ['foto' => $hit['sha'], 'cache' => true, 'plano' => $plano]);
 }
 
-// 2) plano grátis: só TREINO_FOTOS_GRATIS fotos pela IA; depois, lista manual + convite para assinar
-if (!$plano['assinante'] && $plano['fotos_restantes'] <= 0) {
-    responder(402, [
-        'erro' => 'Você já usou as ' . TREINO_FOTOS_GRATIS . ' fotos grátis. Assine para reconhecer aparelhos sem limite, ou escolha o aparelho na lista.',
-        'assinatura' => true, 'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu, 'plano' => $plano,
-    ]);
-}
-
 $temGemini = defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '';
 $temNvidia = defined('NVIDIA_API_KEY') && NVIDIA_API_KEY !== '';
 if (!$temGemini && !$temNvidia) responder(503, ['erro' => 'Reconhecimento indisponível no momento.']);
+
+// 2) plano grátis: só TREINO_FOTOS_GRATIS fotos pela IA; depois, lista manual + convite para assinar.
+// A foto é RESERVADA antes de chamar a IA (UPDATE atômico), para fotos enviadas ao mesmo tempo não passarem do limite;
+// se a IA não reconhecer, a reserva é devolvida no fim.
+$reservou = false;
+if (!$plano['assinante']) {
+    $pdo->prepare('INSERT IGNORE INTO treino_fotos_uso (usuario_id, n) VALUES (?, 0)')->execute([$uid]);
+    $st = $pdo->prepare('UPDATE treino_fotos_uso SET n = n + 1 WHERE usuario_id = ? AND n < ?');
+    $st->execute([$uid, TREINO_FOTOS_GRATIS]);
+    if ($st->rowCount() === 0) {
+        responder(402, [
+            'erro' => 'Você já usou as ' . TREINO_FOTOS_GRATIS . ' fotos grátis. Assine para reconhecer aparelhos sem limite, ou escolha o aparelho na lista.',
+            'assinatura' => true, 'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu, 'plano' => $plano,
+        ]);
+    }
+    $reservou = true;
+}
+function devolver_reserva(): void
+{
+    global $reservou, $pdo, $uid;
+    if (!$reservou) return;
+    $pdo->prepare('UPDATE treino_fotos_uso SET n = GREATEST(n - 1, 0) WHERE usuario_id = ?')->execute([$uid]);
+    $reservou = false;
+}
 $lista = implode("\n", array_map(fn($t) => $t['codigo'] . ': ' . $t['nome'] . ' (' . $t['desc'] . ')', $tipos));
 // O modelo escolhe um TIPO de aparelho (lista curta); os exercícios vêm do mapa tipos.json.
 // Testado: com a lista longa de exercícios ele confundia fotos giradas (leg press virava hack/smith).
@@ -119,27 +146,33 @@ $prompt = "Foto de academia (pode estar girada, tremida ou ser foto de uma tela)
     . "- como a carga se move (trilho diagonal com anilhas, pilha de placas com cabo, barra em trilho vertical)\n"
     . "Depois escolha UM tipo desta lista:\n" . $lista
     . "\nResponda SOMENTE JSON {\"descricao\":\"frase curta\",\"tipo\":\"codigo\"}. Se não for aparelho de academia, tipo \"nenhum\".";
-// POST JSON; em falha passageira (429/5xx/rede) tenta mais uma vez. Devolve o corpo (HTTP 200) ou null.
-function postar_json(string $url, array $headers, array $body, string $rotulo): ?string
+// Orçamento total da IA: o app espera ~30 s; o servidor responde em até ~25 s.
+$GLOBALS['prazo'] = microtime(true) + 25.0;
+function resta(): float { return $GLOBALS['prazo'] - microtime(true); }
+
+// POST JSON; em 429/5xx tenta mais uma vez se ainda houver tempo (timeout não repete). Devolve o corpo (HTTP 200) ou null.
+function postar_json(string $url, array $headers, array $body, string $rotulo, float $limite): ?string
 {
     for ($tent = 0; $tent < 2; $tent++) {
+        $t = min($limite, resta());
+        if ($t < 3) return null;
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
             CURLOPT_HTTPHEADER => array_merge($headers, ['Content-Type: application/json']),
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => 30,
+            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_TIMEOUT_MS => (int)($t * 1000),
         ]);
         $resp = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
-        $GLOBALS['diag'][$rotulo] = $code;
         if ($resp !== false && $code === 200) return (string)$resp;
         error_log('treino reconhecer ' . $rotulo . ': HTTP ' . $code . ' ' . substr((string)$resp, 0, 200));
-        if ($code !== 0 && $code !== 429 && $code < 500) return null;
-        if ($tent === 0) usleep(1000000);
+        if ($code !== 429 && $code < 500) return null; // inclui timeout/rede (0): não repete
+        if (resta() < 5) return null;
+        usleep(700000);
     }
     return null;
 }
@@ -160,7 +193,8 @@ function texto_gemini(string $prompt, string $img): ?string
                 'responseMimeType' => 'application/json',
             ],
         ],
-        'gemini'
+        'gemini',
+        15.0
     );
     if ($resp === null) return null;
     $partes = json_decode($resp, true)['candidates'][0]['content']['parts'] ?? [];
@@ -186,23 +220,23 @@ function texto_nvidia(string $prompt, string $img): ?string
                 ],
             ]],
         ],
-        'nvidia'
+        'nvidia',
+        25.0
     );
     if ($resp === null) return null;
     $txt = (string)(json_decode($resp, true)['choices'][0]['message']['content'] ?? '');
     return $txt !== '' ? $txt : null;
 }
 
-$diag = ['gemini' => $temGemini ? 'nao chamado' : 'sem chave', 'nvidia' => $temNvidia ? 'nao chamado' : 'sem chave'];
 $txt = null;
 if ($temGemini) $txt = texto_gemini($prompt, $img);
-if ($txt === null && $temNvidia) $txt = texto_nvidia($prompt, $img);
+if ($txt === null && $temNvidia && resta() > 6) $txt = texto_nvidia($prompt, $img);
 if ($txt === null) {
     // sem reconhecimento automático: o app mostra a lista para escolher o aparelho (não gasta foto grátis)
+    devolver_reserva();
     responder(200, [
-        'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu, 'plano' => $plano,
+        'tipo' => '', 'aparelho' => '', 'ids' => [], 'tipos' => $menu, 'plano' => plano_usuario($uid),
         'aviso' => 'O reconhecimento automático está fora do ar agora. Escolha o aparelho na lista.',
-        'diag' => $diag,
     ]);
 }
 $ini = strpos($txt, '{');
@@ -210,10 +244,15 @@ $fim = strrpos($txt, '}');
 $out = ($ini !== false && $fim !== false) ? json_decode(substr($txt, $ini, $fim - $ini + 1), true) : null;
 $achado = $porCodigo[(string)($out['tipo'] ?? '')] ?? null;
 if ($achado) {
-    // conta a foto grátis e guarda o resultado para a próxima vez
-    $pdo->prepare('INSERT INTO treino_fotos_uso (usuario_id, n) VALUES (?, 1) ON DUPLICATE KEY UPDATE n = n + 1')->execute([$uid]);
-    $pdo->prepare('INSERT INTO treino_foto_cache (sha, dhash, tipo) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE usos = usos + 1, atualizado_em = NOW()')
-        ->execute([$sha, $dh, $achado['codigo']]);
-    $plano = plano_usuario($uid);
+    // assinante: conta só para estatística; grátis: a reserva feita antes vira consumo
+    if (!$reservou) {
+        $pdo->prepare('INSERT INTO treino_fotos_uso (usuario_id, n) VALUES (?, 1) ON DUPLICATE KEY UPDATE n = n + 1')->execute([$uid]);
+    }
+    $pdo->prepare('INSERT INTO treino_foto_cache (sha, dhash, tipo, usuario_id, contou) VALUES (?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE usos = usos + 1, atualizado_em = NOW()')
+        ->execute([$sha, $dh, $achado['codigo'], $uid, $reservou ? 1 : 0]);
+    $reservou = false;
+} else {
+    devolver_reserva();
 }
-resposta_tipo($achado, ['foto' => $sha, 'plano' => $plano]);
+resposta_tipo($achado, ['foto' => $sha, 'plano' => plano_usuario($uid)]);

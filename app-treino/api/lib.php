@@ -60,6 +60,23 @@ function treino_tabelas(): void
         atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         INDEX (atualizado_em)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // colunas novas (12/2026): quem enviou a foto, se gastou foto grátis e se ela foi devolvida no "Não é esse?"
+    $cols = $pdo->query("SHOW COLUMNS FROM treino_foto_cache LIKE 'usuario_id'")->fetch();
+    if (!$cols) {
+        $pdo->exec("ALTER TABLE treino_foto_cache
+            ADD COLUMN usuario_id INT NOT NULL DEFAULT 0,
+            ADD COLUMN contou TINYINT NOT NULL DEFAULT 0,
+            ADD COLUMN devolvida TINYINT NOT NULL DEFAULT 0");
+    }
+    // versões anteriores do backup (até 3 por usuário), para desfazer uma sobrescrita acidental
+    $pdo->exec("CREATE TABLE IF NOT EXISTS treino_backups_hist (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT NOT NULL,
+        dados MEDIUMTEXT NOT NULL,
+        atualizado_em DATETIME NOT NULL,
+        guardado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX (usuario_id, id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     $ok = true;
 }
 

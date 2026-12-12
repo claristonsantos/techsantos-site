@@ -11,10 +11,12 @@ $acao = (string)($d['acao'] ?? '');
 $pdo = db();
 
 if ($acao === 'registrar' || $acao === 'entrar') {
-    limitar('conta:' . ip_cliente(), 40);
+    // por IP mais folgado (academia/4G compartilham IP); por e-mail mais apertado (tentativa de senha)
+    limitar('conta:' . ip_cliente(), 150);
     $email = mb_strtolower(trim((string)($d['email'] ?? '')));
     $senha = (string)($d['senha'] ?? '');
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) responder(422, ['erro' => 'E-mail inválido.']);
+    limitar('contaemail:' . hash('sha256', $email), 20);
     if (strlen($senha) < 8) responder(422, ['erro' => 'A senha precisa ter pelo menos 8 caracteres.']);
 
     $st = $pdo->prepare('SELECT id, nome, senha_hash FROM treino_usuarios WHERE email = ?');
@@ -51,6 +53,8 @@ if ($acao === 'apagar') {
     // LGPD: apaga conta, tokens e backup
     $u = usuario_autenticado();
     $pdo->prepare('DELETE FROM treino_backups WHERE usuario_id = ?')->execute([$u['id']]);
+    $pdo->prepare('DELETE FROM treino_backups_hist WHERE usuario_id = ?')->execute([$u['id']]);
+    $pdo->prepare('UPDATE treino_foto_cache SET usuario_id = 0 WHERE usuario_id = ?')->execute([$u['id']]);
     $pdo->prepare('DELETE FROM treino_fotos_uso WHERE usuario_id = ?')->execute([$u['id']]);
     $pdo->prepare('DELETE FROM treino_assinaturas WHERE usuario_id = ?')->execute([$u['id']]);
     $pdo->prepare('DELETE FROM treino_tokens WHERE usuario_id = ?')->execute([$u['id']]);
