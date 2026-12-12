@@ -40,10 +40,12 @@
     <li><strong>Plano:</strong> se a conta é assinante e quantas fotos grátis já foram usadas.</li>
   </ul>
   <p>O app não coleta localização, contatos, áudio nem identificadores de publicidade, e não exibe anúncios.</p>
+  <p><strong>Diagnóstico:</strong> o leitor de código de barras usa o ML Kit do Google, que pode enviar ao Google dados técnicos de diagnóstico e desempenho (como falhas e versão do aparelho), sem relação com a sua conta.</p>
 
   <h2>3. Com quem compartilhamos</h2>
   <ul>
     <li><strong>Google (Gemini API)</strong> e <strong>NVIDIA</strong>: recebem a foto do aparelho somente para o reconhecimento.</li>
+    <li><strong>Google (ML Kit):</strong> usado na leitura de código de barras; pode receber dados técnicos de diagnóstico.</li>
     <li><strong>Open Food Facts</strong>: ao ler um código de barras de alimento, o app consulta essa base pública só com o número do código.</li>
     <li><strong>Hospedagem (Hostinger):</strong> onde ficam nosso servidor e banco de dados.</li>
   </ul>
@@ -53,7 +55,7 @@
   <p>Toda comunicação com o servidor usa HTTPS. O acesso à conta usa token individual, e as senhas são guardadas com hash.</p>
 
   <h2>5. Por quanto tempo</h2>
-  <p>Os dados da conta e do backup ficam guardados enquanto a conta existir. Ao apagar a conta, eles são removidos do servidor imediatamente.</p>
+  <p>Os dados da conta e do backup ficam guardados enquanto a conta existir. Ao apagar a conta, eles são removidos do servidor imediatamente. Você também pode apagar só o backup da nuvem, mantendo a conta, em <strong>Conta e backup → Apagar backup da nuvem</strong>.</p>
 
   <h2>6. Seus direitos e exclusão da conta</h2>
   <p>Você pode acessar, corrigir ou apagar seus dados a qualquer momento. No app: <strong>Conta e backup → Apagar conta</strong>.

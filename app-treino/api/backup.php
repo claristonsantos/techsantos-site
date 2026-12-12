@@ -39,4 +39,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     responder(200, ['ok' => true, 'bytes' => strlen($json)]);
 }
 
-responder(405, ['erro' => 'Use GET ou POST.']);
+if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+    limitar('backup:' . $u['id'], 200);
+    $pdo->prepare('DELETE FROM treino_backups WHERE usuario_id = ?')->execute([$u['id']]);
+    $pdo->prepare('DELETE FROM treino_backups_hist WHERE usuario_id = ?')->execute([$u['id']]);
+    responder(200, ['ok' => true]);
+}
+
+responder(405, ['erro' => 'Use GET, POST ou DELETE.']);
